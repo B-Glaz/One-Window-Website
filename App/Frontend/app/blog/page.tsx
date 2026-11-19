@@ -9,17 +9,6 @@ export default function BlogPage() {
   return (
     <main className="blog-page">
       <Navigation />
-      <section className="blog-hero">
-        <div className="shell blog-hero-inner">
-          <h1>
-            Guides for your <span>next step.</span>
-          </h1>
-          <p>
-            Explore practical guidance from the One Window archive, organised to
-            help you find the next useful answer.
-          </p>
-        </div>
-      </section>
       <section className="blog-list">
         <div className="shell">
           <div className="blog-grid">
@@ -51,7 +40,6 @@ export default function BlogPage() {
           </div>
           <div className="blog-cta">
             <div>
-              <p className="eyebrow">Need a clearer starting point?</p>
               <h2>Talk through your options with a counsellor.</h2>
             </div>
             <Link className="button button-primary" href="/#consultation">

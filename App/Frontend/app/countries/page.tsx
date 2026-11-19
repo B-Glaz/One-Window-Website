@@ -26,6 +26,8 @@ const monumentPath = (country: string) =>
   country === "Japan"
     ? "/monument-japan.webp"
     : `/monuments/monument-${country === "Netherland" ? "netherlands" : country.toLowerCase().replace(/\s+/g, "-")}.svg`;
+const countryPath = (country: string) =>
+  country === "Netherland" ? "netherlands" : country.toLowerCase().replace(/\s+/g, "-");
 export default function CountriesPage() {
   const [countries, setCountries] = useState<string[]>([]);
   useEffect(() => {
@@ -63,7 +65,7 @@ export default function CountriesPage() {
           {items.map(({ country, image }, index) => (
             <Link
               className={`country-tab country-tab-${index % 4}`}
-              href={`/countries/${encodeURIComponent(country.toLowerCase().replace(/\s+/g, "-"))}`}
+              href={`/countries/${encodeURIComponent(countryPath(country))}`}
               key={country}
             >
               <span

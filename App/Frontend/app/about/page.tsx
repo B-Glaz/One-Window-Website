@@ -23,7 +23,7 @@ export default function AboutPage() {
           "Whether you are just beginning or ready to apply, start with the question that matters most to you.",
         ],
       ]}
-      stats={[["17+", "Years of student guidance"], ["16", "Study destinations in our country network"], ["750+", "Student stories across destinations"], ["1", "Window for the whole decision"]]}
+      stats={[["18+", "Years of student guidance"], ["16", "Study destinations in our country network"], ["750+", "Student stories across destinations"], ["1", "Window for the whole decision"]]}
       sections={[
         {
           title: "What makes the difference?",

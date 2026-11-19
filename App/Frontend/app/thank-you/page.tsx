@@ -9,7 +9,6 @@ export default function ThankYou() {
       <section className="thank-you section-pad">
         <div className="glass thank-you-card">
           <CheckCircle2 size={52} />
-          <p className="eyebrow">Enquiry received</p>
           <h1>Thank you. Your next step starts here.</h1>
           <p>
             Our team will review your enquiry and get in touch using the details

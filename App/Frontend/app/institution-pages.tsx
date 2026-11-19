@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 import Link from "next/link";
-import { ArrowRight, Check, Globe2, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Sparkles } from "lucide-react";
 import { Navigation } from "./components/navigation";
 import { Footer } from "./components/footer";
 
@@ -17,7 +17,7 @@ export type InstitutionPage = {
   destinations?: Array<[string, string, string]>;
   programmes?: Array<[string, string[], string[]]>;
   journey?: Array<[string, string, string]>;
-  testimonials?: Array<[string, string, string]>;
+  testimonials?: Array<[string, string, string, string?]>;
   faqs?: Array<[string, string]>;
 };
 
@@ -244,9 +244,9 @@ export const servicePages: Record<string, InstitutionPage> = {
       ["Enrol and fly", "Accept your offer, then prepare for visa, accommodation and departure.", "Enrolment, pre-departure support"],
     ],
     testimonials: [
-      ["Ananya Sharma", "UK", "One Window made my study abroad dream feel possible. Today, I am studying at a university that fits me."],
-      ["Rohan Patel", "USA", "Their guidance was there from applications to visa. Highly recommend the support."],
-      ["Diya Mehta", "Canada", "Professional, supportive and always there when the next decision felt difficult."],
+      ["Ashish Saraf", "Boston University", "With only four months before admission, Ashish received focused profile evaluation, university selection, application and visa guidance.", "/students/ashish-portrait.jpg"],
+      ["Ishaan Purey", "Northeastern University", "After earlier rejections, Ishaan rebuilt his profile with honest guidance, including preparation for his visa interview.", "/students/ishaan-portrait.jpg"],
+      ["Shivam Sibal", "Arizona State University", "Shivam received support across university selection, applications, visa booking and mock interviews before choosing ASU.", "/students/shivam-portrait.jpg"],
     ],
     faqs: [
       ["How early should I start planning my bachelor’s degree abroad?", "Starting 12 to 18 months before intake gives you time for profile building, tests, applications, funding and visa preparation."],
@@ -295,7 +295,7 @@ export const servicePages: Record<string, InstitutionPage> = {
     title: "Make international degree pathways easier to enter.",
     intro:
       "Foster global collaboration and student success through aligned curricula, readiness support, and clear transitions between institutions.",
-    visual: "/monument-france.webp",
+    visual: "/monuments-premium/monument-france.png",
     offers: [
       [
         "Course mapping and articulation",
@@ -346,7 +346,7 @@ export const servicePages: Record<string, InstitutionPage> = {
     title: "Turn a summer into a global advantage.",
     intro:
       "Connect ambitious students with short-term global exposure, academic enrichment, and cultural immersion.",
-    visual: "/monument-italy.webp",
+    visual: "/monuments-premium/monument-italy.png",
     offers: [
       [
         "Curated academic experiences",
@@ -410,9 +410,6 @@ export function InstitutionalPage({
         <div className="institution-hero-orb" />
         <div className="shell institution-hero-grid">
           <div>
-            <p className="eyebrow">
-              <Globe2 size={15} /> {page.audience}
-            </p>
             <h1>{page.title}</h1>
             <p className="institution-intro">{page.intro}</p>
             <div className="institution-actions">
@@ -445,7 +442,6 @@ export function InstitutionalPage({
       <section className="section-pad institution-section">
         <div className="shell">
           <div className="section-heading">
-            <p className="eyebrow">What we bring together</p>
             <h2>Support that makes the opportunity clearer.</h2>
           </div>
           <div className="institution-card-grid">
@@ -462,7 +458,6 @@ export function InstitutionalPage({
       <section className="section-pad institution-section institution-section-tinted">
         <div className="shell">
           <div className="section-heading">
-            <p className="eyebrow">Ways to create momentum</p>
             <h2>Turn interest into meaningful engagement.</h2>
           </div>
           <div className="institution-initiative-grid">
@@ -482,7 +477,6 @@ export function InstitutionalPage({
         <section className="section-pad institution-section">
           <div className="shell">
             <div className="section-heading">
-              <p className="eyebrow">Destinations</p>
               <h2>One goal, many world-class routes.</h2>
               <p>Each destination offers something different. We help you compare them honestly.</p>
             </div>
@@ -501,7 +495,7 @@ export function InstitutionalPage({
       {isBachelors && (
         <section className="bachelors-cta-band">
           <div className="shell">
-            <div><p className="eyebrow">Your first move</p><h2>Not sure where to begin? Start with the questions.</h2></div>
+            <div><h2>Not sure where to begin? Start with the questions.</h2></div>
             <a className="button button-primary" href="/#consultation">Find my path <ArrowRight size={17} /></a>
           </div>
         </section>
@@ -510,7 +504,6 @@ export function InstitutionalPage({
         <section className="section-pad institution-section institution-section-tinted">
           <div className="shell">
             <div className="section-heading">
-              <p className="eyebrow">Programmes and careers</p>
               <h2>Find the degree that leads where you want to go.</h2>
             </div>
             <div className="institution-programme-grid">
@@ -536,7 +529,6 @@ export function InstitutionalPage({
         <section className="section-pad institution-section">
           <div className="shell">
             <div className="section-heading">
-              <p className="eyebrow">Your journey</p>
               <h2>Six clear steps from interest to enrolment.</h2>
             </div>
             <div className="institution-journey-list">
@@ -558,12 +550,12 @@ export function InstitutionalPage({
         <section className="section-pad institution-section institution-section-tinted">
           <div className="shell">
             <div className="section-heading">
-              <p className="eyebrow">Student stories</p>
               <h2>Real students. Real journeys.</h2>
             </div>
             <div className="institution-testimonial-grid">
-              {page.testimonials.map(([name, destination, quote]) => (
+              {page.testimonials.map(([name, destination, quote, image]) => (
                 <article className="institution-testimonial-card" key={name}>
+                  {image ? <img src={image} alt="" /> : null}
                   <span>“</span>
                   <p>{quote}</p>
                   <strong>{name}</strong>
@@ -578,7 +570,6 @@ export function InstitutionalPage({
         <section className="section-pad institution-section">
           <div className="shell">
             <div className="section-heading">
-              <p className="eyebrow">Honest answers</p>
               <h2>The questions every family asks.</h2>
             </div>
             <div className="institution-faq-list">
@@ -596,7 +587,6 @@ export function InstitutionalPage({
         <section className="section-pad institution-related">
           <div className="shell">
             <div className="section-heading">
-              <p className="eyebrow">Explore the pathways</p>
               <h2>Choose the programme conversation you want to start.</h2>
             </div>
             <div className="institution-related-grid">
@@ -613,7 +603,6 @@ export function InstitutionalPage({
       <section className="institution-end">
         <div className="shell institution-end-inner">
           <div>
-            <p className="eyebrow">A clearer next step</p>
             <h2>Let’s shape the right route together.</h2>
           </div>
           <a className="button button-light" href="/#consultation">

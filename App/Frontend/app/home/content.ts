@@ -20,14 +20,14 @@ export const steps = [
 ] as const;
 
 export const proof = [
-  ["17 Years+", "Solid Industry Experience"],
-  ["13K+", "Student Profile Processed"],
-  ["98%", "Admissions & Visas Approved"],
-  ["$ 12 Million", "Successful Scholarships"],
+  ["18+", "Years of experience"],
+  ["13K+", "Student profiles processed"],
+  ["98%", "Admissions and visas approved"],
+  ["$12M", "Successful scholarships"],
 ] as const;
 
 export const consultants = [
-  ["AM", "Anurag Jain", "Senior student advisor", "Clarity for your next decision."],
-  ["MT", "Ankit Jain", "Country & university specialist", "Helping you find the right fit."],
-  ["NM", "Rakesh", "Student success advisor", "Your success, our priority."],
+  ["/Leadership/Sravanthi.webp", "center 32%", "Sravanthi Gundu", "Manager: Student Outreach", "Helping students present their ambitions with confidence."],
+  ["/Leadership/Laxmi.jpg", "center 22%", "Laxmi Kommu", "Manager: Student Outreach", "Turning complex decisions into confident next steps."],
+  ["/Leadership/Rakesh.webp", "center 24%", "Rakesh", "Manager: Process (Students Admission)", "More than 11 years across admissions, applications and visas."],
 ] as const;

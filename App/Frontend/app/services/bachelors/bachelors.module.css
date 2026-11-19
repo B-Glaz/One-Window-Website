@@ -1,0 +1,535 @@
+.page {
+  overflow: hidden;
+  background: #f7faff;
+  color: var(--foreground, #143369);
+}
+
+.kicker,
+.kickerLight {
+  display: inline-flex;
+  margin: 0 0 12px;
+  color: #0c71c3;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.kickerLight {
+  color: #9ec8ff;
+}
+
+.hero {
+  position: relative;
+  min-height: min(88vh, 780px);
+  display: grid;
+  align-items: end;
+  color: white;
+}
+
+.heroMedia {
+  position: absolute;
+  inset: 0;
+}
+
+.heroMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(8, 28, 64, .18) 0%, rgba(8, 28, 64, .55) 48%, rgba(8, 28, 64, .92) 100%);
+}
+
+.heroInner {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin-right: auto;
+  padding: 140px 0 72px;
+}
+
+.heroInner .kicker {
+  color: #c5dcff;
+}
+
+.heroInner h1 {
+  max-width: 16ch;
+  margin: 0 0 18px;
+  color: white;
+  font-size: clamp(44px, 7vw, 82px);
+  line-height: .96;
+  letter-spacing: -.04em;
+}
+
+.lede {
+  max-width: 52ch;
+  margin: 0 0 28px;
+  color: #dce9ff;
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.55;
+}
+
+.signals {
+  margin-top: -36px;
+  position: relative;
+  z-index: 2;
+}
+
+.signalGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.signalGrid article {
+  padding: 22px 22px 20px;
+  border: 1px solid #dce5f3;
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 22px 50px rgb(20 51 105 / .1);
+}
+
+.signalGrid strong {
+  color: #f48438;
+  font-size: 12px;
+  letter-spacing: .14em;
+}
+
+.signalGrid h2 {
+  margin: 10px 0 8px;
+  font-size: 20px;
+}
+
+.signalGrid p {
+  margin: 0;
+  color: #53698f;
+  line-height: 1.5;
+}
+
+.section {
+  padding: clamp(64px, 8vw, 100px) 0;
+}
+
+.journeySection { padding: clamp(20px, 2.4vw, 32px) 0; }
+
+.journeySection .heading { margin-bottom: 14px; }
+
+.tinted {
+  background: #eef4fb;
+}
+
+.heading {
+  max-width: 720px;
+  margin-bottom: 36px;
+}
+
+.heading h2 {
+  margin: 0 0 12px;
+  font-size: clamp(32px, 4.4vw, 54px);
+  line-height: 1.05;
+  letter-spacing: -.04em;
+}
+
+.heading p:not(.kicker) {
+  margin: 0;
+  color: #53698f;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.offerGrid,
+.destinationGrid,
+.programmeGrid,
+.storyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.offerCard,
+.destinationCard,
+.programmeCard,
+.storyCard {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  overflow: hidden;
+  border: 1px solid #dce5f3;
+  border-radius: 28px;
+  background: white;
+  box-shadow: 0 18px 44px rgb(20 51 105 / .08);
+  text-decoration: none;
+  color: inherit;
+}
+
+.offerCard,
+.programmeCard,
+.storyCard {
+  padding: 0 0 22px;
+}
+
+.offerPhoto,
+.storyPhoto {
+  position: relative;
+  height: 210px;
+  overflow: hidden;
+}
+
+.destinationPhoto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.offerPhoto img,
+.destinationPhoto img,
+.storyPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.storyCard {
+  min-width: 0;
+}
+
+.offerCard strong,
+.offerCard h3,
+.offerCard p,
+.destinationCard h3,
+.destinationCard p,
+.destinationCard span,
+.programmeCard h3,
+.programmeCard p,
+.programmeCard a,
+.storyCard p,
+.storyCard strong,
+.storyCard small {
+  padding-inline: 20px;
+}
+
+.offerCard strong {
+  display: block;
+  margin-top: 16px;
+  color: #0c71c3;
+  font-size: 12px;
+  letter-spacing: .12em;
+}
+
+.offerCard h3,
+.destinationCard h3,
+.programmeCard h3,
+.storyCard strong {
+  margin: 8px 0;
+  font-size: 22px;
+}
+
+.offerCard p,
+.destinationCard p,
+.storyCard p {
+  margin: 0;
+  color: #53698f;
+  line-height: 1.55;
+}
+
+.momentumList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.momentumList li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+  padding: 22px;
+  border-radius: 22px;
+  background: white;
+  border: 1px solid #dce5f3;
+}
+
+.momentumList span {
+  color: #f48438;
+  font-weight: 750;
+}
+
+.momentumList h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.momentumList p {
+  margin: 0;
+  color: #53698f;
+  line-height: 1.5;
+}
+
+.destinationCard {
+  padding-bottom: 18px;
+}
+
+.destinationCard span,
+.inlineLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 16px;
+  color: #0c71c3;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ctaBand {
+  padding: 42px 0;
+  background: linear-gradient(120deg, #143369, #0c71c3);
+  color: white;
+}
+
+.ctaInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.ctaInner .kicker {
+  color: #ffd0b5;
+}
+
+.ctaInner h2 {
+  max-width: 16ch;
+  margin: 0;
+  color: white;
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.05;
+}
+
+.programmeGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.programmeCard {
+  padding: 24px;
+}
+
+.programmeCard h3 {
+  padding-inline: 0;
+  font-size: 24px;
+}
+
+.meta {
+  margin: 16px 0 8px;
+  padding-inline: 0;
+  color: #0c71c3;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pills span {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #e8f2ff;
+  color: #143369;
+  font-size: 13px;
+}
+
+.pillsMuted span {
+  background: #f3f0ff;
+}
+
+.inlineLink {
+  padding-inline: 0;
+  text-decoration: none;
+}
+
+.journey {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey li {
+  padding: 24px;
+  border-radius: 26px;
+  background: white;
+  border: 1px solid #dce5f3;
+  min-height: 220px;
+}
+
+.journey strong {
+  color: #f48438;
+  letter-spacing: .08em;
+}
+
+.journey h3 {
+  margin: 12px 0 10px;
+  font-size: 20px;
+}
+
+.journey p {
+  margin: 0 0 14px;
+  color: #53698f;
+  line-height: 1.5;
+}
+
+.journey small {
+  color: #0c71c3;
+  font-weight: 650;
+}
+
+.storyPhoto {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 16px;
+}
+
+.storyCard p {
+  flex: 1;
+}
+
+.storyCard small {
+  display: block;
+  padding-inline: 20px;
+  color: #0c71c3;
+}
+
+.faqWrap {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.faqList details {
+  border-top: 1px solid #dce5f3;
+}
+
+.faqList details:last-child {
+  border-bottom: 1px solid #dce5f3;
+}
+
+.faqList summary {
+  cursor: pointer;
+  padding: 18px 0;
+  font-weight: 700;
+  list-style: none;
+}
+
+.faqList summary::-webkit-details-marker {
+  display: none;
+}
+
+.faqList p {
+  margin: 0 0 18px;
+  color: #53698f;
+  line-height: 1.6;
+}
+
+.end {
+  padding: 72px 0;
+  background: #143369;
+  color: white;
+}
+
+.endInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.end h2 {
+  margin: 0;
+  color: white;
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.05;
+}
+
+html[data-theme="dark"] .page,
+html[data-theme="dark"] .tinted {
+  background: #071d3f;
+  color: #f4f8ff;
+}
+
+html[data-theme="dark"] .signalGrid article,
+html[data-theme="dark"] .offerCard,
+html[data-theme="dark"] .destinationCard,
+html[data-theme="dark"] .programmeCard,
+html[data-theme="dark"] .storyCard,
+html[data-theme="dark"] .momentumList li,
+html[data-theme="dark"] .journey li {
+  background: rgb(16 52 102 / .76);
+  border-color: rgb(130 190 255 / .22);
+}
+
+html[data-theme="dark"] .offerCard p,
+html[data-theme="dark"] .destinationCard p,
+html[data-theme="dark"] .storyCard p,
+html[data-theme="dark"] .momentumList p,
+html[data-theme="dark"] .journey p,
+html[data-theme="dark"] .faqList p,
+html[data-theme="dark"] .heading p:not(.kicker) {
+  color: #c7d8f2;
+}
+
+@media (max-width: 900px) {
+  .signalGrid,
+  .offerGrid,
+  .destinationGrid,
+  .storyGrid,
+  .journey,
+  .momentumList,
+  .faqWrap,
+  .ctaInner,
+  .endInner {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .programmeGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .heroInner {
+    padding: 120px 0 56px;
+  }
+
+  .ctaInner,
+  .endInner {
+    align-items: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 640px;
+  }
+
+  .heroInner h1 {
+    max-width: none;
+  }
+}

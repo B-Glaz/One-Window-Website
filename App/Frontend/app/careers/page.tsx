@@ -9,7 +9,6 @@ export default function CareersPage() {
       <Navigation />
       <section className="careers-form-section shell" id="career-form">
         <div className="careers-form-copy">
-          <p className="eyebrow">Join the team</p>
           <h1>Tell us where you can make a difference.</h1>
           <p>
             Share your details and our team will be in touch when there is a strong fit.

@@ -24,7 +24,7 @@ const importedArticles: BlogArticle[] = [
     tag: "Scholarships",
     published: "One Window guide",
     sourceUrl: "https://usief.org.in/Fellowships/Fulbright-Nehru-Fellowship",
-    imageUrl: "",
+    imageUrl: "/images/blog/fulbright-nehru-masters-fellowship.jpg",
     intro:
       "The Fulbright-Nehru Master's Fellowships support exceptional Indian students who want to pursue selected master's programmes at U.S. colleges and universities. This guide covers the scholarship, funding, eligibility and application process.",
     sections: [

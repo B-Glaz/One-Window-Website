@@ -26,7 +26,6 @@ export default async function Destination({
         <div className="orb orb-one" />
         <div className="shell landing-grid">
           <div className="landing-copy reveal">
-            <p className="eyebrow">{page.kicker}</p>
             <h1>{page.title}</h1>
             <p className="lede">{page.heroText}</p>
             <ul className="benefit-list">
@@ -49,7 +48,6 @@ export default async function Destination({
       <section className="section-pad strategy-offer">
         <div className="shell strategy-offer-grid">
           <div>
-            <p className="eyebrow">Your first clear step</p>
             <h2>Get a free profile evaluation</h2>
             <p>
               Receive practical guidance for your academic background, preferred
@@ -93,7 +91,6 @@ export default async function Destination({
       </section>
       <section className="section-pad">
         <div className="shell content-narrow reveal">
-          <p className="eyebrow">One Window guidance</p>
           <h2>A supported study journey</h2>
           <p>
             With technology and expert guidance, we handle the complexities so
@@ -134,7 +131,6 @@ export default async function Destination({
       <section className="section-pad tinted">
         <div className="shell final-form-grid reveal">
           <div>
-            <p className="eyebrow">Ready to take the next step?</p>
             <h2>Speak to a student advisor.</h2>
             <p>
               Tell us what you’re considering and we’ll help you plan a clearer

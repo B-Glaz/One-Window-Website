@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" role="img" aria-labelledby="title">
+  <title id="title">Copenhagen waterfront inspired illustration</title>
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8efff"/><stop offset="1" stop-color="#ffe8df"/></linearGradient></defs>
+  <path fill="url(#sky)" d="M0 0h800v620H0z"/>
+  <path fill="#173b74" opacity=".12" d="M0 500h800v120H0z"/>
+  <g stroke="#173b74" stroke-width="10" stroke-linejoin="round">
+    <path fill="#f8c46b" d="M70 300h145v245H70z"/><path fill="#ff8f78" d="M215 260h140v285H215z"/><path fill="#f5e8d4" d="M355 330h130v215H355z"/><path fill="#9dd4de" d="M485 285h150v260H485z"/><path fill="#efb85f" d="M635 350h110v195H635z"/>
+    <path fill="#173b74" d="M52 300l90-78 91 78zM197 260l88-92 88 92zM337 330l83-72 83 72zM467 285l93-80 93 80zM617 350l73-62 73 62z"/>
+    <path fill="#fff" d="M113 380h58v80h-58zm144-38h58v82h-58zm133 66h58v77h-58zm121-48h98v70h-98zm151 49h57v75h-57z"/>
+  </g>
+</svg>

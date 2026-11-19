@@ -23,7 +23,7 @@ import styles from "./france-landing.module.css";
 const sectionIcons = [GraduationCap, BookOpen, Landmark];
 
 function SectionHeading({
-  eyebrow,
+  eyebrow: _eyebrow,
   title,
   copy,
 }: {
@@ -33,7 +33,6 @@ function SectionHeading({
 }) {
   return (
     <div className={styles.sectionHeading}>
-      <p>{eyebrow}</p>
       <h2>{title}</h2>
       {copy ? <div>{copy}</div> : null}
     </div>
@@ -88,7 +87,6 @@ export function UsaLandingPage({ formPlacement = "top" }: { formPlacement?: "top
       {formPlacement === "top" ? <section className={styles.hero}>
         <div className={styles.canvas}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>{content.hero.eyebrow}</p>
             <h1>{content.hero.title}</h1>
             <p className={styles.heroDescription}>{content.hero.description}</p>
             <div className={styles.heroActions}>
@@ -117,7 +115,6 @@ export function UsaLandingPage({ formPlacement = "top" }: { formPlacement?: "top
       <section className={styles.previousHero} aria-label="Explore studying in the USA">
         <div className={styles.previousCanvas}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>{content.hero.eyebrow}</p>
             <h2>{content.hero.title}</h2>
             <p className={styles.heroDescription}>{content.hero.description}</p>
             <div className={styles.heroActions}>
@@ -400,7 +397,6 @@ export function UsaLandingPage({ formPlacement = "top" }: { formPlacement?: "top
       <section className={styles.consultation} id="usa-consultation">
         <div className={`${styles.container} ${styles.consultationGrid} ${formPlacement === "top" ? styles.singleColumn : ""}`}>
           <div>
-            <p className={styles.eyebrow}>{content.finalCta.eyebrow}</p>
             <h2>{content.finalCta.title}</h2>
             <p>{content.finalCta.description}</p>
             <ul className={styles.consultationBenefits}>

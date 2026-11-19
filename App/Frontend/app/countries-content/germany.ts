@@ -1,8 +1,123 @@
 import type { CountryProfile } from "./types";
 
 export const germany: CountryProfile = {
-    name: "GERMANY",
-    sourceUrl: "https://onewindow.co/countries/study-abroad-germany/",
-    rawContent:
-      "When it comes to education, Germany stands apart from other countries with its unique system. One of the most notable differences is that a majority of the programs are conducted in Germany itself. Additionally, German students do not have to pay tuition fees as they are funded by the government. However, students are required to pay a nominal administration fee before each academic year. Private universities in Germany can be expensive, and the burden of paying the fees falls on the students. Admission to private universities is also relatively competitive as there are fewer of them compared to public universities.\n\nGermany’s education system is based on a liberal law that ensures access to education for everyone, regardless of their financial status. This means that college tuition fees have been waived in some areas and reduced in others to make education more accessible to all.\n\nIn terms of the education itself, German education can be more theoretical than other systems, with a significant amount of time spent in classrooms taking theoretical lectures from professors. However, to balance the equation, students are required to prepare assignments and practical projects. Speeches are also an essential aspect of German education, with grades depending on a combination of all these factors.\n\nWhy Study in Germany?\nGermany has emerged as one of the top destinations for international students seeking higher education abroad. With its highly regarded universities, top-notch academic programs, and world-renowned research facilities, it’s no surprise that so many students are drawn to studying in Germany.\n\nHere are a few reasons why studying in Germany might be the right choice for you:\nHigh-Quality Education: Germany is home to some of the best universities in the world, known for their academic excellence and rigorous curriculum. German universities are especially renowned for their programs in engineering, science, and technology, but they also offer a wide range of courses in other fields, such as business, economics, and humanities.\nAffordable Tuition Fees: Compared to other popular study destinations like the US or the UK, studying in Germany is relatively affordable. Public universities in Germany offer free tuition to all students, including international students. Private universities also offer comparatively lower tuition fees, making it easier for students to pursue their academic goals without having to worry about financial constraints.\nDiversity and Multiculturalism: Germany is a melting pot of cultures, with a large number of international students and a diverse population. This multicultural environment offers students a unique opportunity to learn and engage with people from different backgrounds, enriching their cultural understanding and personal growth.\nCareer Prospects: Graduates from German universities are highly sought after by employers around the world. Germany’s strong economy and thriving job market make it an attractive destination for students who want to build successful careers after graduation. Additionally, international students are allowed to stay in Germany for up to 18 months after graduation to search for employment, giving them ample time to find the right job.\nVibrant Student Life: Studying in Germany is not just about academics; it also offers an enriching and exciting student life. German universities have a vibrant social scene, with numerous student clubs and organizations, sports teams, and cultural events. Students can also take advantage of Germany’s central location in Europe to travel and explore different cultures and countries.\nOverall, studying in Germany offers students an exceptional academic experience, a multicultural environment, and a wide range of career opportunities. With its world-class universities and affordable education, Germany is an ideal destination for students seeking higher education abroad.\nEducation System in Germany:\nIn Germany, higher education is primarily provided by universities, technical universities, and universities of applied sciences. The education system is structured in a way that students can pursue undergraduate and graduate studies.\n\nHere’s an overview of the education system for degree and masters in Germany:\n1. Bachelor’s Degree:\nThe Bachelor’s degree is a three-year undergraduate program that provides students with a solid foundation in their chosen field of study. To pursue a Bachelor’s degree in Germany, students must have a secondary school leaving certificate or equivalent qualification. The language of instruction is primarily German, but some universities offer English-taught programs.\n\n2. Master’s Degree:\nAfter completing their Bachelor’s degree, students can pursue a two-year Master’s degree in Germany. This degree focuses on more specialized knowledge and prepares students for research or professional practice. To apply for a Master’s program, students must have a Bachelor’s degree or equivalent qualification. The language of instruction is primarily German, but many universities offer English-taught programs as well.\n\n3. Doctorate Degree:\nThe Doctorate degree, also known as a Ph.D., is the highest academic degree in Germany. It usually takes three to five years to complete and involves conducting original research in a chosen field. To apply for a Doctorate degree, students must have a Master’s degree or equivalent qualification. The language of instruction is primarily German, but some universities offer English-taught programs as well.\n\nAdmission requirements:\nTo be admitted to a university or college in Germany, students must meet the following requirements:\n\n1. Language Proficiency:\nGerman is the primary language of instruction, so students must have a good command of the language to pursue their studies. Most universities require students to take the TestDaF (Test of German as a Foreign Language) or DSH (German Language University Entrance Examination) before applying.\n\n2. Academic Qualifications:\nTo pursue a Bachelor’s or Master’s degree in Germany, students must have a secondary school leaving certificate or equivalent qualification. For a Master’s degree, students must have a Bachelor’s degree or equivalent qualification.\n\n3. Entrance Examinations:\nSome universities require students to take entrance examinations to assess their academic abilities and suitability for the chosen program.\n\n4. Tuition Fees:\nIn Germany, most universities do not charge tuition fees, but students are required to pay a semester fee that covers administrative costs, social services, and other charges.\nIn conclusion, the education system for degree and masters in Germany is structured to provide students with a solid foundation in their chosen field of study. The admission requirements are stringent, but the education system provides students with a high-quality education that prepares them for professional or research careers.\nTop Universities in the Germany\n\nAlthough public colleges are the most sought-after in the nation, getting into them is difficult. To be considered for admittance to public colleges in Germany, your application would need to demonstrate exceptional academic achievement and a certificate of German language proficiency.\n\nCandidates have the option of attending private universities in Germany that offer an equal standard of education but a simpler admissions procedure.\n\nBelow mentioned are the top 10 universities in Germany:\nTechnische Universität München\nLudwig-Maximilians-Universität München\nRuprecht-Karls-Universität Heidelberg\nHumboldt-Universität zu Berlin\nFreie Universität Berlin\nKIT, Karlsruher Institut für Technologie\nRheinisch-Westfälische Technische Hochschule Aachen\nTechnische Universität Berlin\nTechnische Universität Dresden\nEberhard Karls Universität Tübingen\nUniversität Freiburg\nTop Courses in Germany\nWhile there are many programmes in Germany for students who want to study overseas. But Germany is frequently referred to as the epicentre of technical education. Germany’s technical colleges are among the world’s top institutions for studying engineering.\n\nIn Germany, popular shows include:\nComputer Science and Information Technology (IT)\nEngineering Studies\nSocial Sciences\nManagement Studies\nHumanities and creative arts\nCost of Studying in Germany:\nPrivate university enrollments must pay tuition expenses, whereas public university enrollments in Germany are funded by the government.\n\nCandidates who choose to enrol in public universities in Germany would be required to pay between 300 and 500 euros per semester at the beginning of each semester.Private higher education institutions with comparable quality will charge a higher tuition rate for their degrees.\n\nCost of studying in Germany by University\nUniversity\tCost of studying in Germany\nPublic University\tEUR 300-500 /Semester\nPrivate University\t12,000 – 15,000 euros/year\nCost of studying in Germany by Course\nPopular Courses\tCost of studying in Germany\nMBA\tINR 13.12 Lakhs\nMA\tINR 1.00 Lakh\nBTech\tINR 1.50 Lakhs\nBSc\tINR 80.0K\nCost of Living in Germany\nHousing, food, apparel, and recreational activities are typically included in the definition of living expenses. Each year, based on the prevailing economic conditions and the relevant fee structure, each university requests a monthly stipend to cover the student’s living expenses in the country as well as his educational expenses; this money is deposited into a Blocked Account.\n\nConsidering the rate of inflation, the minimum quantity required in the Blocked Account to study in Germany as of September 2022 is €11,172 per year or €931 per month. This would include rent, transportation, food, apparel, learning materials, health insurance, telephone, Internet, radio and television licence fees, and leisure activities.\n\nGerman Study Visa\nIf you intend to remain in Germany as a student for more than 90 days, you must obtain a residence permit or a German Study Visa. A German Student Visa costs €75, which is paid for in INR. However, the visa processing time can vary based on a number of factors. If all of your documents are in order, it may take up to 25 days for your application to be processed.\n\nIn some instances, you may be required to submit additional documentation, which can extend the processing time by up to 12 weeks. To avoid any delays, it is advisable to submit all required documents at once.\n\nStudent visa requirements for Germany\nYou will have to apply for your German Student Visa in person. Visa fees amount to €75 (to be paid in INR). In addition, you should provide two sets of application documents containing the following documents:\n\nValid passport\nCopy of your passport’s information page (A4 size copy)\nApplication form\nA declaration stating the information provided is true and complete information\nAPS Certificate: Mandatory component November 2022 onwards\nCover Letter explaining the reason for your visa application. You may be required to submit a German translation of this document.\nLetter of Admission from a German University\nUniversity Certificates and transcripts – Degree certificates and mark sheets\nProof of Language Proficiency (German language test scores). Applicants for PhD studies and Erasmus Mundus Scholarship holders are exempt from this rule.\nProof of funds\n3 passport pictures according to biometric specifications, not older than 6 months\nDemand Draft for the Student Visa Fee\nGerman Permanent Residence Permit\nOnce a candidate has discovered a job he wishes to accept, he is required to apply for a work permit using the ‘Job Seeking Visa’ he previously obtained. The applicant may reside in Germany while their application is being processed. Moreover, if the candidate wishes to reside permanently in Germany (PR in Germany), he or she can apply for a “EU Blue Card” – Residence Permit as early as two years after receiving a work permit. The EU Blue Card is a permit for permanent residence in European countries.\n\nHowever, if the candidate applies for an EU Blue Card, he will be permitted to reside and work in any EU state. To be eligible to apply for an EU Blue Card, the applicant must be offered an employment paying at least €53,000 ($57,844) annually, or €41,808 ($45,629) annually for mathematicians, engineers, natural scientists, technicians, or physicians. As part of the admissions process, applicants are advised to consult the foreign residents’ registration office for guidance on which permit to apply for and what documents they will need.\n\nScholarships to study in Germany:\nUniversities may also offer merit-based scholarships as a means for applicants to reduce their tuition costs. However, students will be required to demonstrate an exceptional academic record in order to receive a scholarship of greater value.\n\nThe German Academic Exchange Service, or DAAD, is one of the most common sources of funding for study in Germany. In addition to assisting you in selecting a suitable college, the organisation provides a variety of scholarship opportunities based on your chosen discipline or field of study. Below mentioned are the top 10 scholarships you can check if you are planning to go to this university:\n\nList of the top 10 scholarships to study in Germany :\nDAAD Scholarships\nErasmus Scholarships\nEinstein International Postdoctoral Fellowship\nHeinrich Boell Scholarships for International Students\nHumboldt Research Fellowships for Postdoctoral Researchers\nKonrad-Adenauer-Stiftung (KAS) Scholarships\nKurt Hansen Science Scholarships\nMarie Curie International Incoming Fellowships (IIF)\nMawista Scholarship\nDeutschland Stipendium\nPart-Time Work Options for International Students in Germany\nInternational students studying in Germany will be permitted to work a total of 120 full days or 240 half days per year. During the semester, a student may not work more than 20 hours per week. During the summer break, however, students can work full-time. The option for international students to work part-time in Germany is included with the German Study Visa and does not require a separate application. Starting in January 2022, the minimum wage in Germany will be €12 per hour.\n\nPopular Job Sectors in Germany\nThe German economy is expected to expand by 4.1% in 2022 and 2.4% in 2023, according to a comprehensive report by the Organization for Economic Co-operation and Development. (OECD). Even though the effects of the pandemic have been severe, we can still anticipate a prosperous future in the job market.\n\nTop sectors in Germany for Indian graduates:\nBuilding & Construction Sector\nElectrical and Electronics Industry\nHealth Sector and Medicine\nInformation Technology and Telecommunications\nMechanical and Automotive Sector\nStudy in Germany FAQs\n1. What is the language of instruction in German universities?\nThe language of instruction in German universities is mostly German. However, many universities offer courses in English, especially at the postgraduate level.\n\n2. What are the accommodation options for international students in Germany?\nInternational students in Germany can choose from various accommodation options such as student dormitories, shared apartments, and private rooms. Some universities also offer on-campus housing facilities.\n\n3. What are the job prospects for international students in Germany after graduation?\nGermany has a strong economy and a low unemployment rate, making it an attractive destination for international graduates. Many multinational companies are based in Germany, providing ample job opportunities for graduates.\n\nAdditionally, graduates can also apply for a job-seeking visa, which allows them to stay in Germany for up to 18 months after graduation to look for a job.",
-  };
+  name: "Germany",
+  slug: "germany",
+  sourceUrl: "https://www.daad.de/en/studying-in-germany/",
+  hero: { eyebrow: "STUDY IN GERMANY", title: "Study in Germany", description: "Germany combines engineering excellence, technical education, research and industrial innovation with international academic pathways and selected affordable public-university opportunities.", artwork: "/monument-germany.webp" },
+  rawContent: `Engineering excellence. Research depth. Industrial innovation.
+
+Why study in Germany?
+Germany is known for engineering, technology, research, applied education and access to an established industrial and innovation ecosystem.
+Engineering, technology and research institutions: Explore strong technical and scientific education environments.
+Relatively affordable public education: Many public universities charge no tuition in defined cases, though semester contributions and important exceptions apply.
+Universities of applied sciences: Professionally oriented programmes, laboratory work and applied industry projects.
+Research and innovation: Activity across advanced manufacturing, AI, sustainability and industrial technology.
+Selected English-taught courses: Some programmes are taught in English, particularly at postgraduate level; availability is course-specific.
+Industrial and innovation ecosystem: Germany offers established links to manufacturing, automotive, software and research environments.
+
+Types of universities and popular programmes
+Research universities: Broad academic education, scientific research and postgraduate opportunities.
+Technical universities: Engineering, computer science, mathematics and technology.
+Universities of applied sciences: Professionally oriented programmes, laboratory work and applied industry projects.
+Mechanical Engineering
+Automotive Engineering
+Computer Science
+Artificial Intelligence
+Robotics
+Data Science
+Renewable Energy
+Business Analytics
+Supply Chain Management
+
+Universities to explore
+Technical University of Munich: Technical and research-oriented university pathway.
+RWTH Aachen University: Engineering and technology-focused academic environment.
+Heidelberg University: Research university pathway across broad academic disciplines.
+Karlsruhe Institute of Technology: Science, engineering and technology-focused institution.
+Technical University of Berlin: Technical university pathway in Berlin.
+University of Stuttgart: Academic environment with strong technical and engineering relevance.
+University of Mannheim: University pathway with business and social-science relevance.
+Selected universities of applied sciences: Explore professionally oriented institutions and applied programmes through the relevant official directories.
+Descriptions are intentionally limited to supplied positioning. Verify current programmes, requirements and official links directly.
+
+Eligibility and application process
+General requirements: Eligibility depends on previous qualifications, programme prerequisites and language requirements.
+Undergraduate admission: Applicants need a recognised university entrance qualification. Some international qualifications may require additional preparation through a Studienkolleg or another recognised pathway.
+Studienkolleg: A preparatory route for applicants who do not directly meet the relevant university entrance requirements. It is not required for every Indian student; eligibility depends on the qualification and chosen programme.
+Postgraduate admission: Applicants generally need a recognised bachelor's degree, relevant academic credits and subject background. Programme-specific prerequisites may apply.
+German-taught programmes: Evidence of German language proficiency may be required.
+English-taught programmes: Accepted English language qualifications may be required. There is no single universal score threshold for every course.
+Direct university application: Some institutions accept applications directly.
+uni-assist application: Some institutions use uni-assist to assess and process applications; it is not mandatory for every university.
+Application decision flow: Identify the university and programme, check its requirements, verify whether it accepts direct applications or uses uni-assist, prepare documents, submit and monitor the application.
+
+Cost of studying in Germany
+Public university tuition: Many public universities charge no tuition for bachelor's and selected consecutive master's programmes, but semester contributions still apply.
+Important exceptions: Baden-Württemberg has non-EU tuition arrangements, and certain Technical University of Munich programmes or specialist degrees may charge tuition. Confirm current institutional rules; exact exception amounts are not assumed here.
+Private universities and specialised programmes: Private universities and specialised master's programmes may have considerably higher tuition fees.
+Indicative living budget: Approximately €1,150 per month. This is a planning reference, not a guaranteed or fixed official cost; actual expenses depend on city and lifestyle.
+Budget reminder: Budget for the complete study period, including semester contributions, accommodation, health insurance and everyday living expenses.
+
+Scholarships
+DAAD Scholarships: National and international scholarship opportunities for eligible students and researchers.
+Deutschlandstipendium: University-linked funding opportunities for eligible applicants.
+University funding: Merit-based and institution-level awards may be available.
+Research awards: Selected research-related opportunities depend on study level, programme and applicant background.
+Scholarship eligibility and funding vary. Amounts, deadlines and coverage are not guaranteed.
+Official DAAD reference: https://www.daad.de/en/studying-in-germany/
+
+Student visa and residence
+Confirm the admission pathway: Secure admission and identify the applicable study route.
+Identify visa requirements: Non-EU students generally require the appropriate national visa or residence permission.
+Prepare financial evidence: A blocked account or another accepted form of financial evidence may be required; it is not the only possible form in every circumstance.
+Arrange health insurance: Meet the applicable insurance requirement.
+Complete the visa application: Follow current official German government and embassy instructions.
+Complete residence formalities: Follow the required procedures after arrival, where applicable.
+Requirements, charges, processing times and documentation vary. Verify current details through official sources.
+
+Career opportunities
+Engineering: Industrial, technical and infrastructure pathways.
+Software: Software development, digital systems and technology roles.
+Automation: Robotics, manufacturing and intelligent systems.
+Automotive technology: Vehicle engineering, mobility and industrial innovation.
+Research: Universities, laboratories and applied research environments.
+Industrial innovation: Advanced manufacturing, energy and technology ecosystems.
+18-month post-study job-search residence permit: Eligible non-EU graduates of German universities may receive up to 18 months to look for qualified employment, subject to applicable immigration conditions.
+This pathway is for seeking suitable employment and is not an automatic permanent-residence route. Graduates must meet the relevant rules. German language skills can significantly support professional integration.
+
+Frequently asked questions
+What types of universities are available in Germany?
+Students can compare research universities, technical universities and universities of applied sciences. Their teaching and research approaches differ.
+
+Is public university education free in Germany?
+Many public universities charge no tuition in defined cases, but semester contributions and important state, programme and institutional exceptions apply.
+
+Does every Indian student need Studienkolleg?
+No. The need for a preparatory route depends on the applicant's qualification and chosen programme.
+
+Do all German universities use uni-assist?
+No. Some institutions accept direct applications, while others use uni-assist.
+
+Can international students study in Germany in English?
+Some selected courses, particularly at postgraduate level, are taught in English. Confirm the language of instruction for the chosen programme.
+
+What is the indicative cost of living?
+An indicative planning budget is approximately €1,150 per month, but actual costs depend on city and lifestyle.
+
+Are scholarships available?
+DAAD, university and research-related opportunities exist, subject to eligibility and availability.
+
+Can graduates stay in Germany after study?
+Eligible graduates may explore the up-to-18-month job-search residence pathway under current rules. It does not guarantee employment or permanent residence.
+
+Official resources
+DAAD – Study in Germany: https://www.daad.de/en/studying-in-germany/
+uni-assist – Applications: https://www.uni-assist.de/en/
+Make it in Germany – Graduate pathways: https://www.make-it-in-germany.com/en/staying-in-germany-after-studies
+European Commission – Germany profile: https://education.ec.europa.eu/study-in-europe/country-profiles/all-country-profiles/germany
+
+Your next step
+Find a German university that matches your academic preparation, preferred learning style and career ambitions.
+CTA: Explore Universities in Germany`,
+};

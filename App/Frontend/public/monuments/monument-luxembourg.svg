@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" role="img" aria-labelledby="title">
+  <title id="title">Luxembourg old city inspired illustration</title>
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8efff"/><stop offset="1" stop-color="#f7e8ff"/></linearGradient></defs>
+  <path fill="url(#sky)" d="M0 0h800v620H0z"/>
+  <path fill="#173b74" opacity=".13" d="M0 510h800v110H0z"/>
+  <g stroke="#173b74" stroke-width="10" stroke-linejoin="round">
+    <path fill="#f6ddae" d="M118 305h170v240H118z"/><path fill="#ff947f" d="M288 360h190v185H288z"/><path fill="#e7edf8" d="M478 285h205v260H478z"/>
+    <path fill="#173b74" d="M95 305l108-94 108 94zM455 285l125-105 126 105z"/>
+    <path fill="#fff" d="M157 370h92v112h-92zm181 48h90v78h-90zm186-60h112v124H524z"/>
+    <path fill="#8cc7a4" d="M28 500h744v64H28z"/>
+  </g>
+</svg>

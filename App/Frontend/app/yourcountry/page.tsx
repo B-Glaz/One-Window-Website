@@ -24,7 +24,6 @@ export default function YourCountryPage() {
 
       <section className="your-country-hero">
         <div className="your-country-intro">
-          <p className="eyebrow">Choose your next chapter</p>
           <h1>
             Book free counselling{" "}
             <span>session</span>

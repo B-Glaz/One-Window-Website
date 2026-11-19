@@ -124,16 +124,19 @@
 
 .personCard {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
     padding: 14px;
     border: 1px solid #dce5f3;
     border-radius: 28px;
-    background: rgb(255 255 255 / .72);
+    background: rgb(255 255 255 / .92);
     box-shadow: 0 18px 48px rgb(20 51 105 / .08);
-    transition: transform .5s ease, box-shadow .5s ease
+    overflow: hidden;
+    transition: box-shadow .35s ease
 }
 
-.personCard:hover {
-    transform: translateY(-8px);
+.personCardOpen {
     box-shadow: 0 24px 58px rgb(20 51 105 / .18)
 }
 
@@ -151,27 +154,47 @@
 }
 
 .personCard h3 {
-    margin: 18px 4px 5px;
+    margin: 16px 4px 4px;
     font-size: 18px
 }
 
-.personCard p {
-    margin: 0 4px 18px;
-    font-size: 14px;
+.personIdentity {
+    min-height: 86px
+}
+
+.personToggle,
+.personToggleSpacer {
+    margin: 8px 4px 0;
+    min-height: 18px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #0c71c3;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer
+}
+
+.personToggleSpacer {
+    cursor: default
+}
+
+.personPanelCopy p {
+    margin: 0 0 14px;
+    font-size: 15px;
+    line-height: 1.65;
     color: #53698f
 }
 
-.personCard a {
-    position: absolute;
-    right: 18px;
-    bottom: 16px;
-    width: 30px;
-    height: 30px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: #143369;
-    color: white
+.personSummary {
+    color: #143369 !important;
+    font-weight: 650
+}
+
+.personExpertise {
+    padding-top: 4px;
+    border-top: 1px solid #dce5f3
 }
 
 .peopleSection {
@@ -199,16 +222,82 @@
 
 .peopleGrid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 16px
 }
 
+.peopleRow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start
+}
+
 .peopleGrid .personCard {
-    min-height: 365px
+    min-height: 0
 }
 
 .peopleGrid .personPlaceholder {
-    min-height: 150px
+    min-height: 0
+}
+
+.personCardOpen {
+    border-color: #0c71c3;
+    box-shadow: 0 24px 58px rgb(20 51 105 / .18)
+}
+
+.personPanel {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(220px, 280px) 1fr;
+    gap: 28px;
+    padding: 22px;
+    border: 1px solid #dce5f3;
+    border-radius: 28px;
+    background: rgb(255 255 255 / .96);
+    box-shadow: 0 24px 58px rgb(20 51 105 / .12);
+    animation: personPanelIn .35s cubic-bezier(.2, .7, .2, 1)
+}
+
+.personPanelPhoto {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    max-height: 420px;
+    border-radius: 22px
+}
+
+.personPanelPhoto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover
+}
+
+.personPanelCopy {
+    min-width: 0
+}
+
+.personPanelCopy .personIdentity {
+    min-height: 0;
+    margin-bottom: 12px
+}
+
+.personPanelCopy h3 {
+    margin: 0 0 4px;
+    font-size: 28px
+}
+
+@keyframes personPanelIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
 }
 
 .peopleGrid .personPlaceholder small {
@@ -305,7 +394,32 @@
 
 .quotePlaceholder {
     min-height: 330px;
-    border-radius: 34px
+    border-radius: 34px;
+    overflow: hidden;
+    padding: 0;
+    position: relative
+}
+
+.heroPlaceholder,
+.quotePlaceholder {
+    overflow: hidden;
+    padding: 0;
+    position: relative
+}
+
+.heroPlaceholder img,
+.quotePlaceholder img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block
+}
+
+.quotePlaceholder img {
+    transform: scale(1.2);
+    transform-origin: center 16%
 }
 
 .quoteCard {
@@ -358,7 +472,7 @@
 
 @media(max-width:1100px) {
     .peopleGrid {
-        grid-template-columns: repeat(4, minmax(0, 1fr))
+        grid-template-columns: 1fr
     }
 }
 
@@ -383,8 +497,13 @@
         width: min(100% - 40px, 720px)
     }
 
-    .peopleGrid {
+    .peopleRow {
         grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .personPanel {
+        grid-template-columns: 200px 1fr;
+        gap: 20px
     }
 }
 
@@ -419,12 +538,18 @@
         grid-template-columns: 1fr
     }
 
-    .peopleGrid {
+    .peopleRow,
+    .personPanel {
         grid-template-columns: 1fr
     }
 
+    .personPanelPhoto {
+        aspect-ratio: 1 / 1;
+        max-height: 280px
+    }
+
     .personPlaceholder {
-        min-height: 180px
+        min-height: 0
     }
 
     .quoteCard {
@@ -446,6 +571,7 @@ html[data-theme="dark"] .page {
 }
 
 html[data-theme="dark"] .personCard,
+html[data-theme="dark"] .personPanel,
 html[data-theme="dark"] .quoteCard {
     background: rgb(16 52 102 / .76);
     border-color: rgb(130 190 255 / .22)
@@ -466,6 +592,7 @@ html[data-theme="dark"] .process {
 
 html[data-theme="dark"] .proofRow span,
 html[data-theme="dark"] .personCard p,
+html[data-theme="dark"] .personPanelCopy p,
 html[data-theme="dark"] .step p {
     color: #c7d8f2
 }
@@ -504,12 +631,7 @@ html[data-theme="dark"] .step p {
 }
 
 .personCard {
-    backdrop-filter: blur(14px);
-    transition: transform .5s cubic-bezier(.2, .7, .2, 1), box-shadow .5s ease
-}
-
-.personCard:hover {
-    transform: translateY(-8px) rotate(.25deg)
+    backdrop-filter: blur(14px)
 }
 
 .peopleSection {
@@ -546,70 +668,68 @@ html[data-theme="dark"] .heroCopy p {
 @media(prefers-reduced-motion:reduce) {
 
     .heroPlaceholder,
-    .personCard {
-        transition: none
+    .personCard,
+    .personPanel {
+        transition: none;
+        animation: none
     }
 
-    .heroPlaceholder:hover,
-    .personCard:hover {
+    .heroPlaceholder:hover {
         transform: none
     }
 }
 
-/* Keep every portrait inside its card while allowing person-specific crops. */
+/* Square frames match the 1080px headshots so each face stays fully in frame. */
 .personPlaceholder {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    height: auto;
     min-height: 0;
-    height: 220px;
     overflow: hidden;
     padding: 0;
     position: relative
 }
 
 .personPlaceholder img {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: var(--image-position, 50% 30%);
-    transform: scale(var(--image-scale, 1));
+    object-position: var(--image-position, 50% 42%);
     border-radius: inherit
 }
 
 .peopleGrid .personPlaceholder {
-    height: 150px
+    aspect-ratio: 1 / 1;
+    height: auto
 }
 
 .personCard[data-person="anurag-jain"] .personPlaceholder img {
-    --image-position: 50% 25%;
-    --image-scale: 1
+    --image-position: 50% 38%
 }
 
 .personCard[data-person="ankit-jain"] .personPlaceholder img {
-    --image-position: 50% 30%;
-    --image-scale: 1
+    --image-position: 50% 36%
 }
 
 .personCard[data-person="vanita-jain"] .personPlaceholder img {
-    --image-position: 50% 25%;
-    --image-scale: 1
+    --image-position: 50% 40%
 }
 
 .personCard[data-person="pratiksha-misra"] .personPlaceholder img {
-    --image-position: 50% 30%;
-    --image-scale: 1
+    --image-position: 50% 34%
 }
 
 .personCard[data-person="rakesh"] .personPlaceholder img {
-    --image-position: 50% 30%;
-    --image-scale: 1
+    --image-position: 50% 32%
 }
 
 .personCard[data-person="laxmi-kommu"] .personPlaceholder img {
-    --image-position: 50% 25%;
-    --image-scale: 1
+    --image-position: 50% 22%
 }
 
 .personCard[data-person="sravanthi-gundu"] .personPlaceholder img {
-    --image-position: 50% 25%;
-    --image-scale: 1
+    --image-position: 50% 38%
 }

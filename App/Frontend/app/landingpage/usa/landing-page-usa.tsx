@@ -51,7 +51,7 @@ function renderScholarshipText(text: string) {
 }
 
 function SectionHeading({
-  eyebrow,
+  eyebrow: _eyebrow,
   title,
   copy,
 }: {
@@ -61,7 +61,6 @@ function SectionHeading({
 }) {
   return (
     <div className={styles.sectionHeading}>
-      <p>{eyebrow}</p>
       <h2>{title}</h2>
       {copy ? <div>{copy}</div> : null}
     </div>
@@ -116,7 +115,6 @@ export function UsaLandingPage({ formPlacement = "top" }: { formPlacement?: "top
       {formPlacement === "top" ? <section className={styles.hero}>
         <div className={styles.canvas}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>{content.hero.eyebrow}</p>
             <h1>{content.hero.title}</h1>
             <p className={styles.heroDescription}>{content.hero.description}</p>
             <div className={styles.heroActions}>
@@ -152,7 +150,6 @@ export function UsaLandingPage({ formPlacement = "top" }: { formPlacement?: "top
             />
             <div className={styles.overviewLeadShade} />
             <div className={styles.overviewLeadCopy}>
-              <p className={styles.eyebrow}>USA study guide</p>
               <h2>Why study in the USA?</h2>
               <p>The US higher education system offers flexibility, academic depth and opportunities to combine classroom learning with research, internships and campus experiences.</p>
             </div>
@@ -425,7 +422,6 @@ export function UsaLandingPage({ formPlacement = "top" }: { formPlacement?: "top
       <section className={styles.consultation} id="usa-consultation">
         <div className={`${styles.container} ${styles.consultationGrid} ${formPlacement === "top" ? styles.singleColumn : ""}`}>
           <div>
-            <p className={styles.eyebrow}>{content.finalCta.eyebrow}</p>
             <h2>{content.finalCta.title}</h2>
             <p>{content.finalCta.description}</p>
             <ul className={styles.consultationBenefits}>

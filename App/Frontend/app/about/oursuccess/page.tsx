@@ -1,10 +1,25 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, GraduationCap, Trophy, Users } from "lucide-react";
 import { Footer } from "../../components/footer";
+import { MediaImage } from "../../components/media-image";
 import { Navigation } from "../../components/navigation";
+import { StudentTestimonials } from "../../components/student-testimonials";
 import styles from "../results/results.module.css";
 
-const destinations = ["Boston University", "Northeastern University", "Columbia University", "Arizona State University", "UMass Boston", "New York University"];
+const leaders = [
+  ["Anurag Jain", "Executive Director", "/Leadership/Anurag.webp", "center 24%"],
+  ["Ankit Jain", "Executive Director", "/Leadership/Ankit.webp", "center 20%"],
+  ["Vanita Jain", "Executive Director", "/Leadership/Vanita.webp", "center 22%"],
+] as const;
+
+const destinations = [
+  ["Boston University", "/images/university-campus-thumbnail.svg"],
+  ["Northeastern University", "/images/university-campus-thumbnail.svg"],
+  ["Columbia University", "/images/university-campus-thumbnail.svg"],
+  ["Arizona State University", "/images/university-campus-thumbnail.svg"],
+  ["UMass Boston", "/images/university-campus-thumbnail.svg"],
+  ["New York University", "/images/university-campus-thumbnail.svg"],
+] as const;
 const outcomes = [
   ["Boston University", "Entrepreneurship and Innovation", "Profile evaluation, university selection and visa guidance."],
   ["Northeastern University", "MS Mechanical Engineering", "Application planning and interview preparation."],
@@ -13,8 +28,6 @@ const outcomes = [
   ["UMass Boston", "Graduate programme", "Programme selection with visa support."],
   ["NYU", "Transfer admission", "A clearer transfer plan and next-step timeline."],
 ];
-const people = ["Ashish Saraf", "Ishaan Purey", "Riya Sancheti", "Shivam Sibal", "Prakshi", "Vyshnavi"];
-
 export default function OurSuccessPage() {
   return (
     <main className={styles.page}>
@@ -22,23 +35,22 @@ export default function OurSuccessPage() {
 
       <section className={styles.hero}>
         <div>
-          <span className={styles.kicker}>Our success</span>
           <h1>Real journeys.<br /><em>Remarkable</em> next steps.</h1>
           <p>Our students have reached world-class universities and are building successful careers across the globe.</p>
           <span className={styles.orangeRule} />
         </div>
-        <div className={styles.heroPlaceholder}>Hero image placeholder<br /><small>Add image URL in content configuration</small></div>
+        <div className={styles.heroPlaceholder}><MediaImage src="/premium/premium-mentorship-hero.jpg" alt="" fit="cover" position="center 35%" /></div>
       </section>
 
       <section className={styles.stats}>
-        {[["17+", "Years of experience", GraduationCap], ["13K+", "Student profiles processed", Users], ["98%", "Admissions and visas approved", CheckCircle2], ["$12M", "Successful scholarships", Trophy]].map(([value, label, Icon]) => (
+        {[["18+", "Years of experience", GraduationCap], ["13K+", "Student profiles processed", Users], ["98%", "Admissions and visas approved", CheckCircle2], ["$12M", "Successful scholarships", Trophy]].map(([value, label, Icon]) => (
           <article key={label as string}><Icon size={23} /><strong>{value as string}</strong><span>{label as string}</span></article>
         ))}
       </section>
 
       <section className={`${styles.section} ${styles.difference}`}>
         <div><span className={styles.orangeRule} /><h2>What makes the difference</h2><p>At One Window, students receive personalised, coordinated and expert support, from choosing the right course to settling in abroad.</p><Link href="/#consultation">Our approach <ArrowRight size={16} /></Link></div>
-        <div className={styles.widePlaceholder}>Story image placeholder</div>
+        <div className={styles.widePlaceholder}><MediaImage src="/premium/premium-mentorship-conversation.jpg" alt="" fit="cover" position="center 40%" /></div>
       </section>
 
       <section className={styles.section}>
@@ -48,7 +60,7 @@ export default function OurSuccessPage() {
 
       <section className={styles.section}>
         <div className={styles.sectionTitle}><span className={styles.orangeRule} /><h2>Our leadership</h2><p>A team of passionate experts, dedicated to your success.</p></div>
-        <div className={styles.leadership}>{[["Arjun Mehta", "Co-founder and CEO"], ["Rhea Sharma", "Co-founder and COO"], ["Kabir Nair", "Co-founder and CTO"]].map(([name, role]) => <article key={name}><div className={styles.personPlaceholder}>Leadership image placeholder</div><div><h3>{name}</h3><p>{role}</p></div></article>)}</div>
+        <div className={styles.leadership}>{leaders.map(([name, role, image, position]) => <article key={name}><div className={styles.personPlaceholder}><MediaImage src={image} alt="" fit="cover" position={position} /></div><div><h3>{name}</h3><p>{role}</p></div></article>)}</div>
       </section>
 
       <section className={styles.expertBand}><Users size={64} /><div><h2>Our expert consultants</h2><p>Get guidance from experienced study-abroad consultants who understand your goals and know what it takes to get you there.</p></div></section>
@@ -60,7 +72,7 @@ export default function OurSuccessPage() {
 
       <section className={styles.section}>
         <div className={styles.sectionTitle}><span className={styles.orangeRule} /><h2>Where our students are headed</h2><p>Students choose different destinations, courses and futures. The common thread is a clearer plan for what comes next.</p></div>
-        <div className={styles.destinationGrid}>{destinations.map((destination) => <article key={destination}><div className={styles.destinationPlaceholder}>Campus image placeholder</div><strong>{destination}</strong></article>)}</div>
+        <div className={styles.destinationGrid}>{destinations.map(([destination, image]) => <article key={destination}><div className={styles.destinationPlaceholder}><MediaImage src={image} alt="" fit="cover" position="center 18%" /></div><strong>{destination}</strong></article>)}</div>
       </section>
 
       <section className={styles.section}>
@@ -70,10 +82,10 @@ export default function OurSuccessPage() {
 
       <section className={styles.section}>
         <div className={styles.sectionTitle}><span className={styles.orangeRule} /><h2>The people behind every milestone</h2></div>
-        <div className={styles.peopleGrid}>{people.map((person) => <article key={person}><div className={styles.personPlaceholder}>Student image placeholder</div><strong>{person}</strong><small>One Window student</small><p>Found a clearer next step with the right guidance and support.</p></article>)}</div>
+        <StudentTestimonials />
       </section>
 
-      <section className={styles.opportunityBand}><div><h2>A world of opportunities awaits our students.</h2><p>From top universities to global career paths, our students are building a future without limits.</p></div><div className={styles.opportunityPlaceholder}>Global opportunity image placeholder</div></section>
+      <section className={styles.opportunityBand}><div><h2>A world of opportunities awaits our students.</h2><p>From top universities to global career paths, our students are building a future without limits.</p></div><div className={styles.opportunityPlaceholder}><MediaImage src="/premium/premium-mentorship-planning.jpg" alt="" fit="cover" position="center 40%" /></div></section>
 
       <section className={styles.finalCta}><div><h2>Your next chapter starts here.</h2><p>Get free counselling from our experts and start your study abroad journey today.</p></div><Link className="button button-primary" href="/#consultation">Book a counselling session <ArrowRight size={17} /></Link></section>
       <Footer />

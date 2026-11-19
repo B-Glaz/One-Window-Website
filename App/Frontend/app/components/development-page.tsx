@@ -24,7 +24,6 @@ export function DevelopmentPage({
           <div className="development-icon" aria-hidden="true">
             <Sparkles size={22} />
           </div>
-          <p className="eyebrow">{eyebrow}</p>
           <h1>{title}</h1>
           <p className="development-description">{description}</p>
           <div className="development-actions">

@@ -24,7 +24,7 @@ import theme from "./malta-landing.module.css";
 const sectionIcons = [GraduationCap, BookOpen, Landmark];
 
 function SectionHeading({
-  eyebrow,
+  eyebrow: _eyebrow,
   title,
   copy,
 }: {
@@ -34,7 +34,6 @@ function SectionHeading({
 }) {
   return (
     <div className={styles.sectionHeading}>
-      <p>{eyebrow}</p>
       <h2>{title}</h2>
       {copy ? <div>{copy}</div> : null}
     </div>
@@ -93,7 +92,6 @@ export function MaltaLandingPage({ formPlacement = "top" }: { formPlacement?: "t
       {formPlacement === "top" ? <section className={`${styles.hero} ${theme.hero}`}>
         <div className={`${styles.canvas} ${theme.heroCanvas}`}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>{content.hero.eyebrow}</p>
             <h1>{content.hero.title}</h1>
             <p className={styles.heroDescription}>{content.hero.description}</p>
             <div className={styles.heroActions}>
@@ -130,7 +128,6 @@ export function MaltaLandingPage({ formPlacement = "top" }: { formPlacement?: "t
       >
         <div className={styles.previousCanvas}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>Mediterranean study, planned clearly</p>
             <h2>Malta can be a strong fit, when the course and budget are real.</h2>
             <p className={styles.heroDescription}>
               Compare recognition, outcomes, total cost and permit rules before
@@ -492,7 +489,6 @@ export function MaltaLandingPage({ formPlacement = "top" }: { formPlacement?: "t
       >
         <div className={`${styles.container} ${styles.consultationGrid} ${formPlacement === "top" ? styles.singleColumn : ""}`}>
           <div>
-            <p className={styles.eyebrow}>{content.finalCta.eyebrow}</p>
             <h2>{content.finalCta.title}</h2>
             <p>{content.finalCta.description}</p>
             <ul className={styles.consultationBenefits}>

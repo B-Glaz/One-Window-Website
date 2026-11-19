@@ -6,6 +6,8 @@ import { spain } from "./spain";
 import { switzerland } from "./switzerland";
 import { hongKong } from "./hong-kong";
 import { sweden } from "./sweden";
+import { denmark } from "./denmark";
+import { luxembourg } from "./luxembourg";
 
 export const supplementalProfiles: Record<string, CountryProfile> = {
   singapore,
@@ -15,4 +17,6 @@ export const supplementalProfiles: Record<string, CountryProfile> = {
   switzerland,
   "hong-kong": hongKong,
   sweden,
+  denmark,
+  luxembourg,
 };

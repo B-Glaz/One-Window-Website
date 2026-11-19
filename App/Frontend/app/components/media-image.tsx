@@ -1,6 +1,6 @@
-import type { CSSProperties, ImageHTMLAttributes } from "react";
+import type { CSSProperties, ImgHTMLAttributes } from "react";
 
-type MediaImageProps = ImageHTMLAttributes<HTMLImageElement> & {
+type MediaImageProps = ImgHTMLAttributes<HTMLImageElement> & {
   fallbackLabel?: string;
   fit?: CSSProperties["objectFit"];
   position?: CSSProperties["objectPosition"];

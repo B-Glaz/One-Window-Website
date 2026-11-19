@@ -1,8 +1,130 @@
 import type { CountryProfile } from "./types";
 
 export const ireland: CountryProfile = {
-    name: "IRELAND",
-    sourceUrl: "https://onewindow.co/countries/study-abroad-ireland/",
-    rawContent:
-      "The educational history of Ireland is not just a very long one, but it is also very rich. A couple of years back in 2019, the UN acknowledged Ireland as the 16th happiest country in the entire world. Due to the thousands of companies that have situated their headquarters in the big cities of Ireland, the country’s economy is growing steadily. Specifically, in terms of competitiveness, the economy in Ireland is ranked 6th among the big countries.\n\nThe country takes its education very seriously. Over time, they have a significant amount of money and time bettering the educational infrastructure. They have become extremely well equipped with modern facilities, which is why students from 160+ countries come to Ireland to study. In number, over 35,000 international students benefit from the thorough education system of the country. Be it America or China, India or Malaysia, or even Saudi Arabia, there are students from everywhere. Among all the programs taught in Ireland, health-care-related programs are the top choice.\n\nOne of the wonderful parts about going to Ireland is the fact that their government lets international students stay in the country for one or two years post studies to find a job. This time duration is subjective, it is different from different courses. Other than that, Ireland is termed impeccably safe. In fact, generally, it is known as one of the safest countries for international students. Minorities face very few incidents of racial or ethnic violence.\n\nPopular Cities to study in Ireland\nWhile Dublin remains the most densely populated city with a majority of universities, it is also the most expensive one. Other cities with impressive universities are Cork, Galway, Limerick, and Maynooth.\n\nPopular Courses to study in Ireland\nMS and M.Sc. in Computer Science and Masters in Education.\nM.Sc. in Big Data Management\nMBA or MS in Business\nCourses on Human Resource management.\nMS and M.Sc. in Data Analytics\nMEng in Digital and Medical Technologies\nEducation System in Ireland\nEducation in Ireland is not particularly simple to grasp. Colleges, Institutes of Technology, Universities together create higher education in the country.\n\nThe programs are rated in a scheme called NFQ, which stands for National Framework of Qualification. The quality of the courses is assured by the government of Ireland itself. All the courses under NFQ are professional courses that are internationally accepted and high in quality.\n\nHere are all the types of awards available –\nNFQ Level 7: UG Degree (3 years duration).\nNFQ Level 8: Honor’s Bachelor Degree (3-4 years duration).\nNFQ Level 8: Higher Diploma (1-year duration).\nNFQ Level 9: PG Diploma (1-year duration).\nNFQ Level 9: Master’s Degree (1-2 years duration).\nNFQ Level 10: Doctoral Degree (approximately 4-years duration).\nThe degree program courses listed below lead to any of the following awards in Ireland –\nBachelor Degree\nHonors Bachelor Degree\nHigher Diploma (after completion of an Honor Bachelor Degree)\nPG Diploma (after completion of an Honor Bachelor Degree)\nMaster’s Degree\nDoctoral degree\nInternational students in the country are only allowed to go up on the National Framework of Qualification, they can not go lower. If the student decides to change the program, they can either change within the same level (which is very rare) or have to go higher up.\n\nCost of studying in Ireland\nAs one would expect, the largest chunk of money is the tuition fee. Depending on the course, whether undergrad, postgrad, or doctorate degree, the tuition fees vary from EUR 10,000 to EUR 35,000.\n\nThe other mandatory charges for international students go up to 3,000 EUR. This amount includes some school-related charges and student services. There is another registration charge of EUR 300 which is applicable when the student is planning to study in Ireland for more than 90 days.\n\nIt is suggested that students should carry on their own research on the cost of living before moving to Canada. There are many factors that can affect your cost of living in Canada, i.e. city, daily expenses, university costs, tuition fees, and so on. Every country has some institutions or schemes which help international students to save money. Make sure you are aware of such opportunities in Ireland.\n\nIntakes and deadlines\nIreland accepts students in two major intakes. See the table below.\n\nSemester 1 (September Intake) – Dead for this is February to July\nSemester 2 (January Intake)-September to October\nTo cover the syllabus in Irish institutions use two semesters –\n\nSemester 1 duration-September to December\nSemester 2 duration-January to May\nStudents who want to study in Ireland generally start their preparation one year before the deadline. Different universities have different deadlines, but largely the admission gets completed by the month of June.\n\nTop 10 Universities in The Ireland\nMassachusetts Institute of Technology (MIT)\nStanford University\nHarvard University\nCalifornia Institute of Technology (Caltech)\nUniversity of Oxford\nETH Zurich – Swiss Federal Institute of Technology\nUniversity of Cambridge\nImperial College London\nUniversity of Chicago\nUCL\n \n\n\nTop 10 Scholarships in The Ireland\nGovernment of Ireland Scholarships\nFulbright Scholarships\nCentenary Scholarship Program\nIreland Undergraduate Scholarships\nScholarships for Ontario College Graduates\nThe Walsh Fellowships\nNUI Galway International Students Scholarships\nMaynooth University Scholarships\nUniversity College Cork Excellence Scholarships\nTrinity College Dublin Scholarships\nAdmission requirements to study in Ireland\nThere are no generalized requirements students need to keep in mind to get admission in Ireland. Different universities have different requirements. Students must check before applying.\nFor different courses, the same university might have different requirements.\nIn specific cases, an international student who wants to study healthcare courses may need to pass the GAMSAT.\nIt is suggested to contact the International Office of your college you want to study at. They have the clearest advice which will make your job a lot easier.\nTo prove the English proficiency of the student to assess whether they are proficient enough for academic courses, Irish institutions accept the following tests.\n\nIELTS 6.5 and above\nGRE may be required\nIreland Application Process\nIf you are an Undergrad applicant from EU/EEA, your application will be processed through the Central Application Office (CAO). All the colleges, as well as the courses, can be found at the official website of CAO –\n\nNon-EU and non-EEA international students who wish to study in Ireland must apply directly to the universities, as there is no other portal.\nThe UG and PG application processes are not different.\nHowever, for postgraduate programs, some institutions offering a variety of courses accept applications through a portal known as the Post-Graduation Application Center PAC.\nFor each application on PAC, the fee is EUR 50.\nThe following institutions accept applications through PAC –\nUniversity College Cork, Ireland\nDublin City University\nNUI Galway\nWaterford Institute of Technology\nMaynooth University\n3U Partnership, Greater Dublin University\nGalway – Mayo Institute of Technology\nInstitute of Technology, Carlow\nCork Institute of Technology\nDocumentation to study in Ireland\nThe following documents are mandatory for studying in Ireland for undergraduate admissions –\n\nPassport\nTwo or more academic references\nAcademic transcripts\nStatement of Purpose (SOP)\nEnglish Proficiency test\nThe following documents are mandatory for studying in Ireland for postgraduate admissions\n\nAcademic references (Two or more)\nLOR (if you have worked earlier)\nAcademic Resume (in some cases)\nPortfolio (in some cases)\nGMAT Passport, GMAT or any other subject-specific exam\nEnglish Competency test\nCertified degree certificates\nCertified academic transcripts\nSteps to applying for Ireland Student Visa\nIt takes a lot of time to apply for the visa, as much as eight weeks. It demands extreme care and attention to every detail –\n\nApply for the student visa three months ahead of your traveling date.\nThe course you will take must be registered with the National Qualifications Authority of Ireland (NQAI). For more information, go to www.nqai.ie.\nYou can not study in Ireland for over seven years.\nThe visa could be applied through the Irish Embassy situated in India.\nIf the course is longer than three months, you will be required to have a ‘D’ visa.\nHere is the process for applying for a student visa to study in Ireland.\nThe student must check out the official Irish website to check out the stepwise process.\n\nFill out the application form\nHave several passport size photos\nCheck the Irish Embassy details where your documentation is to be sent\nProvide a passport-sized photo\nEnsure your passport is valid for 12 months\nPay the application fee\nPay any additional booking fees, as well as the Visa fee.\nSubmit a signed application that explains why you require the Visa.\nPay your visa fee and other charges for booking appointments.\nLetter of acceptance from the University confirms that you are accepted for the minimum time of 15 hours a week.\nThe letter must contain your name and mention what the course is.\nI should mention the number of fees for the course and also the amount that has already been paid.\nIf the university has already obtained medical insurance on your behalf, the details should be included in the letter. If the college has not provided, ensure that it is completed on your end.\nKeep copies of all the documents you submit.\nCheck out the list of all the documents needed to apply for a Visa\n\nGNIB permit\nRequired language proficiency scores\nTo get the visa, it is mandatory to have the result of your last English language proficiency test. The minimum score for admission is mostly different.\nThe minimum requirement for visa issuance is as follows\nIELTS Academic: 5.0 minimum score\nTOEFL: Minimum score of: 173 (Computer-based), 61 (Internet-based), 500 (Paper-based)\nVisa processing time\nfor Normal Student, Processing takes around 4-6 weeks\nThrough Approval in principle, the processing time is 5-7 weeks.\nVisa processing time\nNormal Student Processing takes around 4-6 weeks\nThrough the Approval in principle scheme, the processing time is 5-7 weeks.\nApproval in Principle Scheme\n\nThis is the scheme where Indian students who have applied for a study visa and also have been accepted to the Quality and Qualifications Ireland (QQI) approved course, are allowed to apply for the visa without having to pay the college fees in advance.\n\nOnce you reach Ireland, you need to get the residence permit registration done for the rest of the visa formalities. You are also required to submit a ‘Declaration’ stating that the student will be coming back to India after completing the programme. The fees for a single entry visa from India are worth 60 EUR, while the multiple entry visa after reaching Ireland costs 100 euros.\n\nChecking on the status of Visa\n\nYou can use your Visa Application Number and check the status of your visa online. The list is updated every week.\nOnce you get the approval, the Embassy where you submitted your documents, will attach a visa to your passport.\nIf the visa is declined, you can appeal the decision within two months.\nFinancial aid for international students to study in Ireland\nThere are many scholarships in Ireland provided by\nGovernment of Ireland\nThe Irish higher education institutions\nOther organizations\nSome common scholarships to study in Ireland include:\n\nThere are university-specific scholarships available as well. Other examples of scholarships to study in Ireland are mentioned below.\n\nEPA-DIT Ph.D. Co-Fund Position for International Applicants in Ireland\nThe School of English Dublin City University Scholarships in Ireland\nSchool of Law Doctoral Scholarships\nUniversity College Cork SEFS Postgraduate Research Scholarships in Food Science\nMaynooth University John and Pat Hume Doctoral Awards Scheme for International Students\nInternational Scholarships at National College of Ireland\nUCD science scholarships\nNUI Galway International Student Scholarships\nMSc Scholarships for International Students by Trinity College DublinClub MBA Leadership Scholarship.\n\nLife in Ireland, Healthy and Safe\nThe Irish are known to be genuinely helpful towards international students. The students who live in a country with a host family admit to experiencing the best.\nThere are two main languages in Ireland, Irish and English. Though there are many other languages spoken across the country. But English is used throughout Ireland.\nIreland has an excellent standard of living. The jobs are lucrative and all the other benefits of living in a nice European country, minus the language problem like anywhere else in Europe.\nCompared to all the countries sharing terrain with Ireland, it is the warmest country.\nExtreme winters are rare, and you’re more likely to encounter a warm glow, with average winter temperatures of between 40°F/5°C and 46°F/8°C.\nSummer temperatures are generally between 60°F/\n15°C to 70°F/20°C.\nYou’re not likely to experience the extreme cold like in Britain here. The average temperature is 5-8 ‘C in winter. And in summer it is very nice, ranging from 15-20 ‘C.\nIt rains pretty often in Ireland. Make sure you carry your rain gear and a bunch of sweaters.\nStudents prefer to stay on the university campus. It is always high in demand, but not all universities have accommodation.\nAll universities have halls of residence, generally apartments of 4 to 8 students, with a private bedroom and shared kitchen, living room, and bathroom.\nAlmost every university offers halls of residence to students. It can accommodate from four to eight students. It has a personal bedroom, living room, shared kitchen, and bathroom.\nThe students have to pay for accommodation in two installments.\nStudents who want to be independent choose self-catering rented accommodation. Students pay their rent monthly and in advance. At the beginning of a letting period, they pay a deposit of one month’s rent, which will be refunded when they leave (provided they have not caused any damage to the premises). The normal length of a lease is 9 or 12 months.\n\nSome students choose to live with a host family in their home. This way, they have their independence but still have the home comforts (and some rules). Staying with a host family can be a great way for students to find their feet in a new country!\n\nHealth insurance is compulsory for an international student in Ireland. It costs around 20,000 EUR per year.\n\nAverage Salaries in Ireland\nLaw is one of the most rewarding fields in Ireland in terms of salary. Generally, starting salaries that fresh graduates get are between 20,000 EUR to 30,000 EUR. According to GradIreland 2019, some top-paying jobs and their starting salaries are mentioned below.\n\nJobs while studying in Ireland\nAs a student in Ireland, one does not require a work permit to be employed for working 20 hours/week.\nDuring the course, a student in Ireland can work for 40 hours/week during the vacation period (during June, July, August, and September and from 15th December to 15th January inclusive).\n\nIt is best if the student gets employed within Ireland’s university campus.\n\nWorking on campus cuts down the cost of traveling and makes more time available to be within the university.\nInternational students enrolled for full-time courses that are recognized by the IDES do not require an additional work permit in Ireland.\n\nIf as a student, one has no prior experience, one can seek jobs in restaurants, bars, cafes, bookshops.\nStudents can also apply to help at entertainment events, call centers, and retail supermarkets. For those with good interpersonal skills, you can also apply for the post of secretary or assistant at corporate organizations.\nIt is advised to build a strong network with peers and seniors.",
-  };
+  name: "Ireland",
+  slug: "ireland",
+  sourceUrl: "https://www.educationinireland.com/en/",
+  hero: { eyebrow: "STUDY IN IRELAND", title: "Study in Ireland", description: "English-medium education. Technology-driven industries. Global connections. Ireland combines internationally recognised universities with an English-speaking environment and an internationally connected economy across technology, business, life sciences, engineering and professional careers.", artwork: "/monuments-premium/monument-ireland.png" },
+  rawContent: `English-medium education. Technology-driven industries. Global connections.
+
+Why study in Ireland?
+Ireland offers internationally recognised higher education in a predominantly English-speaking environment connected to technology, business, research and global industries.
+English-medium university education: Study in an English-speaking academic environment while building international confidence.
+Internationally recognised programmes: Compare qualifications and pathways across recognised Irish institutions.
+Technology, pharmaceuticals and finance: Ireland has professional and research environments across these sectors.
+Research and industry collaboration: Selected institutions and programmes connect academic work with industry and research.
+International student communities: Learn alongside students from different backgrounds and build a global network.
+Applied learning and professional development: Compare programmes for practical learning, projects and career preparation.
+
+Types of institutions
+Research universities: Research-led education, academic specialisation and postgraduate pathways.
+Technological universities: Applied, professionally oriented education with technical and industry connections.
+Other recognised higher education institutions: Different institutions offer different academic and professional qualifications.
+Compare programme content, qualification, teaching approach and career objectives rather than assuming every institution offers the same route.
+
+Universities to explore
+Trinity College Dublin
+University College Dublin
+University of Galway
+University College Cork
+Dublin City University
+University of Limerick
+Maynooth University
+Technological University Dublin
+Review official institution pages for current courses, categories, entry requirements and application routes.
+
+Popular programmes
+Computer Science
+Artificial Intelligence
+Data Analytics
+Business Analytics
+Finance
+Pharmaceutical Sciences
+Biotechnology
+Engineering
+Supply Chain Management
+
+Eligibility and applications
+Undergraduate admission: Applicants generally need recognised secondary qualifications. Universities assess academic background and programme-specific requirements.
+Postgraduate admission: Applicants generally need a relevant bachelor's degree. Academic background and programme prerequisites are assessed by the institution.
+English language requirements: English proficiency evidence applies, but accepted tests and thresholds depend on the institution and programme. There is no single universal requirement.
+Select your level and field: Identify the intended study level, discipline and career direction.
+Shortlist institutions: Compare Irish institutions and programme fit.
+Check requirements: Review academic, English-language and programme-specific conditions.
+Prepare documents: Gather transcripts, references, statements and identity documents where required.
+Follow the applicable route: Application routes differ by EU or non-EU status, qualification level, institution and programme.
+Submit and monitor: Complete the application and track requests or decisions.
+Evaluate offers: Compare conditions, costs and enrolment steps.
+
+Cost of studying in Ireland
+Understanding non-EU tuition fees: Approximately €9,850–€25,500 per year for common business, engineering and science programmes.
+Indicative published tuition reference for non-EU students: This range is not universal for every university or programme.
+Clinical programmes: Certain clinical programmes can cost substantially more.
+Postgraduate fees: No single postgraduate average is assumed; confirm the current fee schedule for the chosen course.
+Living expenses: Costs depend on location and accommodation. Dublin can be comparatively expensive, so students should plan housing expenses carefully.
+Compare the full cost of your programme, accommodation and living expenses before accepting an offer.
+
+Scholarships
+Government of Ireland International Education Scholarship: A government opportunity for selected international students, subject to current eligibility and selection conditions.
+University merit awards: Institution-specific awards for qualifying applicants.
+Research funding opportunities: Funding may be available through research institutions and projects.
+Eligibility, availability, funding and award conditions vary. Amounts and deadlines are not guaranteed.
+Official scholarship guidance: https://www.educationinireland.com/en/plan-your-study-abroad
+
+Student visa and residence
+Confirm admission: Secure admission to an eligible programme.
+Identify visa requirements: Determine whether a visa is required for your nationality and course.
+Prepare financial evidence: Follow the current requirements for your circumstances.
+Review health insurance: Meet the applicable health insurance conditions.
+Complete the visa application: Follow the official process where a visa is required.
+Complete immigration registration: Follow the applicable registration and residence formalities after arrival.
+Visa requirements and immigration registration are related but distinct. Not all non-EU students follow an identical process, and fees, financial evidence and document requirements can change.
+Official Irish Immigration Service guidance: https://www.irishimmigration.ie/
+
+Career opportunities
+Technology: Software, data, AI and digital transformation environments.
+Pharmaceuticals: Research, manufacturing and life-sciences pathways.
+Medical devices: Engineering, research and production environments.
+Finance: Banking, financial services and analytics.
+Research: University, laboratory and industry research opportunities.
+Business services: Consulting, operations, professional services and international business.
+Third Level Graduate Programme — Level 8 Graduates: Up to 12 months under the applicable programme conditions.
+Third Level Graduate Programme — Level 9 or above: Up to 24 months, subject to renewal conditions and applicable eligibility.
+Your qualification level can influence the post-study opportunity available to you. Eligibility is not automatic, the maximum duration is not guaranteed for every applicant and the programme is not permanent residence or an employment guarantee.
+Official graduate programme guidance: https://www.irishimmigration.ie/my-situation-has-changed-since-i-arrived-in-ireland/third-level-graduate-programme/
+
+Frequently asked questions
+Is Ireland a good destination for international students?
+Ireland combines English-medium education, recognised institutions, technology and life-sciences sectors, research and international student communities.
+
+Which universities can students explore in Ireland?
+Students can compare research universities, technological universities and other recognised institutions, including the universities listed on this page.
+
+Can international students study in Ireland in English?
+Ireland is predominantly English-speaking, but accepted language evidence and programme requirements still vary by institution.
+
+How much does it cost to study in Ireland?
+An indicative non-EU tuition reference for common business, engineering and science programmes is €9,850–€25,500 per year. Clinical programmes may cost more, and living costs vary by location.
+
+Are scholarships available?
+Government, university and research opportunities exist, subject to eligibility and availability.
+
+Do non-EU students need a visa?
+Visa requirements depend on nationality, course and duration. Some students must also complete immigration registration after arrival.
+
+Can international students work while studying?
+Work conditions depend on the student's immigration permission and current Irish rules. Confirm eligibility before starting employment.
+
+Can graduates stay in Ireland after study?
+Eligible graduates may explore the Third Level Graduate Programme. Level 8 and Level 9 or above durations differ, and approval is not automatic.
+
+Official resources
+Education in Ireland: https://www.educationinireland.com/en/
+Irish Immigration Service: https://www.irishimmigration.ie/
+Third Level Graduate Programme: https://www.irishimmigration.ie/my-situation-has-changed-since-i-arrived-in-ireland/third-level-graduate-programme/
+European Commission – Study in Ireland: https://education.ec.europa.eu/study-in-europe/country-profiles/ireland
+
+Your next step
+Discover Irish programmes that offer the right balance of academic content, practical learning and international exposure.
+CTA: Explore Universities in Ireland`,
+};

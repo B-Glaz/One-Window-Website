@@ -1,8 +1,140 @@
 import type { CountryProfile } from "./types";
 
 export const europe: CountryProfile = {
-    name: "EUROPE",
-    sourceUrl: "https://onewindow.co/countries/",
-    rawContent:
-      "Study In Europe\nExplore world-class universities, diverse career pathways, and internationally respected degrees across Europe.\nEurope offers students the chance to study in academically strong, culturally rich, and professionally connected destinations. Whether you want an affordable public university, a globally recognized master’s degree, or a more international learning environment, Europe gives you a wide range of options across business, engineering, technology, design, health, hospitality, and the humanities.\nTalk to an AdvisorExplore European Countries Why Choose Europe\n\nAcademic Prestige\nMeets Real Opportunity\nEurope combines centuries of academic tradition with modern research and global career connections — all in a culturally immersive environment.\n\nGlobally Respected Degrees\nQualifications recognized by employers and institutions worldwide.\n\nShorter Master's\n1–2 year master’s programs in most countries vs longer alternatives elsewhere.\n\nEasy Regional Travel\nExperience multiple cultures, languages, and cities during your studies.\n\nAffordable Options\nMany public universities charge low or no tuition, especially in Germany.\n\nMulticultural Campus\nStudy alongside students from 100+ countries, building a global network.\n\nResearch & Innovation\nAccess to cutting-edge research hubs in engineering, tech, and sustainability.\nTop Destinations\n\nChoose Your Country\nEach country offers a distinct academic culture, career advantage, and lifestyle. Find the one that matches your goals.\nGermany\nEngineering · Research\nStrong public universities, low tuition, and world-class engineering & applied sciences programs.\nExplore Germany →\n\nFrance\nBusiness · Luxury · Arts\nGlobal management, hospitality, public policy, and arts — home to prestigious Grandes Écoles.\nExplore France →\n\nNetherlands\nEnglish Programs · Applied\nAmong the highest number of English-taught degrees in Europe, with a practical, international classroom culture.\nExplore Netherlands →\n\nIreland\nTech · Pharma · Business\nHeadquarters of Google, Meta, Apple, and more — strong post-study work links with multinationals.\nExplore Ireland →\n\nSwitzerland\nHospitality · Finance · ETH\nPremium academic reputation with ETH Zurich and the world’s top hospitality schools.\nExplore Switzerland →\n\nItaly\nDesign · Fashion · Architecture\nCradle of design with Bocconi, Politecnico di Milano, and centuries of architectural heritage.\nExplore Italy →\n\nSpain\nBusiness · Tourism · Sports\nVibrant student cities, lifestyle appeal, and strong programs in business and tourism management.\nExplore Spain →\n\nFinland\nInnovation · Future-focused\nStudent-centred learning in one of the world’s most innovative education systems.\nExplore Finland →\n\nHungary\nAffordable · Medical · STEM\nComparatively affordable education with growing international student enrollment.\nExplore Hungary →\n\nLuxembourg\nFinance · Multilingual\nA strategic European hub for finance, law, and multilingual professional development.\nExplore Luxembourg →\n\nAcademic Fields\nPopular Study Areas\nFrom STEM and business to design and sustainability — Europe offers depth in every field.\n\nBusiness & Management\n\nComputer Science & IT\n\nAI & Data Science\n\nEngineering & Robotics\n\nFinance & Economics\n\nHospitality & Tourism\n\nDesign, Fashion & Architecture\n\nPublic Health & Life Sciences\n\nInternational Relations\n\nPsychology & Social Sciences\n\nSustainability & Energy\n\nAutomotive & Manufacturing\nHow Europe Compares\nEurope vs Other Global Destinations\nSee how Europe stacks up against the USA, Canada, Australia, and UK across key\ndecision factors.\nFACTOR\tEUROPE\tUSA\tCANADA\tAUSTRALIA\tUK\nMaster’s Duration\tOften 1–2 years\t1.5–2 years\t1–2 years\t1–2 years\tOften 1 year\nTuition Cost\tLow to moderate\tHigh overall\tModerate-high\tModerate-high\tHigh in many cases\nTeaching Style\tResearch + Applied mix\tFlexible, campus-driven\tPractical, supported\tCareer-linked\tIntensive academic\nRegional Mobility\tVery high ✈\tLower\tModerate\tModerate\tModerate\nLanguage Environment\tMultilingual + English\tEnglish\tEnglish/French\tEnglish\tEnglish\nInstitution Variety\tPublic, applied, specialized\tBroad university model\tPublic-private mix\tPublic-private mix\tUniversity brand focused\nHow to Apply\nYour Journey, Step by Step\nA clear 10-step roadmap from country selection to arriving on campus.\n1\nChoose Country\nMatch goals, budget & career plans\n\n2\nShortlist Programs\nUniversities & courses that fit\n\n3\nCheck Eligibility\nEntry requirements per program\n\n4\nPrepare Documents\nSOP, LORs, transcripts, CV\n\n5\nTake Tests\nIELTS/TOEFL, GRE/GMAT if needed\n\n6\nSubmit Applications\nBefore all deadlines\n\n7\nReview Offers\nCompare and accept the best fit\n\n8\nArrange Finances\nLoans, scholarships, insurance\n\n9\nApply for Visa\nCountry-specific student visa\n\n10\nDepart & Enroll\nBegin your European chapter\n\nInstitutions\nTop Universities in Europe\nFrom Oxford to ETH Zurich, Europe is home to institutions consistently ranked\namong the world’s best.\n🏛 University of Oxford\n\n🏛 University of Cambridge\n\n🏛 Imperial College London\n\n🏛 ETH Zurich\n\n🏛 EPFL\n\n🏛 University of Amsterdam\n\n🏛 Delft University of Technology\n\n🏛 Trinity College Dublin\n\n🏛 TU Munich (TUM)\n\n🏛 Sorbonne University\n\n🏛 PSL University\n\n🏛 Bocconi University\n\n🏛 KU Leuven\n\n🏛 University of Copenhagen\n\n🏛 Lund University\nCosts\nCost of Living in Europe\nLiving costs vary widely — here’s what to plan for regardless of destination.\nAccommodation (rent & utilities)\nFood & groceries\nLocal transportation\nHealth insurance (mandatory in most countries)\nStudy materials & books\nResidence permit / admin fees\nPersonal spending & travel\n\nSwitzerland & Ireland cost significantly more than Hungary or parts of Spain.\n\nFunding\nScholarship Options\nMultiple sources of funding available — search by country, institution, and program.\n🏛️\nNational Government Scholarships\n🏫\nUniversity-specific Awards\n🔬\nResearch Body Funding\n🤝\nPrivate Foundations\n🇪🇺\nErasmus-related Opportunities\n🎯\nDestination-specific Schemes",
-  };
+  name: "Europe",
+  slug: "europe",
+  sourceUrl: "https://education.ec.europa.eu/study-in-europe",
+  hero: { eyebrow: "STUDY IN EUROPE", title: "Explore Europe. Discover opportunities. Shape your future.", description: "From world-renowned universities to innovative academic programmes, Europe offers diverse pathways for students seeking quality education and international exposure. Explore engineering, artificial intelligence, business, finance, sustainability, design and more.", artwork: "/monuments/monument-europe.svg" },
+  rawContent: `Explore Europe. Discover opportunities. Shape your future.
+
+Why study in Europe?
+Europe combines academic excellence, research, innovation and cultural diversity across a wide range of study destinations.
+Globally recognised universities: Study at established universities and specialist institutions with strong academic and research traditions.
+Affordable education options: Explore public universities with competitive tuition fees and selected low-cost programmes.
+English-taught degrees: Choose internationally oriented programmes, particularly at postgraduate level.
+Research and innovation: Gain exposure to developments in technology, engineering, healthcare and sustainability.
+Industry-connected learning: Selected programmes offer internships, applied projects and professional experience.
+Multicultural experience: Discover new cultures, languages and international communities.
+Career opportunities: Explore professional pathways across Europe's diverse economies, subject to employment and immigration rules.
+
+Explore European study destinations
+Each European country offers its own academic strengths, university structures and career environment.
+Germany: Engineering, Automotive, AI and Technology.
+France: Business, Finance, Luxury Management and Engineering.
+Netherlands: Data Science, Business Analytics and Applied Sciences.
+Ireland: Technology, Finance, Pharmaceuticals and Business.
+Italy: Design, Architecture, Engineering and Management.
+Spain: International Business, Entrepreneurship and Hospitality.
+Sweden: Innovation, Sustainability and Technology.
+Finland: Computing, Engineering and Applied Innovation.
+Denmark: Sustainability, Life Sciences and Engineering.
+Switzerland: Finance, Research, Engineering and Hospitality.
+Austria: Engineering, Business and Creative Disciplines.
+Belgium: Biotechnology, European Affairs and Management.
+Poland: Computing, Engineering and Business.
+Portugal: Technology, Economics and International Management.
+Luxembourg: Finance, Cybersecurity and European Affairs.
+
+Types of universities and courses
+Research universities: Academic specialisation, research and advanced study.
+Universities of applied sciences: Practical education, industry projects and professional preparation.
+Technical universities: Engineering, computing, science and technology.
+Business schools: Finance, management, entrepreneurship and business analytics.
+Specialist institutions: Architecture, design, fashion, hospitality and creative disciplines.
+
+Popular fields to explore
+Computer Science and AI
+Engineering
+Business and Management
+Finance
+Data Science
+Biotechnology
+Sustainability
+Design
+Economics
+Supply Chain and Logistics
+
+Eligibility
+Undergraduate eligibility: Recognised secondary school qualification, required grades and subject prerequisites, language proficiency, entrance examinations or portfolios where applicable, and foundation courses for selected qualifications.
+Postgraduate eligibility: Recognised bachelor's degree, relevant academic preparation, language proficiency, GRE or GMAT where required, statement of purpose, recommendations and résumé, with professional or research experience for selected programmes.
+Requirements vary by country, institution and programme.
+
+Your European application journey
+Choose your direction: Identify your preferred course, countries, budget and career goals.
+Shortlist universities: Compare curricula, eligibility, costs and practical learning opportunities.
+Prepare applications: Arrange transcripts, language scores, statements and recommendations.
+Submit and track: Follow university or national application procedures and deadlines.
+Explore funding: Review scholarships, tuition waivers and financial requirements.
+Evaluate offers: Compare academic fit, total costs and admission conditions.
+Prepare for your visa: Complete country-specific immigration, insurance and financial formalities.
+
+Cost of studying in Europe
+Tuition and living expenses vary significantly by destination, institution and nationality. Some public universities offer relatively low tuition fees, while international programmes and private institutions may charge more.
+Tuition: Compare the chosen country's public, private and programme-specific fee structure.
+Accommodation: Plan for rent, deposits and utilities in the selected city.
+Food and daily expenses: Budget for groceries, meals and personal spending.
+Insurance and transport: Include health insurance, local travel and residence-related costs.
+Visa and administration: Account for country-specific application and registration expenses.
+Students should build a destination-specific budget rather than rely on a Europe-wide average.
+
+Scholarships and funding
+Erasmus Mundus Joint Masters: Funding for selected international joint master's programmes.
+DAAD – Germany: Scholarships for eligible postgraduate students and researchers.
+Eiffel Excellence – France: Funding for selected master's and doctoral applicants.
+NL Scholarship – Netherlands: Support for eligible non-EEA students.
+Government of Ireland International Education Scholarship: Funding for selected international students.
+Swedish Institute Scholarships: Master's funding for eligible applicants from participating countries.
+University scholarships: Merit awards, tuition waivers and subject-specific funding across Europe.
+Eligibility and availability differ by scholarship and applicant profile.
+
+Student visas and residence permits
+Visa and residence requirements vary by country and nationality. Non-EU/EEA students generally need the appropriate national study permission, proof of funds, health insurance and supporting documents.
+Important distinction: A student visa or residence permit issued by one European country does not automatically authorise study or employment in another.
+
+Intakes and deadlines
+September and October: Main intake across many European universities.
+January and February: Available for selected programmes.
+Other intakes: Offered by certain institutions and specialist courses.
+Begin planning approximately 9–18 months ahead, depending on the programme and application requirements. Not every university offers every intake.
+
+Student life in Europe
+Experience diverse cultures, historic cities, modern university campuses and international student communities. Students can explore accommodation options, public transportation, cultural activities, university societies and opportunities to learn local languages. Living expenses and student services differ by destination.
+
+Career opportunities
+Business and finance: Professional pathways across financial services, management and international business.
+Technology and AI: Opportunities in software, data, artificial intelligence and digital transformation.
+Healthcare and life sciences: Research, healthcare and biotechnology environments.
+Engineering and manufacturing: Technical, infrastructure and industrial pathways.
+Sustainability and energy: Roles connected to climate, clean energy and sustainable development.
+Creative industries: Design, media, communications and creative practice.
+Selected programmes include internships, research and industry projects. Post-study pathways depend on qualifications, language skills, employer requirements and immigration regulations.
+
+Frequently asked questions
+Can I study in Europe in English?
+Yes. Many universities offer English-taught programmes, especially at postgraduate level.
+
+Is studying in Europe affordable?
+Several countries offer competitive tuition at public universities. Costs depend on the country, institution, programme and fee status.
+
+Are scholarships available?
+Yes. Students can explore government, university and European funding opportunities, subject to eligibility.
+
+Can international students work while studying?
+Eligible students may work under the specific rules of their study destination.
+
+Can I stay in Europe after graduation?
+Several countries offer post-study job-search or residence options, subject to eligibility and national rules.
+
+How can One Window help?
+We support country selection, university shortlisting, admissions, scholarships, financial planning and visa preparation.
+
+Official resources
+Study in Europe – European Commission: https://education.ec.europa.eu/study-in-europe
+Erasmus Mundus Joint Masters: https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en
+Research opportunities – EURAXESS: https://euraxess.ec.europa.eu/
+Degree recognition – ENIC-NARIC: https://www.enic-naric.net/
+
+Your next step
+Find your place in Europe with One Window. Compare destinations, identify suitable universities and build a personalised application strategy.
+CTA: Get My Personalised Europe Study Roadmap`,
+};

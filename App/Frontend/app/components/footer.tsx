@@ -4,8 +4,8 @@ import { additionalServiceLinks } from "../navigation/config";
 
 const handbookLinks = [
   ["Masters Hand Book", "https://onewindow.co/masters-handbook/"],
-  ["Bachelors Hand Book", "https://onewindow.co/bachelors-handbook/"],
-  ["Visa Cheat Sheet", "https://onewindow.co/visa-cheat-sheet/"],
+  ["Bachelors Hand Book", "/services/bachelors"],
+  ["Visa Cheat Sheet", "/resources/tools"],
 ] as const;
 
 const quickLinks = [
@@ -20,7 +20,7 @@ const studyLinks = [
   ["Study in Canada", "https://onewindow.co/countries/study-abroad-canada/"],
   ["Study in UK", "https://onewindow.co/study-abroad-united-kingdom/"],
   ["Study in Australia", "https://onewindow.co/countries/study-abroad-australia/"],
-  ["Study in New Zealand", "https://onewindow.co/countries/study-abroad-new-zealand/"],
+  ["Study in New Zealand", "/countries"],
   ["Study in France", "https://onewindow.co/countries/study-abroad-france/"],
   ["Study in Netherlands", "https://onewindow.co/study-abroad-netherland/"],
   ["Study in Italy", "https://onewindow.co/study-abroad-italy/"],
@@ -37,7 +37,7 @@ const supportLinks = [
 ] as const;
 
 function FooterLinks({ links }: { links: readonly (readonly [string, string])[] }) {
-  return <>{links.map(([label, href]) => href.startsWith("/") ? <Link href={href} key={href}>{label}</Link> : <a href={href} key={href}>{label}</a>)}</>;
+  return <>{links.map(([label, href]) => href.startsWith("/") ? <Link href={href} key={`${label}-${href}`}>{label}</Link> : <a href={href} key={`${label}-${href}`}>{label}</a>)}</>;
 }
 
 function SocialIcon({ name }: { name: "youtube" | "instagram" | "linkedin" | "x" | "facebook" }) {

@@ -109,7 +109,9 @@
   overflow-y: hidden;
   opacity: 0;
   transform: translateX(16px) scale(.98);
-  scrollbar-width: none;
+  padding-bottom: 4px;
+  scrollbar-color: rgba(20, 120, 201, .42) transparent;
+  scrollbar-width: thin;
   pointer-events: none;
   transition:
     max-width 420ms cubic-bezier(.22, 1, .36, 1),
@@ -117,7 +119,14 @@
     transform 420ms cubic-bezier(.22, 1, .36, 1);
 }
 
-.links::-webkit-scrollbar { display: none; }
+.links::-webkit-scrollbar { height: 4px; }
+.links::-webkit-scrollbar-track { background: transparent; }
+.links::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(20, 120, 201, .42);
+}
+.links::-webkit-scrollbar-thumb:hover { background: rgba(20, 120, 201, .68); }
+
 
 .nav[data-expanded="true"] .links {
   max-width: 1300px;
@@ -170,6 +179,8 @@
 }
 
 :global(html[data-theme="dark"]) .links a { color: #c5d7ec; }
+:global(html[data-theme="dark"]) .links { scrollbar-color: rgba(107, 190, 255, .58) transparent; }
+:global(html[data-theme="dark"]) .links::-webkit-scrollbar-thumb { background: rgba(107, 190, 255, .58); }
 :global(html[data-theme="dark"]) .links a:hover,
 :global(html[data-theme="dark"]) .links a:focus-visible,
 :global(html[data-theme="dark"]) .links a[data-active="true"] { color: white; background: rgba(54, 139, 208, .28); }

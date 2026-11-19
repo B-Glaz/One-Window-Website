@@ -115,7 +115,6 @@ export function LeadForm({ formCode, sourcePath, title }: LeadFormProps) {
   return (
     <form className="lead-form" onSubmit={submit} noValidate>
       <div>
-        <p className="form-kicker">Talk to an expert</p>
         <h3>{title}</h3>
         <p>Share your details and our team will get in touch.</p>
       </div>

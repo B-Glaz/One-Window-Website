@@ -24,7 +24,6 @@ export function ReferencePage({
       <Navigation />
       <section className="institution-hero">
         <div className="shell content-narrow">
-          <p className="eyebrow">{eyebrow}</p>
           <h1>{title}</h1>
           <p className="institution-intro">{intro}</p>
           <Link className="button button-primary" href="/#consultation">
@@ -72,7 +71,6 @@ export function ReferencePage({
       {sections.map((section) => (
         <section className="section-pad institution-section" key={section.title}>
           <div className="shell content-narrow">
-            <p className="eyebrow">One Window</p>
             <h2>{section.title}</h2>
             <p className="institution-intro">{section.body}</p>
             {section.items?.length ? (

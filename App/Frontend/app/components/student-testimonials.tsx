@@ -1,13 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Play, X } from "lucide-react";
 import { getYoutubeEmbed, getYoutubeThumbnail } from "../content/media";
 import { testimonials } from "../content/testimonials";
 import { MediaImage } from "./media-image";
 
+const PAGE_SIZE = 3;
+
 export function StudentTestimonials() {
   const [selected, setSelected] = useState<(typeof testimonials)[number] | null>(null);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const visibleTestimonials = testimonials.slice(0, visibleCount);
+  const hasMore = visibleCount < testimonials.length;
 
   useEffect(() => {
     if (!selected) return;
@@ -18,11 +24,21 @@ export function StudentTestimonials() {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [selected]);
 
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const collapseIfPassed = () => {
+      if (section.getBoundingClientRect().bottom <= 0) setVisibleCount(PAGE_SIZE);
+    };
+    window.addEventListener("scroll", collapseIfPassed, { passive: true });
+    return () => window.removeEventListener("scroll", collapseIfPassed);
+  }, []);
+
   return (
-    <>
+    <div ref={sectionRef}>
       <div className="testimonial-grid">
-        {testimonials.map((testimonial) => (
-          <article className="glass reveal testimonial-card" key={testimonial.name}>
+        {visibleTestimonials.map((testimonial) => (
+          <article className="glass reveal testimonial-card" key={testimonial.video}>
             <button
               aria-label={`Play ${testimonial.name}'s student story`}
               className="testimonial-thumbnail"
@@ -49,6 +65,18 @@ export function StudentTestimonials() {
           </article>
         ))}
       </div>
+      {hasMore ? (
+        <div className="testimonial-more">
+          <button
+            aria-expanded={visibleCount > PAGE_SIZE}
+            className="button button-ghost"
+            type="button"
+            onClick={() => setVisibleCount((count) => Math.min(count + PAGE_SIZE, testimonials.length))}
+          >
+            More
+          </button>
+        </div>
+      ) : null}
 
       {selected ? (
         <div className="testimonial-modal" role="presentation" onMouseDown={() => setSelected(null)}>
@@ -74,6 +102,6 @@ export function StudentTestimonials() {
           </div>
         </div>
       ) : null}
-    </>
+    </div>
   );
 }

@@ -35,7 +35,7 @@ Image treatment: current source uses editable placeholders rather than supplied 
 
 ### Proof strip
 
-- `17+` — `Years of experience`
+- `18+` — `Years of experience`
 - `13K+` — `Student profiles processed`
 - `98%` — `Admissions and visas approved`
 - `$12M` — `Successful scholarships`
@@ -111,7 +111,7 @@ The current route redirects to `/about/ourstory`. The following is the original 
 
 ### Proof strip
 
-- `17+` — `Years of experience`
+- `18+` — `Years of experience`
 - `13K+` — `Student profiles processed`
 - `98%` — `Admissions and visas approved`
 - `$12M` — `Successful scholarships`

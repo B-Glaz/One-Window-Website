@@ -12,7 +12,7 @@ const countries = [
   {
     name: "Europe",
     image: "/monuments/monument-germany.svg",
-    href: "/countries",
+    href: "/countries/europe",
     accent: "aqua",
   },
   {
@@ -100,13 +100,18 @@ export function CountryOrbit() {
           )}
         </div>
         <div className="shell orbit-heading">
-          <p className="eyebrow">Choose your next chapter</p>
           <h1>
             Study abroad, with your <span>whole future</span> in view.
           </h1>
           <p>
             Explore best-fit destinations, programmes and pathways with expert guidance at every decision.
           </p>
+          <ul className="orbit-trust">
+            <li>18+ years of guidance</li>
+            <li>AIRC</li>
+            <li>ICEF</li>
+            <li>NAFSA</li>
+          </ul>
         </div>
         <div className="orbit-stage" aria-label="Study destinations">
           {countries.map((country, index) => {

@@ -73,7 +73,6 @@ export default function StudentStoriesPage() {
       <section className="stories-hero">
         <div className="shell stories-hero-grid">
           <div className="stories-hero-copy">
-            <p className="eyebrow stories-kicker">Our students</p>
             <h1>
               Real students.
               <br />

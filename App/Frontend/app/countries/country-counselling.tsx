@@ -11,7 +11,6 @@ export function CountryCounselling({ country }: { country: string }) {
     <>
       <section className="country-counselling" id="country-counselling">
         <div className="country-counselling-copy">
-          <p className="eyebrow">Your next step</p>
           <h2>Book free counselling session</h2>
           <p>
             Tell us where you want to go and our team will help you make the

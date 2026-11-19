@@ -1,47 +1,39 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
-import { ArrowRight, Bot, Landmark } from "lucide-react";
+import { ArrowRight, Landmark } from "lucide-react";
 import { CountryOrbit } from "./components/country-orbit";
 import { ZohoContactForm } from "./components/zoho-contact-form";
 import { Footer } from "./components/footer";
+import { MediaImage } from "./components/media-image";
 import { Navigation } from "./components/navigation";
 import { StudentTestimonials } from "./components/student-testimonials";
 import { articles } from "./blog/blog";
 import { consultants, proof, services, steps } from "./home/content";
 export default function Home() {
   return (
-    <main>
+    <main className="home-page">
       {/* Primary Navigation and Hero */}
       <Navigation />
-      <a
-        className="ai-float"
-        href="/countries"
-        aria-label="Open AI Course Finder"
-      >
-        <i className="ai-signal" aria-hidden="true" />
-        <Bot size={17} />
-        <span>AI Course Finder</span>
-        <ArrowRight size={15} />
-      </a>
       <CountryOrbit />
 
       {/* Consultant-led guidance */}
       <section className="section-pad consultant-home-section">
         <div className="shell consultant-home-grid">
           <div className="consultant-home-copy reveal">
-            <p className="eyebrow">Meet our consultants</p>
             <h2>Your personal study abroad team.</h2>
             <p>
               From course clarity to university selection, get thoughtful guidance
               that keeps your goals and the details in view.
             </p>
-            <a className="button button-secondary" href="/about/consultants">
+            <a className="button button-secondary" href="/about/ourstory#leadership">
               Meet the full team <ArrowRight size={17} />
             </a>
           </div>
           <div className="consultant-home-cards">
-            {consultants.map(([initials, name, role, note]) => (
+            {consultants.map(([image, position, name, role, note]) => (
               <article className="consultant-home-card glass reveal" key={name}>
-                <div className="consultant-avatar" aria-hidden="true">{initials}</div>
+                <div className="consultant-avatar">
+                  <MediaImage src={image} alt="" fit="cover" position={position} />
+                </div>
                 <h3>{name}</h3>
                 <p className="consultant-role">{role}</p>
                 <p>{note}</p>
@@ -68,7 +60,6 @@ export default function Home() {
       >
         <div className="shell">
           <div className="section-heading accreditation-heading reveal">
-            <p className="eyebrow">Trusted across the world</p>
             <h2 id="accreditation-heading">Accreditations &amp; memberships</h2>
           </div>
           <div className="accreditation-grid reveal">
@@ -79,10 +70,14 @@ export default function Home() {
               <img src="/OW%20web%20Accredations/ICEF.png" alt="ICEF" />
             </div>
             <div className="accreditation-core">
-              <img
-                src="/OW%20web%20Accredations/17%20Years.png"
-                alt="17 years"
-              />
+              <div className="years-mark">
+                <img
+                  src="/Logos/OW%20web%20desktop%20logos%20(200%20x%2040%20px)/OW%20Blue%20Logo%20desktop.png"
+                  alt=""
+                />
+                <strong>18<span>+</span></strong>
+                <small>Years of excellence</small>
+              </div>
             </div>
             <div className="accreditation-card">
               <img src="/OW%20web%20Accredations/NAFSA.png" alt="NAFSA" />
@@ -99,7 +94,6 @@ export default function Home() {
       <section className="section-pad strategy-offer">
         <div className="shell strategy-offer-grid">
           <div>
-            <p className="eyebrow">Your first clear step</p>
             <h2>Get a free profile evaluation</h2>
             <p>
               Receive practical guidance for your academic background, preferred
@@ -149,7 +143,6 @@ export default function Home() {
       <section id="consultation" className="section-pad consultation-section">
         <div className="shell split-panel glass reveal">
           <div>
-            <p className="eyebrow">Not sure where to begin?</p>
             <h2>Free counselling for you</h2>
             <p>
               At One Window, our competent counselors can help make your dreams
@@ -170,7 +163,6 @@ export default function Home() {
       <section className="section-pad tinted">
         <div className="shell">
           <div className="section-heading reveal">
-            <p className="eyebrow">Powerful academic solutions</p>
             <h2>From vision to victory</h2>
             <p>
               Personalised guidance from early planning to enrolment, shaped
@@ -188,47 +180,10 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="section-pad">
-        <div className="shell platform-grid reveal">
-          <div className="platform-visual">
-            <div className="platform-window">
-              <span className="window-dot" />
-              <span className="window-dot" />
-              <span className="window-dot" />
-              <div className="search-line">
-                Find the course that fits your future
-              </div>
-              <div className="result-lines">
-                <i />
-                <i />
-                <i />
-              </div>
-            </div>
-          </div>
-          <div>
-            <p className="eyebrow">
-              <Bot size={15} /> CampusRoot AI Course Finder
-            </p>
-            <h2>Make a confident shortlist</h2>
-            <p>
-              Explore programmes with a clearer view of academic fit, entry
-              requirements and career direction, then refine your shortlist
-              with an experienced advisor.
-            </p>
-            <a
-              className="button button-primary"
-              href="/countries"
-            >
-              Open AI Course Finder <ArrowRight size={17} />
-            </a>
-          </div>
-        </div>
-      </section>
       {/* Student Journey and Proof */}
       <section className="section-pad process-section">
         <div className="shell">
           <div className="section-heading light reveal">
-            <p className="eyebrow">Empowering your study abroad journey</p>
             <h2>Expert support through every admissions decision</h2>
             <p>
               A structured, one-to-one process helps you make informed choices,
@@ -246,27 +201,10 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="section-pad">
-        <div className="shell">
-          <div className="section-heading reveal">
-            <p className="eyebrow">Our success story</p>
-            <h2>Why Us?</h2>
-          </div>
-          <div className="proof-grid">
-            {proof.map(([value, label]) => (
-              <div className="proof-card glass reveal" key={value}>
-                <strong>{value}</strong>
-                <span>{label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
       {/* Supporting Resources */}
       <section className="section-pad homepage-proof">
         <div className="shell">
           <div className="section-heading reveal">
-            <p className="eyebrow">Find your next step</p>
             <h2>Useful direction, before the big decision.</h2>
           </div>
           <div className="homepage-proof-grid">
@@ -275,13 +213,6 @@ export default function Home() {
               <span>
                 Compare destinations and start with the place that fits your
                 plans.
-              </span>
-              <ArrowRight size={18} />
-            </a>
-            <a href="/countries">
-              <strong>Course finder</strong>
-              <span>
-                Use AI-supported discovery to shape a practical shortlist.
               </span>
               <ArrowRight size={18} />
             </a>
@@ -298,7 +229,6 @@ export default function Home() {
       <section className="section-pad homepage-testimonials">
         <div className="shell">
           <div className="section-heading reveal">
-            <p className="eyebrow">Student voices</p>
             <h2>Guidance that feels personal.</h2>
           </div>
           <StudentTestimonials />
@@ -307,8 +237,10 @@ export default function Home() {
       <section className="section-pad homepage-journal">
         <div className="shell">
           <div className="section-heading reveal">
-            <p className="eyebrow">From the journal</p>
             <h2>Ideas for your next move.</h2>
+            <a className="journal-all" href="/blog">
+              Read all articles <ArrowRight size={16} />
+            </a>
           </div>
           <div className="journal-grid">
             {articles.slice(0, 3).map((article) => (
@@ -317,7 +249,14 @@ export default function Home() {
                 href={`/blog/${article.slug}`}
                 key={article.slug}
               >
-                <div className="journal-image" />
+                <div className="journal-image">
+                  <MediaImage
+                    src={article.imageUrl}
+                    alt=""
+                    fit="cover"
+                    position="center"
+                  />
+                </div>
                 <span>{article.tag}</span>
                 <h3>{article.title}</h3>
                 <ArrowRight size={18} />
@@ -342,7 +281,6 @@ export default function Home() {
       <section className="section-pad careers-home-cta">
         <div className="shell careers-home-cta-inner glass reveal">
           <div>
-            <p className="eyebrow">Careers</p>
             <h2>Make the next move matter.</h2>
             <p>Help students turn ambitious plans into clear next steps.</p>
           </div>

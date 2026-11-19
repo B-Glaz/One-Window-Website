@@ -1,5 +1,5 @@
-import { InstitutionalPage, servicePages } from "../../institution-pages";
+import { BachelorsView } from "./bachelors-view";
 
 export default function BachelorsServicePage() {
-  return <InstitutionalPage page={servicePages["bachelors-recruitment"]} />;
+  return <BachelorsView />;
 }

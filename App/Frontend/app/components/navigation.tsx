@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "./theme-toggle";
-import { aboutLinks, countryLinks, eventLinks, resourceLinks, serviceLinks, type NavLink } from "../navigation/config";
+import { aboutLinks, allCountryLinks, countryLinks, eventLinks, resourceLinks, serviceLinks, type NavLink } from "../navigation/config";
 function Menu({
   label,
   links,
@@ -47,6 +47,19 @@ function Menu({
       </div>
     </div>
   );
+}
+
+function CountryMenu({ open, onToggle, onClose }: { open: boolean; onToggle: () => void; onClose: () => void }) {
+  const [showAll, setShowAll] = useState(false);
+  const renderLinks = (links: NavLink[]) => links.map(([text, href]) => <Link href={href} key={`${text}-${href}`} onClick={onClose}>{text}</Link>);
+  return <div className={`nav-menu nav-country-menu${open ? " is-open" : ""}`}>
+    <button aria-expanded={open} className="nav-menu-trigger" onClick={onToggle} type="button">Countries <ChevronDown aria-hidden="true" size={14} strokeWidth={2.2} /></button>
+    <div aria-hidden={!open} className="nav-menu-panel nav-country-panel">
+      <div className="nav-country-primary">{renderLinks(countryLinks.slice(0, 4))}</div>
+      <button className="nav-country-directory" type="button" aria-expanded={showAll} onClick={() => setShowAll((value) => !value)}>All countries <ChevronDown aria-hidden="true" size={15} /></button>
+      {showAll ? <div className="nav-country-more"><span>Choose your destination</span><div className="nav-country-grid">{renderLinks(allCountryLinks)}</div></div> : null}
+    </div>
+  </div>;
 }
 
 // ─── Primary Navigation ───
@@ -120,13 +133,7 @@ export function Navigation({ disableThemeToggle = false, counsellingHref = "/#co
             onToggle={() => setOpenMenu((current) => current === "about" ? null : "about")}
             onClose={() => setOpenMenu(null)}
           />
-          <Menu
-            label="Countries"
-            links={countryLinks}
-            open={openMenu === "countries"}
-            onToggle={() => setOpenMenu((current) => current === "countries" ? null : "countries")}
-            onClose={() => setOpenMenu(null)}
-          />
+          <CountryMenu open={openMenu === "countries"} onToggle={() => setOpenMenu((current) => current === "countries" ? null : "countries")} onClose={() => setOpenMenu(null)} />
           <Menu
             label="Services"
             links={serviceLinks}
