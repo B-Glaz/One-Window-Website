@@ -20,7 +20,7 @@ export default function OurStoryPage() {
 
       <section className={styles.hero}>
         <div className={styles.heroMedia}>
-          <MediaImage src="/about/our-story/indian-colleagues-discussion.jpg" alt="Professionals discussing a project in an office" fit="cover" position="center 42%" />
+          <MediaImage src="/editorial/office-collaboration.jpg" alt="A multicultural team discussing a project" fit="cover" position="center 42%" />
         </div>
         <div className={styles.heroShade} />
         <div className={styles.heroContent}>

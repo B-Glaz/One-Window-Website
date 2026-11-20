@@ -173,7 +173,7 @@ export default function PremiumPage() {
               fill
               priority
               sizes="(max-width: 900px) 100vw, 46vw"
-              src="/premium/premium-mentorship-hero.jpg"
+              src="/editorial/campus-collaboration.jpg"
             />
             <figcaption>
               <Sparkles aria-hidden="true" size={18} />
@@ -312,7 +312,7 @@ export default function PremiumPage() {
               alt="A mentor and student discussing future plans across a table"
               fill
               sizes="(max-width: 800px) 100vw, 48vw"
-              src="/premium/premium-mentorship-conversation.jpg"
+              src="/editorial/office-conversation.jpg"
             />
           </div>
           <div className={styles.anywhereCopy}>
@@ -370,7 +370,7 @@ export default function PremiumPage() {
               alt="A career mentor listening during a planning conversation"
               fill
               sizes="(max-width: 800px) 100vw, 42vw"
-              src="/premium/premium-mentorship-planning.jpg"
+              src="/editorial/library-study.jpg"
             />
           </div>
           <div className={styles.parentMessageCopy}>

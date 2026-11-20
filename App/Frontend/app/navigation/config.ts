@@ -45,7 +45,6 @@ export const resourceLinks: NavLink[] = [
   ["Blogs", "/blog"],
   ["Tools", "/resources/tools"],
   ["Success Stories", "/student-stories"],
-  ["DIY", "/resources/do-it-yourself"],
 ];
 
 export const eventLinks: NavLink[] = [

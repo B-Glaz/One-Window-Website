@@ -16,17 +16,17 @@ const quickLinks = [
 ] as const;
 
 const studyLinks = [
-  ["Study in USA", "https://onewindow.co/countries/study-abroad-usa/"],
-  ["Study in Canada", "https://onewindow.co/countries/study-abroad-canada/"],
-  ["Study in UK", "https://onewindow.co/study-abroad-united-kingdom/"],
-  ["Study in Australia", "https://onewindow.co/countries/study-abroad-australia/"],
-  ["Study in New Zealand", "/countries"],
-  ["Study in France", "https://onewindow.co/countries/study-abroad-france/"],
-  ["Study in Netherlands", "https://onewindow.co/study-abroad-netherland/"],
-  ["Study in Italy", "https://onewindow.co/study-abroad-italy/"],
-  ["Study in Singapore", "https://onewindow.co/"],
-  ["Study in Dubai", "https://onewindow.co/"],
-  ["Study in Europe", "https://onewindow.co/"],
+  ["Study in USA", "/countries/usa"],
+  ["Study in Canada", "/countries/canada"],
+  ["Study in UK", "/countries/uk"],
+  ["Study in Australia", "/countries/australia"],
+  ["Study in New Zealand", "/countries/new-zealand"],
+  ["Study in France", "/countries/france"],
+  ["Study in Netherlands", "/countries/netherlands"],
+  ["Study in Italy", "/countries/italy"],
+  ["Study in Singapore", "/countries/singapore"],
+  ["Study in Dubai", "/countries/dubai"],
+  ["Study in Europe", "/countries/europe"],
 ] as const;
 
 const supportLinks = [

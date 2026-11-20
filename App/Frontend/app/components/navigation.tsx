@@ -51,6 +51,11 @@ function Menu({
 
 function CountryMenu({ open, onToggle, onClose }: { open: boolean; onToggle: () => void; onClose: () => void }) {
   const [showAll, setShowAll] = useState(false);
+  useEffect(() => {
+    const openDirectory = () => setShowAll(true);
+    window.addEventListener("ow:open-country-directory", openDirectory);
+    return () => window.removeEventListener("ow:open-country-directory", openDirectory);
+  }, []);
   const renderLinks = (links: NavLink[]) => links.map(([text, href]) => <Link href={href} key={`${text}-${href}`} onClick={onClose}>{text}</Link>);
   return <div className={`nav-menu nav-country-menu${open ? " is-open" : ""}`}>
     <button aria-expanded={open} className="nav-menu-trigger" onClick={onToggle} type="button">Countries <ChevronDown aria-hidden="true" size={14} strokeWidth={2.2} /></button>
@@ -86,6 +91,11 @@ export function Navigation({ disableThemeToggle = false, counsellingHref = "/#co
       document.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("scroll", onScroll);
     };
+  }, []);
+  useEffect(() => {
+    const openCountryDirectory = () => setOpenMenu("countries");
+    window.addEventListener("ow:open-country-directory", openCountryDirectory);
+    return () => window.removeEventListener("ow:open-country-directory", openCountryDirectory);
   }, []);
   const mobileLinks: NavLink[] = [
     ["About us", "/about"],

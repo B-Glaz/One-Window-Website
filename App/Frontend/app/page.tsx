@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 import { ArrowRight, Landmark } from "lucide-react";
+import Image from "next/image";
 import { CountryOrbit } from "./components/country-orbit";
 import { ZohoContactForm } from "./components/zoho-contact-form";
 import { Footer } from "./components/footer";
@@ -7,7 +8,7 @@ import { MediaImage } from "./components/media-image";
 import { Navigation } from "./components/navigation";
 import { StudentTestimonials } from "./components/student-testimonials";
 import { articles } from "./blog/blog";
-import { consultants, proof, services, steps } from "./home/content";
+import { consultants, proof, services, steps, universityDestinations } from "./home/content";
 export default function Home() {
   return (
     <main className="home-page">
@@ -15,6 +16,58 @@ export default function Home() {
       <Navigation />
       <CountryOrbit />
 
+      {/* Trust and Accreditation */}
+      <section className="strategy-proof">
+        <div className="shell strategy-proof-grid">
+          {proof.map(([value, label]) => (
+            <div className="strategy-proof-item" key={value}>
+              <strong>{value}</strong>
+              <span>{label}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section
+        className="section-pad accreditation-section"
+        aria-labelledby="accreditation-heading"
+      >
+        <div className="shell">
+          <div className="trust-canvas reveal">
+            <div className="trust-overview">
+              <div className="trust-heading">
+                <h2 id="accreditation-heading">Accreditations &amp; memberships</h2>
+                <p>Independent professional standards behind more than eighteen years of international education guidance.</p>
+              </div>
+              <div className="trust-years" aria-label="More than 18 years of experience">
+                <strong>18<span>+</span></strong>
+                <span>Years of experience</span>
+              </div>
+            </div>
+            <div className="accreditation-marks" aria-label="Accreditation and membership marks">
+              <div className="accreditation-mark"><img src="/OW%20web%20Accredations/AIRC.png" alt="AIRC" /></div>
+              <div className="accreditation-mark"><img src="/OW%20web%20Accredations/ICEF.png" alt="ICEF" /></div>
+              <div className="accreditation-mark"><img src="/OW%20web%20Accredations/NAFSA.png" alt="NAFSA" /></div>
+              <div className="accreditation-mark"><img src="/OW%20web%20Accredations/USA%20Study%20Destination.png" alt="USA Study Destination" /></div>
+            </div>
+          </div>
+          <div className="university-destinations reveal" aria-label="Our students admitted to">
+            <div className="university-destinations-heading">
+              <h3>Our students admitted to</h3>
+              <p>A selection of universities represented across One Window student journeys.</p>
+            </div>
+            <div className="university-logo-grid">
+              {universityDestinations.map(([name, logo]) => (
+                <div className="university-logo-card" key={name}>
+                  <div className="university-logo-stage">
+                    <Image src={logo} alt={`${name} logo`} width={240} height={72} />
+                  </div>
+                  <span>{name}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
       {/* Consultant-led guidance */}
       <section className="section-pad consultant-home-section">
         <div className="shell consultant-home-grid">
@@ -39,55 +92,6 @@ export default function Home() {
                 <p>{note}</p>
               </article>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Trust and Accreditation */}
-      <section className="strategy-proof">
-        <div className="shell strategy-proof-grid">
-          {proof.map(([value, label]) => (
-            <div className="strategy-proof-item" key={value}>
-              <strong>{value}</strong>
-              <span>{label}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-      <section
-        className="section-pad accreditation-section"
-        aria-labelledby="accreditation-heading"
-      >
-        <div className="shell">
-          <div className="section-heading accreditation-heading reveal">
-            <h2 id="accreditation-heading">Accreditations &amp; memberships</h2>
-          </div>
-          <div className="accreditation-grid reveal">
-            <div className="accreditation-card">
-              <img src="/OW%20web%20Accredations/AIRC.png" alt="AIRC" />
-            </div>
-            <div className="accreditation-card">
-              <img src="/OW%20web%20Accredations/ICEF.png" alt="ICEF" />
-            </div>
-            <div className="accreditation-core">
-              <div className="years-mark">
-                <img
-                  src="/Logos/OW%20web%20desktop%20logos%20(200%20x%2040%20px)/OW%20Blue%20Logo%20desktop.png"
-                  alt=""
-                />
-                <strong>18<span>+</span></strong>
-                <small>Years of excellence</small>
-              </div>
-            </div>
-            <div className="accreditation-card">
-              <img src="/OW%20web%20Accredations/NAFSA.png" alt="NAFSA" />
-            </div>
-            <div className="accreditation-card">
-              <img
-                src="/OW%20web%20Accredations/USA%20Study%20Destination.png"
-                alt="USA Study Destination"
-              />
-            </div>
           </div>
         </div>
       </section>

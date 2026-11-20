@@ -51,12 +51,12 @@ export const teamMembers: TeamMember[] = [
   },
   {
     name: "Rakesh",
-    role: "Manager: Process (Students Admission)",
+    role: "Manager: Student Admissions Executive",
     image: "/Leadership/Rakesh.webp",
     position: "center 32%",
     paragraphs: [
       "Rakesh holds more than 11 years of experience in the field of overseas education, specializing in the admission, application management, coordination with universities, and processing visas in various countries, which include the USA, UK, Canada, Australia, Europe, and other international countries.",
-      "Rakesh holds a position of Manager – Process (Students Admission) at One Window Overseas Education Pvt. Ltd., where he manages the admissions process, handles the application and enrollment procedure, and focuses on process improvement and team building. With deep industry insight and operational experience, he is committed to ensuring smooth admission process for international students.",
+      "Rakesh holds a position of Manager – Student Admissions Executive at One Window Overseas Education Pvt. Ltd., where he manages the admissions process, handles the application and enrollment procedure, and focuses on process improvement and team building. With deep industry insight and operational experience, he is committed to ensuring smooth admission process for international students.",
     ],
   },
   {

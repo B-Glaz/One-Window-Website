@@ -1,0 +1,63 @@
+failed to load config from C:\Digital Manager\CODE\OW Website\Main site\site\App\Frontend\vite.config.ts
+Error: Build failed with 6 errors:
+
+[plugin externalize-deps]
+Error: spawn EPERM
+    at ChildProcess.spawn (node:internal/child_process:441:11)
+    at spawn (node:child_process:796:9)
+    at Object.execFile (node:child_process:349:17)
+    at exec (node:child_process:236:25)
+    at optimizeSafeRealPathSync (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:1947:2)
+    at windowsSafeRealPathSync (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:1933:3)
+    at getRealPath (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:32564:36)
+    at tryResolveRealFileOrType (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:32558:9)
+    at tryCleanFsResolve (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:32307:21)
+    at tryFsResolve (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:32300:14)
+[plugin externalize-deps]
+Error: Failed to resolve entry for package "react-dom". The package may have incorrect main/module/exports specified in its package.json: spawn EPERM
+    at packageEntryFailure (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:32476:30)
+    at resolvePackageEntry (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:32471:3)
+    at tryNodeResolve (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:32372:70)
+    at nodeResolveWithVite (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:32581:9)
+    at PluginContextImpl.handler (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:34792:18)
+    at plugin (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/node_modules/rolldown/dist/shared/bindingify-input-options-BnfFBV6b.mjs:1092:30)
+    at plugin.<computed> (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/node_modules/rolldown/dist/shared/bindingify-input-options-BnfFBV6b.mjs:1625:18)
+[plugin externalize-deps]
+Error: Failed to resolve entry for package "react-dom". The package may have incorrect main/module/exports specified in its package.json: spawn EPERM
+    at packageEntryFailure (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:32476:30)
+    at resolvePackageEntry (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:32471:3)
+    at tryNodeResolve (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:32372:70)
+    at nodeResolveWithVite (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:32581:9)
+    at PluginContextImpl.handler (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:34792:18)
+    at plugin (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/node_modules/rolldown/dist/shared/bindingify-input-options-BnfFBV6b.mjs:1092:30)
+    at plugin.<computed> (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/node_modules/rolldown/dist/shared/bindingify-input-options-BnfFBV6b.mjs:1625:18)
+[plugin externalize-deps]
+Error: Failed to resolve entry for package "react-dom". The package may have incorrect main/module/exports specified in its package.json: spawn EPERM
+    at packageEntryFailure (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:32476:30)
+    at resolvePackageEntry (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:32471:3)
+    at tryNodeResolve (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:32372:70)
+    at nodeResolveWithVite (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:32581:9)
+    at PluginContextImpl.handler (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:34792:18)
+    at plugin (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/node_modules/rolldown/dist/shared/bindingify-input-options-BnfFBV6b.mjs:1092:30)
+    at plugin.<computed> (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/node_modules/rolldown/dist/shared/bindingify-input-options-BnfFBV6b.mjs:1625:18)
+[plugin externalize-deps]
+Error: Failed to resolve entry for package "react-dom". The package may have incorrect main/module/exports specified in its package.json: spawn EPERM
+    at packageEntryFailure (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:32476:30)
+    at resolvePackageEntry (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:32471:3)
+    at tryNodeResolve (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:32372:70)
+    at nodeResolveWithVite (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:32581:9)
+    at PluginContextImpl.handler (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:34792:18)
+    at plugin (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/node_modules/rolldown/dist/shared/bindingify-input-options-BnfFBV6b.mjs:1092:30)
+    at plugin.<computed> (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/node_modules/rolldown/dist/shared/bindingify-input-options-BnfFBV6b.mjs:1625:18)
+...
+    at aggregateBindingErrorsIntoJsError (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/node_modules/rolldown/dist/shared/error-CkdMJ9ps.mjs:48:18)
+    at unwrapBindingResult (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/node_modules/rolldown/dist/shared/error-CkdMJ9ps.mjs:18:128)
+    at #build (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/node_modules/rolldown/dist/shared/rolldown-build-BVD3dIdE.mjs:3275:34)
+    at async bundleConfigFile (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:34842:17)
+    at async bundleAndLoadConfigFile (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:34750:18)
+    at async loadConfigFromFile (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:34719:42)
+    at async resolveConfig (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:34345:22)
+    at async _createServer (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vite/dist/node/chunks/node.js:26080:65)
+    at async dev (file:///C:/Digital%20Manager/CODE/OW%20Website/Main%20site/site/node_modules/vinext/dist/cli.js:232:12) {
+  errors: [Getter/Setter]
+}

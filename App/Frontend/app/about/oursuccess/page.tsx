@@ -39,7 +39,7 @@ export default function OurSuccessPage() {
           <p>Our students have reached world-class universities and are building successful careers across the globe.</p>
           <span className={styles.orangeRule} />
         </div>
-        <div className={styles.heroPlaceholder}><MediaImage src="/premium/premium-mentorship-hero.jpg" alt="" fit="cover" position="center 35%" /></div>
+        <div className={styles.heroPlaceholder}><MediaImage src="/editorial/campus-collaboration.jpg" alt="International students collaborating on campus" fit="cover" position="center 35%" /></div>
       </section>
 
       <section className={styles.stats}>
@@ -50,7 +50,7 @@ export default function OurSuccessPage() {
 
       <section className={`${styles.section} ${styles.difference}`}>
         <div><span className={styles.orangeRule} /><h2>What makes the difference</h2><p>At One Window, students receive personalised, coordinated and expert support, from choosing the right course to settling in abroad.</p><Link href="/#consultation">Our approach <ArrowRight size={16} /></Link></div>
-        <div className={styles.widePlaceholder}><MediaImage src="/premium/premium-mentorship-conversation.jpg" alt="" fit="cover" position="center 40%" /></div>
+        <div className={styles.widePlaceholder}><MediaImage src="/editorial/office-conversation.jpg" alt="A diverse advising conversation" fit="cover" position="center 40%" /></div>
       </section>
 
       <section className={styles.section}>
@@ -85,7 +85,7 @@ export default function OurSuccessPage() {
         <StudentTestimonials />
       </section>
 
-      <section className={styles.opportunityBand}><div><h2>A world of opportunities awaits our students.</h2><p>From top universities to global career paths, our students are building a future without limits.</p></div><div className={styles.opportunityPlaceholder}><MediaImage src="/premium/premium-mentorship-planning.jpg" alt="" fit="cover" position="center 40%" /></div></section>
+      <section className={styles.opportunityBand}><div><h2>A world of opportunities awaits our students.</h2><p>From top universities to global career paths, our students are building a future without limits.</p></div><div className={styles.opportunityPlaceholder}><MediaImage src="/editorial/library-study.jpg" alt="Students working together in a library" fit="cover" position="center 40%" /></div></section>
 
       <section className={styles.finalCta}><div><h2>Your next chapter starts here.</h2><p>Get free counselling from our experts and start your study abroad journey today.</p></div><Link className="button button-primary" href="/#consultation">Book a counselling session <ArrowRight size={17} /></Link></section>
       <Footer />

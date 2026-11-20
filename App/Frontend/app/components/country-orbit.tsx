@@ -38,7 +38,7 @@ const clamp = (value: number, min = 0, max = 1) =>
   Math.min(max, Math.max(min, value));
 export function CountryOrbit() {
   const section = useRef<HTMLElement>(null);
-  const cards = useRef<(HTMLAnchorElement | null)[]>([]);
+  const cards = useRef<(HTMLAnchorElement | HTMLButtonElement | null)[]>([]);
   useEffect(() => {
     let frame = 0;
     const update = () => {
@@ -128,19 +128,8 @@ export function CountryOrbit() {
               "--z": Math.round(10 - distance * 2),
               pointerEvents: visible ? "auto" : "none",
             } as CSSProperties;
-            return (
-              <a
-                className={`orbit-card ${country.accent} ${country.name === "More" ? "orbit-more" : ""}`}
-                href={country.href}
-                key={country.name}
-                ref={(card) => { cards.current[index] = card; }}
-                style={style}
-                aria-label={
-                  country.name === "More"
-                    ? "See all countries"
-                    : `Explore study options in ${country.name}`
-                }
-              >
+            const cardContent = (
+              <>
                 <span className="country-index">0{index + 1}</span>
                 <span className="country-count">
                   <small>{country.name === "More" ? "Browse every" : "Student journeys"}</small>
@@ -153,6 +142,26 @@ export function CountryOrbit() {
                 <span className="card-arrow">
                   <ArrowUpRight size={18} />
                 </span>
+              </>
+            );
+            const cardProps = {
+              className: `orbit-card ${country.accent}`,
+              key: country.name,
+              ref: (card: HTMLAnchorElement | HTMLButtonElement | null) => { cards.current[index] = card; },
+              style,
+              "aria-label": `Explore study options in ${country.name}`,
+            } as const;
+            return country.name === "All countries" ? (
+              <button
+                {...cardProps}
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("ow:open-country-directory"))}
+              >
+                {cardContent}
+              </button>
+            ) : (
+              <a {...cardProps} href={country.href}>
+                {cardContent}
               </a>
             );
           })}

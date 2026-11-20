@@ -20,7 +20,7 @@ export default function ConsultantsPage() {
             <span><Heart size={20} />Student-first<br />approach</span>
           </div>
         </div>
-        <div className={styles.heroPlaceholder}><MediaImage src="/premium/premium-mentorship-conversation.jpg" alt="" fit="cover" position="center 40%" /></div>
+        <div className={styles.heroPlaceholder}><MediaImage src="/editorial/office-conversation.jpg" alt="A diverse team in conversation" fit="cover" position="center 40%" /></div>
       </section>
 
       <section className={styles.peopleSection}>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import Link from "next/link";
 import { ChevronDown, MapPin } from "lucide-react";
 import { Navigation } from "../components/navigation";
 
@@ -70,22 +69,6 @@ export default function StudentStoriesPage() {
   return (
     <main className="stories-page">
       <Navigation />
-      <section className="stories-hero">
-        <div className="shell stories-hero-grid">
-          <div className="stories-hero-copy">
-            <h1>
-              Real students.
-              <br />
-              <span>Global dreams.</span>
-            </h1>
-            <p>
-              Explore the journeys of students who choose One Window and are
-              building their future abroad.
-            </p>
-            <p className="stories-year-label">Student stories · 2024–25</p>
-          </div>
-        </div>
-      </section>
       <section className="stories-list">
         <div className="shell">
           <div className="stories-toolbar">

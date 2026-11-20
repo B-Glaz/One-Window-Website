@@ -29,5 +29,17 @@ export const proof = [
 export const consultants = [
   ["/Leadership/Sravanthi.webp", "center 32%", "Sravanthi Gundu", "Manager: Student Outreach", "Helping students present their ambitions with confidence."],
   ["/Leadership/Laxmi.jpg", "center 22%", "Laxmi Kommu", "Manager: Student Outreach", "Turning complex decisions into confident next steps."],
-  ["/Leadership/Rakesh.webp", "center 24%", "Rakesh", "Manager: Process (Students Admission)", "More than 11 years across admissions, applications and visas."],
+  ["/Leadership/Rakesh.webp", "center 24%", "Rakesh", "Manager: Student Admissions Executive", "More than 11 years across admissions, applications and visas."],
+] as const;
+
+export const universityDestinations = [
+  ["UCLA", "/university-logos/ucla.png"],
+  ["Carnegie Mellon University", "/university-logos/carnegie-mellon.png"],
+  ["ESADE Business School", "/university-logos/esade.png"],
+  ["HEC Paris", "/university-logos/hec-paris.png"],
+  ["SDA Bocconi", "/university-logos/sda-bocconi.png"],
+  ["Penn", "/university-logos/penn.png"],
+  ["Imperial College London", "/university-logos/imperial.png"],
+  ["Indian School of Business", "/university-logos/isb.png"],
+  ["University of St. Gallen", "/university-logos/st-gallen.png"],
 ] as const;
