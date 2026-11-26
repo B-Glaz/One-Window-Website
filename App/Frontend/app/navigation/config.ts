@@ -31,8 +31,8 @@ export const allCountryLinks: NavLink[] = [
 
 export const serviceLinks: NavLink[] = [
   ["Bachelors", "/services/bachelors"],
-  ["Masters", "/for-foreign-universities/masters-recruitment"],
-  ["MBA", "/for-foreign-universities/masters-recruitment"],
+  ["Masters", "/services/masters"],
+  ["MBA", "/services/mba"],
 ];
 
 export const additionalServiceLinks: NavLink[] = [

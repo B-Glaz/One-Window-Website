@@ -31,7 +31,7 @@ const signals = [
 
 export function BachelorsView() {
   return (
-    <main className={styles.page}>
+    <main className={`${styles.page} bachelors-service-page`}>
       <Navigation />
 
       <section className={styles.hero}>

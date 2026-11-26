@@ -12,6 +12,7 @@ export function StudentTestimonials() {
   const [selected, setSelected] = useState<(typeof testimonials)[number] | null>(null);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const sectionRef = useRef<HTMLDivElement>(null);
+  const collapsing = useRef(false);
   const visibleTestimonials = testimonials.slice(0, visibleCount);
   const hasMore = visibleCount < testimonials.length;
 
@@ -28,17 +29,25 @@ export function StudentTestimonials() {
     const section = sectionRef.current;
     if (!section) return;
     const collapseIfPassed = () => {
-      if (section.getBoundingClientRect().bottom <= 0) setVisibleCount(PAGE_SIZE);
+      if (collapsing.current || visibleCount <= PAGE_SIZE || section.getBoundingClientRect().bottom > 0) return;
+      collapsing.current = true;
+      const before = section.getBoundingClientRect().height;
+      setVisibleCount(PAGE_SIZE);
+      requestAnimationFrame(() => {
+        const after = section.getBoundingClientRect().height;
+        window.scrollBy(0, after - before);
+        collapsing.current = false;
+      });
     };
     window.addEventListener("scroll", collapseIfPassed, { passive: true });
     return () => window.removeEventListener("scroll", collapseIfPassed);
-  }, []);
+  }, [visibleCount]);
 
   return (
     <div ref={sectionRef}>
       <div className="testimonial-grid">
         {visibleTestimonials.map((testimonial) => (
-          <article className="glass reveal testimonial-card" key={testimonial.video}>
+          <article className="glass testimonial-card" key={testimonial.video}>
             <button
               aria-label={`Play ${testimonial.name}'s student story`}
               className="testimonial-thumbnail"
@@ -73,7 +82,7 @@ export function StudentTestimonials() {
             type="button"
             onClick={() => setVisibleCount((count) => Math.min(count + PAGE_SIZE, testimonials.length))}
           >
-            More
+            Show more stories
           </button>
         </div>
       ) : null}

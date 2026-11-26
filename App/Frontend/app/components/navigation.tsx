@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronRight, Menu as MenuIcon, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "./theme-toggle";
 import { aboutLinks, allCountryLinks, countryLinks, eventLinks, resourceLinks, serviceLinks, type NavLink } from "../navigation/config";
@@ -67,6 +67,108 @@ function CountryMenu({ open, onToggle, onClose }: { open: boolean; onToggle: () 
   </div>;
 }
 
+const mobileSections = [
+  ["About us", aboutLinks],
+  ["Countries", [...countryLinks.slice(0, 4), ...allCountryLinks]],
+  ["Services", serviceLinks],
+  ["Resources", resourceLinks],
+  ["Events", eventLinks],
+] as const;
+
+function MobileMenu() {
+  const [open, setOpen] = useState(false);
+  const [section, setSection] = useState<(typeof mobileSections)[number] | null>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const back = useRef<HTMLButtonElement>(null);
+
+  const close = () => {
+    if (menu.current?.contains(document.activeElement) && document.activeElement !== toggle.current) {
+      toggle.current?.focus({ preventScroll: true });
+    }
+    setOpen(false);
+    setSection(null);
+  };
+
+  useEffect(() => {
+    const onPointerDown = (event: PointerEvent) => {
+      if (!menu.current?.contains(event.target as Node)) close();
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") close();
+    };
+    const onScroll = () => close();
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  return (
+    <div className={`nav-mobile-menu${open ? " is-open" : ""}`} ref={menu}>
+      <button
+        aria-controls="mobile-navigation-panel"
+        aria-expanded={open}
+        aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+        className="nav-mobile-toggle"
+        onClick={() => {
+          if (open) close();
+          else setOpen(true);
+        }}
+        type="button"
+        ref={toggle}
+      >
+        {open ? <X aria-hidden="true" size={19} /> : <MenuIcon aria-hidden="true" size={19} />}
+      </button>
+      <div aria-hidden={!open} className="nav-mobile-panel" id="mobile-navigation-panel">
+        <div className={`nav-mobile-track${section ? " is-nested" : ""}`}>
+          <div className="nav-mobile-screen" aria-hidden={Boolean(section)}>
+            <p className="nav-mobile-label">Menu</p>
+            {mobileSections.map((item) => (
+              <button
+                className="nav-mobile-row"
+                key={item[0]}
+                onClick={() => {
+                  setSection(item);
+                  requestAnimationFrame(() => back.current?.focus({ preventScroll: true }));
+                }}
+                tabIndex={open && !section ? 0 : -1}
+                type="button"
+              >
+                <span>{item[0]}</span>
+                <ChevronRight aria-hidden="true" size={17} />
+              </button>
+            ))}
+            <Link className="nav-mobile-row nav-mobile-premium" href="/premium" onClick={close} tabIndex={open && !section ? 0 : -1}>
+              <span>Premium</span>
+              <ChevronRight aria-hidden="true" size={17} />
+            </Link>
+          </div>
+          <div className="nav-mobile-screen nav-mobile-nested" aria-hidden={!section}>
+            <button className="nav-mobile-back" onClick={() => setSection(null)} ref={back} tabIndex={open && section ? 0 : -1} type="button">
+              <ArrowLeft aria-hidden="true" size={17} />
+              Back
+            </button>
+            <h2>{section?.[0] ?? "Menu"}</h2>
+            <div className="nav-mobile-options">
+              {section?.[1].map(([text, href]) => (
+                <Link href={href} key={`${text}-${href}`} onClick={close} tabIndex={open && section ? 0 : -1}>
+                  <span>{text}</span>
+                  <ChevronRight aria-hidden="true" size={16} />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // ─── Primary Navigation ───
 
 export function Navigation({ disableThemeToggle = false, counsellingHref = "/#consultation" }: { disableThemeToggle?: boolean; counsellingHref?: string } = {}) {
@@ -97,17 +199,6 @@ export function Navigation({ disableThemeToggle = false, counsellingHref = "/#co
     window.addEventListener("ow:open-country-directory", openCountryDirectory);
     return () => window.removeEventListener("ow:open-country-directory", openCountryDirectory);
   }, []);
-  const mobileLinks: NavLink[] = [
-    ["About us", "/about"],
-    ...aboutLinks,
-    ["Countries", "/countries"],
-    ...countryLinks,
-    ...serviceLinks,
-    ...resourceLinks,
-    ["Events", "/events"],
-    ...eventLinks,
-    ["Premium", "/premium"],
-  ];
   return (
     <header className="site-header">
       <nav className="shell nav-pill" aria-label="Primary navigation" ref={navigation}>
@@ -173,26 +264,7 @@ export function Navigation({ disableThemeToggle = false, counsellingHref = "/#co
           {!disableThemeToggle ? <ThemeToggle /> : null}
           <Link className="nav-cta" href={counsellingHref}>Book a counselling</Link>
         </div>
-        <details className="nav-mobile-menu">
-          <summary aria-label="Open navigation menu">
-            <span className="sr-only">Menu</span>
-            <span aria-hidden="true">☰</span>
-          </summary>
-          <div className="nav-mobile-panel">
-            {mobileLinks.map(([text, href]) => (
-              <Link
-                className={[
-                  text === "All countries" ? "nav-directory-link" : "",
-                  text === "Foreign Universities" ? "nav-section-start" : "",
-                ].filter(Boolean).join(" ") || undefined}
-                href={href}
-                key={`${text}-${href}`}
-              >
-                {text}
-              </Link>
-            ))}
-          </div>
-        </details>
+        <MobileMenu />
       </nav>
     </header>
   );

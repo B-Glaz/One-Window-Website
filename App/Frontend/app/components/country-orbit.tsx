@@ -146,13 +146,13 @@ export function CountryOrbit() {
             );
             const cardProps = {
               className: `orbit-card ${country.accent}`,
-              key: country.name,
               ref: (card: HTMLAnchorElement | HTMLButtonElement | null) => { cards.current[index] = card; },
               style,
               "aria-label": `Explore study options in ${country.name}`,
             } as const;
             return country.name === "All countries" ? (
               <button
+                key={country.name}
                 {...cardProps}
                 type="button"
                 onClick={() => window.dispatchEvent(new CustomEvent("ow:open-country-directory"))}
@@ -160,7 +160,7 @@ export function CountryOrbit() {
                 {cardContent}
               </button>
             ) : (
-              <a {...cardProps} href={country.href}>
+              <a key={country.name} {...cardProps} href={country.href}>
                 {cardContent}
               </a>
             );
