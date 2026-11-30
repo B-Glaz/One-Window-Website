@@ -77,3 +77,8 @@ export default function CareersPage() {
     </main>
   );
 }
+
+export const metadata = {
+  title: "Careers at One Window | One Window",
+  description: "Join the team helping students make better study abroad decisions.",
+};

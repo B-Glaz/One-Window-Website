@@ -15,3 +15,8 @@ export default function DoItYourselfPage() {
     />
   );
 }
+
+export const metadata = {
+  title: "Do-It-Yourself Study Abroad Guides | One Window",
+  description: "Step-by-step guides to plan your own applications.",
+};

@@ -9,3 +9,8 @@ export default function FreeResourcesPage() {
     />
   );
 }
+
+export const metadata = {
+  title: "Free Study Abroad Resources | One Window",
+  description: "Free tools, checklists and guides for planning study abroad.",
+};

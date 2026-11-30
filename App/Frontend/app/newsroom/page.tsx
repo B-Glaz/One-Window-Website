@@ -9,3 +9,8 @@ export default function NewsroomPage() {
     />
   );
 }
+
+export const metadata = {
+  title: "Newsroom | One Window",
+  description: "News and announcements from One Window.",
+};

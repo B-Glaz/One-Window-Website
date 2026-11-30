@@ -7,6 +7,14 @@ import { Footer } from "../components/footer";
 import { SectionJumpNav } from "../components/section-jump-nav";
 import { CountryCounselling } from "./country-counselling";
 
+// Source copy was imported without spaces after some punctuation ("culture:Diverse", "life.This").
+function tidyCopy(text: string) {
+  return text
+    .replace(/([a-z\)])([.!?])([A-Z][a-z])/g, "$1$2 $3")
+    .replace(/([A-Za-z\)])(:)([A-Z][a-z])/g, "$1$2 $3")
+    .replace(/[ \t]{2,}/g, (match) => (match.includes("\t") ? match : " "));
+}
+
 function getBlockHeading(block: string) {
   const firstLine = block.split("\n").map((line) => line.trim()).find(Boolean) ?? "";
   return firstLine.length < 90 && !/[.!?]$/.test(firstLine) ? firstLine.replace(/:$/, "") : "";
@@ -33,7 +41,7 @@ function renderRichText(value: string) {
 const countryPaths: Record<string, string> = { Germany: "germany", France: "france", Netherlands: "netherlands", Ireland: "ireland", Italy: "italy", Spain: "spain", Sweden: "sweden", Denmark: "denmark", Switzerland: "switzerland", Luxembourg: "luxembourg" };
 
 function renderCountryBlock(block: string, sectionIndex: number, sectionId: string) {
-  const lines = block.split("\n").map((line) => line.trim()).filter(Boolean);
+  const lines = block.split("\n").map((line) => tidyCopy(line.trim())).filter(Boolean);
   const heading = lines.length > 1 && (/:$/.test(lines[0]) || (lines[0].length < 90 && !/[.!?]$/.test(lines[0]))) ? lines.shift()?.replace(/:$/, "") : null;
   const listItems: string[] = [];
   const paragraphs: string[] = [];
@@ -72,7 +80,7 @@ function renderCountryBlock(block: string, sectionIndex: number, sectionId: stri
 export function CountryLandingLayout({ content }: { content: CountryProfile }) {
   const slug = content.slug ?? content.name.toLowerCase().replace(/\s+/g, "-");
   const blocks = content.rawContent.split(/\n\s*\n/).map((block) => block.trim()).filter(Boolean);
-  const intro = blocks.slice(0, 2).join(" ");
+  const intro = tidyCopy(blocks.slice(0, 2).join(" "));
   const sections = blocks.slice(2);
   const studentCountry = content.name.toUpperCase() === "NETHERLANDS" ? "Netherland" : content.name.toUpperCase() === "UNITED KINGDOM" ? "UK" : content.name.replace(/\b\w/g, (letter) => letter.toUpperCase());
   const premiumArtwork = new Set(["canada", "dubai", "france", "hong-kong", "ireland", "italy", "netherlands", "new-zealand", "singapore", "spain", "sweden", "switzerland", "uk"]);

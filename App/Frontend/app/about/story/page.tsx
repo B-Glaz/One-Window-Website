@@ -15,3 +15,8 @@ export default function StoryPage() {
     />
   );
 }
+
+export const metadata = {
+  title: "Our Story | One Window",
+  description: "How One Window began and the principles that still guide every student.",
+};

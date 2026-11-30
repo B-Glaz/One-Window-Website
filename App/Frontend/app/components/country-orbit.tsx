@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 const countries = [
   {
     name: "Dubai",
@@ -39,46 +39,64 @@ const clamp = (value: number, min = 0, max = 1) =>
 export function CountryOrbit() {
   const section = useRef<HTMLElement>(null);
   const cards = useRef<(HTMLAnchorElement | HTMLButtonElement | null)[]>([]);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchX = useRef<number | null>(null);
+  const last = countries.length - 1;
+  const go = useCallback(
+    (index: number) => setActive(((index % countries.length) + countries.length) % countries.length),
+    [],
+  );
+
+  // Place cards at their target positions; CSS transitions handle the motion.
   useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const node = section.current;
-      if (!node) return;
-      const range = node.offsetHeight - window.innerHeight;
-      const progress =
-        clamp(-node.getBoundingClientRect().top / Math.max(range, 1)) *
-        (countries.length - 1);
-      cards.current.forEach((card, index) => {
-        if (!card) return;
-        const phase = progress - index;
-        const distance = Math.abs(phase);
-        const visible = distance <= 1.08;
-        card.style.setProperty("--phase", `${phase}`);
-        card.style.setProperty("--y", `${Math.pow(distance, 1.6) * 92}px`);
-        card.style.setProperty("--r", `${phase * 16}deg`);
-        card.style.setProperty("--s", `${1 - Math.min(distance * 0.12, 0.24)}`);
-        card.style.setProperty("--opacity", `${visible ? clamp(1.22 - distance) : 0}`);
-        card.style.setProperty("--z", `${Math.round(10 - distance * 2)}`);
-        card.style.pointerEvents = visible ? "auto" : "none";
-      });
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, {
-      passive: true,
+    cards.current.forEach((card, index) => {
+      if (!card) return;
+      const phase = active - index;
+      const distance = Math.abs(phase);
+      const visible = distance <= 1.08;
+      card.style.setProperty("--phase", `${phase}`);
+      card.style.setProperty("--y", `${Math.pow(distance, 1.6) * 92}px`);
+      card.style.setProperty("--r", `${phase * 16}deg`);
+      card.style.setProperty("--s", `${1 - Math.min(distance * 0.12, 0.24)}`);
+      card.style.setProperty("--opacity", `${visible ? clamp(1.22 - distance) : 0}`);
+      card.style.setProperty("--z", `${Math.round(10 - distance * 2)}`);
+      card.style.pointerEvents = distance < 0.5 ? "auto" : "none";
+      card.tabIndex = distance < 0.5 ? 0 : -1;
+      card.setAttribute("aria-hidden", distance < 0.5 ? "false" : "true");
     });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, []);
+  }, [active]);
+
+  // Gentle auto-advance; pauses on hover/focus, hidden tabs and reduced motion.
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => {
+      if (!document.hidden) setActive((value) => (value >= last ? 0 : value + 1));
+    }, 4200);
+    return () => window.clearInterval(id);
+  }, [paused, last]);
+
   return (
-    <section ref={section} id="destinations" className="orbit-scroll">
+    <section
+      ref={section}
+      id="destinations"
+      className="orbit-scroll"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowRight") go(active + 1);
+        if (event.key === "ArrowLeft") go(active - 1);
+      }}
+      onTouchStart={(event) => { touchX.current = event.touches[0].clientX; }}
+      onTouchEnd={(event) => {
+        if (touchX.current === null) return;
+        const dx = event.changedTouches[0].clientX - touchX.current;
+        if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
+        touchX.current = null;
+      }}
+    >
       <div className="orbit-sticky">
         <div className="particle-field" aria-hidden="true">
           {Array.from(
@@ -113,7 +131,7 @@ export function CountryOrbit() {
             <li>NAFSA</li>
           </ul>
         </div>
-        <div className="orbit-stage" aria-label="Study destinations">
+        <div className="orbit-stage" role="region" aria-roledescription="carousel" aria-label="Study destinations">
           {countries.map((country, index) => {
             const phase = -index;
             const distance = Math.abs(phase);
@@ -166,8 +184,25 @@ export function CountryOrbit() {
             );
           })}
         </div>
-        <div className="scroll-cue">
-          <span /> Scroll to explore
+        <div className="orbit-controls">
+          <button type="button" className="orbit-nav" aria-label="Previous destination" onClick={() => go(active - 1)}>
+            <ChevronLeft size={18} />
+          </button>
+          <div className="orbit-dots" role="group" aria-label="Choose destination">
+            {countries.map((country, index) => (
+              <button
+                key={country.name}
+                type="button"
+                aria-pressed={index === active}
+                aria-label={country.name}
+                className={index === active ? "is-active" : undefined}
+                onClick={() => go(index)}
+              />
+            ))}
+          </div>
+          <button type="button" className="orbit-nav" aria-label="Next destination" onClick={() => go(active + 1)}>
+            <ChevronRight size={18} />
+          </button>
         </div>
       </div>
     </section>

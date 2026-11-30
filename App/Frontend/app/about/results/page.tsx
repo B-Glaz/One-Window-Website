@@ -15,3 +15,8 @@ export default function ResultsPage() {
     />
   );
 }
+
+export const metadata = {
+  title: "Our Results | One Window",
+  description: "Admissions, visa approvals and scholarships achieved by One Window students.",
+};

@@ -14,3 +14,8 @@ export default function InPersonEventsPage() {
     </main>
   );
 }
+
+export const metadata = {
+  title: "In-Person Events | One Window",
+  description: "Upcoming in-person study abroad events by One Window.",
+};

@@ -47,3 +47,8 @@ export default function AboutPage() {
     />
   );
 }
+
+export const metadata = {
+  title: "About One Window | One Window",
+  description: "Eighteen years of independent study abroad guidance, from first conversation to final visa.",
+};

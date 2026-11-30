@@ -15,3 +15,8 @@ export default function ToolsPage() {
     />
   );
 }
+
+export const metadata = {
+  title: "Study Abroad Tools | One Window",
+  description: "Calculators and planners for your study abroad journey.",
+};

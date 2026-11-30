@@ -14,3 +14,8 @@ export default function VirtualEventsPage() {
     </main>
   );
 }
+
+export const metadata = {
+  title: "Virtual Events | One Window",
+  description: "Upcoming online study abroad sessions by One Window.",
+};

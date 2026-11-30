@@ -92,3 +92,8 @@ export default function OurSuccessPage() {
     </main>
   );
 }
+
+export const metadata = {
+  title: "Our Success Stories | One Window",
+  description: "Student outcomes and milestones from One Window journeys.",
+};

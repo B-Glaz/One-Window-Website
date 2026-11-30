@@ -17,6 +17,19 @@ export function SectionJumpNav({
 }) {
   const [expanded, setExpanded] = useState(true);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const linksRef = useRef<HTMLDivElement>(null);
+
+  // Keep the current section's link fully visible inside the scrolling strip.
+  useEffect(() => {
+    const strip = linksRef.current;
+    const link = strip?.querySelector<HTMLElement>('[data-active="true"]');
+    if (!strip || !link || !expanded) return;
+    const left = link.offsetLeft - strip.offsetLeft - 14;
+    const right = left + link.offsetWidth + 42;
+    if (left < strip.scrollLeft || right > strip.scrollLeft + strip.clientWidth) {
+      strip.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+    }
+  }, [activeSection, expanded]);
 
   const clearCollapseTimer = useCallback(() => {
     if (timer.current) clearTimeout(timer.current);
@@ -66,7 +79,7 @@ export function SectionJumpNav({
         type="button"
       >
         <List aria-hidden="true" size={17} />
-        <span>Go To Section</span>
+        <span>Go to section</span>
       </button>
 
       <button
@@ -93,7 +106,7 @@ export function SectionJumpNav({
         </span>
       </button>
 
-      <div className={styles.links} aria-hidden={!expanded}>
+      <div className={styles.links} aria-hidden={!expanded} ref={linksRef}>
         {items.map(([label, id]) => (
           <a
             aria-current={activeSection === id ? "location" : undefined}

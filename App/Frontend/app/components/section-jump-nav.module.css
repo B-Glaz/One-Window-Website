@@ -200,3 +200,19 @@
   .chevronCascade i { animation: none; opacity: 1; transform: translateX(var(--chevron-x)) rotate(45deg); }
   .chevronCascade[data-direction="in"] i { transform: translateX(var(--chevron-x)) rotate(225deg); }
 }
+
+/* Mobile: compact trigger, edge fades so labels never look cut off */
+@media (max-width: 760px) {
+  .trigger span { display: none; }
+  .trigger { width: 40px; padding: 0; }
+  .nav[data-expanded="true"] .links {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 28px), transparent 100%);
+    padding-inline: 10px 28px;
+    scroll-padding-inline: 14px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .links::-webkit-scrollbar { display: none; }
+  .links a { scroll-snap-align: start; }
+}

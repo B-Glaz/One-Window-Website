@@ -52,3 +52,8 @@ export default function BlogPage() {
     </main>
   );
 }
+
+export const metadata = {
+  title: "Study Abroad Blog | One Window",
+  description: "Guides, scholarships and admissions advice for studying abroad.",
+};

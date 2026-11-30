@@ -41,3 +41,8 @@ export default function ConsultantsPage() {
     </main>
   );
 }
+
+export const metadata = {
+  title: "Meet Our Study Abroad Consultants | One Window",
+  description: "The advisors who guide One Window students through courses, applications and visas.",
+};

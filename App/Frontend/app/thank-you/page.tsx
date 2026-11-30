@@ -23,3 +23,8 @@ export default function ThankYou() {
     </main>
   );
 }
+
+export const metadata = {
+  title: "Thank You | One Window",
+  description: "We have received your request. A One Window advisor will be in touch soon.",
+};
