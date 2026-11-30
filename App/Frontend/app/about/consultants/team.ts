@@ -29,11 +29,14 @@ export const teamMembers: TeamMember[] = [
     ],
   },
   {
-    name: "Vanita Jain",
-    role: "Executive Director",
+    name: "Vanitha Jain",
+    role: "Student Advisor",
     image: "/Leadership/Vanita.webp",
     position: "center 40%",
-    paragraphs: [],
+    paragraphs: [
+      "Vanitha Jain is a Student Advisor at One Window Overseas Education, holding a Master’s degree, with a keen interest in education and student development. She works closely with students and parents, helping them explore international education opportunities, identify suitable academic pathways, and navigate the university admission process.",
+      "Her experience includes student counselling, academic planning, profile development, and collaborating with mentors and counsellors to provide personalised guidance. She believes in building meaningful relationships with students, understanding their aspirations, and empowering them to make informed decisions about their future.",
+    ],
   },
   {
     name: "Pratiksha Misra",

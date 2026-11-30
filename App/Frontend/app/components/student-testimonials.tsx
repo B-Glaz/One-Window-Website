@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowUpRight, Play, X } from "lucide-react";
 import { getYoutubeEmbed, getYoutubeThumbnail } from "../content/media";
 import { testimonials } from "../content/testimonials";
@@ -13,6 +13,14 @@ export function StudentTestimonials() {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const sectionRef = useRef<HTMLDivElement>(null);
   const collapsing = useRef(false);
+  const collapseTimer = useRef<number | null>(null);
+  const collapseSnapshot = useRef<{
+    anchor: Element | null;
+    anchorTop: number;
+    sectionOverflowAnchor: string;
+    bodyOverflowAnchor: string;
+    documentOverflowAnchor: string;
+  } | null>(null);
   const visibleTestimonials = testimonials.slice(0, visibleCount);
   const hasMore = visibleCount < testimonials.length;
 
@@ -29,18 +37,72 @@ export function StudentTestimonials() {
     const section = sectionRef.current;
     if (!section) return;
     const collapseIfPassed = () => {
-      if (collapsing.current || visibleCount <= PAGE_SIZE || section.getBoundingClientRect().bottom > 0) return;
-      collapsing.current = true;
-      const before = section.getBoundingClientRect().height;
-      setVisibleCount(PAGE_SIZE);
-      requestAnimationFrame(() => {
-        const after = section.getBoundingClientRect().height;
-        window.scrollBy(0, after - before);
-        collapsing.current = false;
-      });
+      if (collapseTimer.current !== null) window.clearTimeout(collapseTimer.current);
+      collapseTimer.current = window.setTimeout(() => {
+        collapseTimer.current = null;
+        // Collapse as soon as the testimonial section has left the viewport,
+        // while the short delay keeps the update out of active scroll momentum.
+        if (collapsing.current || visibleCount <= PAGE_SIZE || section.getBoundingClientRect().bottom > 0) return;
+        collapsing.current = true;
+        // Prevent the browser's scroll anchoring from applying its own offset
+        // while React removes the extra cards. The next section is used as a
+        // visual anchor so the content already on screen stays stationary.
+        const testimonialSection = section.closest("section");
+        const anchor = testimonialSection?.nextElementSibling ?? null;
+        collapseSnapshot.current = {
+          anchor,
+          anchorTop: anchor?.getBoundingClientRect().top ?? 0,
+          sectionOverflowAnchor: section.style.overflowAnchor,
+          bodyOverflowAnchor: document.body.style.overflowAnchor,
+          documentOverflowAnchor: document.documentElement.style.overflowAnchor,
+        };
+        section.style.overflowAnchor = "none";
+        document.body.style.overflowAnchor = "none";
+        document.documentElement.style.overflowAnchor = "none";
+        setVisibleCount(PAGE_SIZE);
+      }, 180);
     };
     window.addEventListener("scroll", collapseIfPassed, { passive: true });
-    return () => window.removeEventListener("scroll", collapseIfPassed);
+    return () => {
+      window.removeEventListener("scroll", collapseIfPassed);
+      if (collapseTimer.current !== null) window.clearTimeout(collapseTimer.current);
+    };
+  }, [visibleCount]);
+
+  useLayoutEffect(() => {
+    const snapshot = collapseSnapshot.current;
+    const section = sectionRef.current;
+    if (!snapshot || !section) return;
+
+    if (snapshot.anchor) {
+      const anchorDelta = snapshot.anchor.getBoundingClientRect().top - snapshot.anchorTop;
+      if (anchorDelta !== 0) {
+        window.scrollBy({ top: anchorDelta, left: 0, behavior: "instant" });
+      }
+    }
+
+    collapseSnapshot.current = null;
+    collapsing.current = false;
+
+    // Keep anchoring disabled through the browser's next layout pass. Restoring
+    // it immediately here lets Chrome apply a second, competing scroll offset.
+    let restoreFrame = 0;
+    let settleFrame = 0;
+    restoreFrame = window.requestAnimationFrame(() => {
+      settleFrame = window.requestAnimationFrame(() => {
+        section.style.overflowAnchor = snapshot.sectionOverflowAnchor;
+        document.body.style.overflowAnchor = snapshot.bodyOverflowAnchor;
+        document.documentElement.style.overflowAnchor = snapshot.documentOverflowAnchor;
+      });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(restoreFrame);
+      window.cancelAnimationFrame(settleFrame);
+      section.style.overflowAnchor = snapshot.sectionOverflowAnchor;
+      document.body.style.overflowAnchor = snapshot.bodyOverflowAnchor;
+      document.documentElement.style.overflowAnchor = snapshot.documentOverflowAnchor;
+    };
   }, [visibleCount]);
 
   return (

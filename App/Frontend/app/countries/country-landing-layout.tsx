@@ -83,13 +83,7 @@ export function CountryLandingLayout({ content }: { content: CountryProfile }) {
   const intro = tidyCopy(blocks.slice(0, 2).join(" "));
   const sections = blocks.slice(2);
   const studentCountry = content.name.toUpperCase() === "NETHERLANDS" ? "Netherland" : content.name.toUpperCase() === "UNITED KINGDOM" ? "UK" : content.name.replace(/\b\w/g, (letter) => letter.toUpperCase());
-  const premiumArtwork = new Set(["canada", "dubai", "france", "hong-kong", "ireland", "italy", "netherlands", "new-zealand", "singapore", "spain", "sweden", "switzerland", "uk"]);
   const artworkSlug = slug === "netherland" ? "netherlands" : slug;
-  const countryArtwork = premiumArtwork.has(artworkSlug)
-    ? `/monuments-premium/monument-${artworkSlug}.png`
-    : artworkSlug === "australia" || artworkSlug === "germany" || artworkSlug === "usa"
-      ? `/monument-${artworkSlug}.webp`
-      : `/monuments/monument-${artworkSlug}.svg`;
   const countryName = content.name.replace(/^UNITED KINGDOM$/i, "United Kingdom").toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase());
   const sectionItems = sections.map((section, index) => {
     const heading = getBlockHeading(section) || `Explore ${countryName}`;
@@ -101,9 +95,7 @@ export function CountryLandingLayout({ content }: { content: CountryProfile }) {
     .map(({ heading, id }) => [heading, id] as const);
   const heroTitle = content.hero?.title ?? `Why study in ${countryName}?`;
   const heroDescription = content.hero?.description ?? shortenForHero(intro);
-  const heroArtwork = content.hero?.artwork && !["/monuments-premium/monument-denmark.png", "/monuments-premium/monument-luxembourg.png"].includes(content.hero.artwork)
-    ? content.hero.artwork
-    : countryArtwork;
+  const heroArtwork = `/countries/hero/${artworkSlug}.jpg`;
   const universitySection = sectionItems.find(({ heading }) => /universit/i.test(heading));
 
   return <main className="country-detail-page">

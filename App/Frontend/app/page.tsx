@@ -233,7 +233,7 @@ export default function Home() {
       <section className="section-pad homepage-testimonials">
         <div className="shell">
           <div className="section-heading reveal">
-            <h2>Guidance that feels personal.</h2>
+            <h2 className="homepage-personal-heading">Guidance that feels personal.</h2>
           </div>
           <StudentTestimonials />
         </div>

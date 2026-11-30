@@ -135,7 +135,7 @@ export default async function BlogArticlePage({
   return (
     <main className="blog-page">
       <Navigation />
-      <article className={`blog-article${isDynamicGuide ? " blog-article--sop blog-article--dynamic" : ""}${isFulbrightGuide ? " blog-article--scholarship" : ""} blog-article--${variant}`}>
+      <article className={`blog-article${isDynamicGuide ? " blog-article--sop blog-article--dynamic" : ""}${isFulbrightGuide ? " blog-article--scholarship" : ""}${article.imageUrl ? " blog-article--has-cover" : ""} blog-article--${variant}`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
@@ -145,7 +145,7 @@ export default async function BlogArticlePage({
             <ArrowLeft size={16} /> All guides
           </Link>
           <header className="blog-article-header">
-            {isDynamicGuide && article.imageUrl ? (
+            {article.imageUrl ? (
               <figure className="blog-article-cover">
                 <Image
                   fill

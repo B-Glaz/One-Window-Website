@@ -22,6 +22,7 @@ const pending = [
   "/about/story",
   "/bachelors",
   "/blog",
+  "/newsroom",
   "/careers",
   "/countries",
   "/countries/australia",
@@ -104,6 +105,10 @@ while (pending.length && visited.size < 180) {
         .filter((href) => href.startsWith(location.origin))
         .map((href) => new URL(href).pathname)
         .filter((value) => !value.startsWith("/api/"));
+      const brokenImages = [...document.images]
+        .filter((image) => image.currentSrc && image.complete && image.naturalWidth === 0)
+        .map((image) => image.currentSrc)
+        .slice(0, 8);
       return {
         title: document.title,
         width: root.scrollWidth,
@@ -111,6 +116,7 @@ while (pending.length && visited.size < 180) {
         height: root.scrollHeight,
         overflowElements,
         links: [...new Set(links)],
+        brokenImages,
       };
     });
 
@@ -122,6 +128,7 @@ while (pending.length && visited.size < 180) {
       height: metrics.height,
       overflowElements: metrics.overflowElements,
       consoleErrors: errors.slice(0, 5),
+      brokenImages: metrics.brokenImages,
     });
   } catch (error) {
     results.push({ pathname, status: 0, overflow: null, error: error.message, consoleErrors: errors.slice(0, 5) });
@@ -132,7 +139,7 @@ while (pending.length && visited.size < 180) {
 
 await browser.close();
 
-const failures = results.filter((result) => result.status >= 400 || result.status === 0 || result.overflow > 1 || result.consoleErrors.length);
+const failures = results.filter((result) => result.status >= 400 || result.status === 0 || result.overflow > 1 || result.consoleErrors.length || result.brokenImages?.length);
 const report = process.env.AUDIT_SUMMARY_ONLY === "1"
   ? {
       audited: results.length,

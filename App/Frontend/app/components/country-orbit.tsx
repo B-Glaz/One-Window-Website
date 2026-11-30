@@ -28,6 +28,12 @@ const countries = [
     accent: "orange",
   },
   {
+    name: "UK",
+    image: "/monuments/monument-uk.svg",
+    href: "/countries/uk",
+    accent: "periwinkle",
+  },
+  {
     name: "All countries",
     image: "/monuments/monument-france.svg",
     href: "/countries",
@@ -36,6 +42,8 @@ const countries = [
 ];
 const clamp = (value: number, min = 0, max = 1) =>
   Math.min(max, Math.max(min, value));
+const wrapPhase = (phase: number, length: number) =>
+  ((phase + length / 2) % length + length) % length - length / 2;
 export function CountryOrbit() {
   const section = useRef<HTMLElement>(null);
   const cards = useRef<(HTMLAnchorElement | HTMLButtonElement | null)[]>([]);
@@ -52,7 +60,7 @@ export function CountryOrbit() {
   useEffect(() => {
     cards.current.forEach((card, index) => {
       if (!card) return;
-      const phase = active - index;
+      const phase = wrapPhase(active - index, countries.length);
       const distance = Math.abs(phase);
       const visible = distance <= 1.08;
       card.style.setProperty("--phase", `${phase}`);
@@ -133,7 +141,7 @@ export function CountryOrbit() {
         </div>
         <div className="orbit-stage" role="region" aria-roledescription="carousel" aria-label="Study destinations">
           {countries.map((country, index) => {
-            const phase = -index;
+            const phase = wrapPhase(-index, countries.length);
             const distance = Math.abs(phase);
             const visible = distance <= 1.08;
             const opacity = visible ? clamp(1.22 - distance) : 0;
@@ -148,7 +156,6 @@ export function CountryOrbit() {
             } as CSSProperties;
             const cardContent = (
               <>
-                <span className="country-index">0{index + 1}</span>
                 <span className="country-count">
                   <small>{country.name === "More" ? "Browse every" : "Student journeys"}</small>
                 </span>

@@ -18,9 +18,9 @@ const destinationMedia: Record<string, { image: string; href: string; position: 
 };
 
 const offerMedia = [
-  ["/editorial/office-conversation.jpg", "center 35%"],
-  ["/editorial/campus-collaboration.jpg", "center 45%"],
-  ["/editorial/library-study.jpg", "center 40%"],
+  ["/editorial/supplied/student-conversation.jpg", "center 35%"],
+  ["/editorial/supplied/campus-students.jpg", "center 45%"],
+  ["/editorial/supplied/study-group.jpg", "center 40%"],
 ] as const;
 
 const signals = [
@@ -36,7 +36,7 @@ export function BachelorsView() {
 
       <section className={styles.hero}>
         <div className={styles.heroMedia} aria-hidden="true">
-          <MediaImage src="/editorial/campus-collaboration.jpg" alt="Students collaborating on campus" fit="cover" position="center 32%" />
+          <MediaImage src="/editorial/supplied/campus-students.jpg" alt="Students collaborating on campus" fit="cover" position="center 32%" />
         </div>
         <div className={`shell ${styles.heroInner}`}>
           <h1>{page.title}</h1>

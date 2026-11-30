@@ -10,7 +10,7 @@ const chapters = [
     number: "01",
     title: "Every student has a story",
     subtitle: "Rooted in experience. Powered by innovation. Driven by people.",
-    image: "/editorial/office-collaboration.jpg",
+    image: "/editorial/supplied/campus-collaboration.jpg",
     position: "center 32%",
     paragraphs: [
       "Every journey begins with a dream. For some, it is the excitement of studying at a university overseas. For others, it is the hope of building a better future, discovering their strengths or finding a career that gives their ambitions meaning.",
@@ -24,7 +24,7 @@ const chapters = [
     number: "02",
     title: "A place where ambitions feel at home",
     subtitle: "Warmth, belonging and professional guidance.",
-    image: "/editorial/library-study.jpg",
+    image: "/editorial/supplied/study-group.jpg",
     position: "center 36%",
     paragraphs: [
       "Choosing a university, exploring a career or moving to another country can be exciting, but it can also bring uncertainty. We understand that these decisions are rarely made by students alone. They carry the hopes, sacrifices and expectations of families.",
@@ -37,7 +37,7 @@ const chapters = [
     number: "03",
     title: "Human insight meets intelligent guidance",
     subtitle: "Technology expands the possibilities. Empathy gives them meaning.",
-    image: "/editorial/campus-collaboration.jpg",
+    image: "/editorial/supplied/campus-students.jpg",
     position: "center 42%",
     paragraphs: [
       "The world is evolving faster than ever. New technologies are transforming industries, skills are becoming increasingly important and career paths are no longer defined by a single qualification.",
@@ -51,7 +51,7 @@ const chapters = [
     number: "04",
     title: "From study abroad to global talent mobility",
     subtitle: "Education is the beginning, not the boundary.",
-    image: "/editorial/office-conversation.jpg",
+    image: "/editorial/supplied/student-conversation.jpg",
     position: "center 35%",
     paragraphs: [
       "Our roots lie in international education. Our future lies in helping talent thrive wherever opportunity takes them.",
@@ -64,7 +64,7 @@ const chapters = [
     number: "05",
     title: "One connected world of opportunity",
     subtitle: "Our next chapter is all about yours.",
-    image: "/editorial/office-collaboration.jpg",
+    image: "/editorial/supplied/campus-collaboration.jpg",
     position: "center 34%",
     paragraphs: [
       "Eighteen years of experience have taught us that the most meaningful outcomes begin with trust, curiosity and the right guidance.",

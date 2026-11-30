@@ -4,21 +4,21 @@ import { Footer } from "../../components/footer";
 import { MediaImage } from "../../components/media-image";
 import { Navigation } from "../../components/navigation";
 import { StudentTestimonials } from "../../components/student-testimonials";
-import styles from "../results/results.module.css";
+import styles from "./oursuccess.module.css";
 
 const leaders = [
   ["Anurag Jain", "Executive Director", "/Leadership/Anurag.webp", "center 24%"],
   ["Ankit Jain", "Executive Director", "/Leadership/Ankit.webp", "center 20%"],
-  ["Vanita Jain", "Executive Director", "/Leadership/Vanita.webp", "center 22%"],
+  ["Vanitha Jain", "Student Advisor", "/Leadership/Vanita.webp", "center 22%"],
 ] as const;
 
 const destinations = [
-  ["Boston University", "/images/university-campus-thumbnail.svg"],
-  ["Northeastern University", "/images/university-campus-thumbnail.svg"],
-  ["Columbia University", "/images/university-campus-thumbnail.svg"],
-  ["Arizona State University", "/images/university-campus-thumbnail.svg"],
-  ["UMass Boston", "/images/university-campus-thumbnail.svg"],
-  ["New York University", "/images/university-campus-thumbnail.svg"],
+  ["Boston University", "/images/universities/boston-university.jpg", "Marsh Plaza and Marsh Chapel at Boston University"],
+  ["Northeastern University", "/images/universities/northeastern-university.jpg", "Krentzman Quadrangle at Northeastern University"],
+  ["Columbia University", "/images/universities/columbia-university.jpg", "Low Memorial Library at Columbia University"],
+  ["Arizona State University", "/images/universities/arizona-state-university.jpg", "Old Main at Arizona State University's Tempe campus"],
+  ["UMass Boston", "/images/universities/umass-boston.jpg", "UMass Boston's waterfront campus from the west"],
+  ["New York University", "/images/universities/new-york-university.jpg", "New York University's Washington Square campus"],
 ] as const;
 const outcomes = [
   ["Boston University", "Entrepreneurship and Innovation", "Profile evaluation, university selection and visa guidance."],
@@ -39,7 +39,7 @@ export default function OurSuccessPage() {
           <p>Our students have reached world-class universities and are building successful careers across the globe.</p>
           <span className={styles.orangeRule} />
         </div>
-        <div className={styles.heroPlaceholder}><MediaImage src="/editorial/campus-collaboration.jpg" alt="International students collaborating on campus" fit="cover" position="center 35%" /></div>
+        <div className={styles.heroPlaceholder}><MediaImage src="/editorial/supplied/campus-students.jpg" alt="International students collaborating on campus" fit="cover" position="center 35%" /></div>
       </section>
 
       <section className={styles.stats}>
@@ -50,42 +50,42 @@ export default function OurSuccessPage() {
 
       <section className={`${styles.section} ${styles.difference}`}>
         <div><span className={styles.orangeRule} /><h2>What makes the difference</h2><p>At One Window, students receive personalised, coordinated and expert support, from choosing the right course to settling in abroad.</p><Link href="/#consultation">Our approach <ArrowRight size={16} /></Link></div>
-        <div className={styles.widePlaceholder}><MediaImage src="/editorial/office-conversation.jpg" alt="A diverse advising conversation" fit="cover" position="center 40%" /></div>
+        <div className={styles.widePlaceholder}><MediaImage src="/editorial/supplied/student-conversation.jpg" alt="A diverse advising conversation" fit="cover" position="center 40%" /></div>
       </section>
 
-      <section className={styles.section}>
+      <section className={`${styles.section} ${styles.impactSection}`}>
         <div className={styles.sectionTitle}><span className={styles.orangeRule} /><h2>Our impact in numbers</h2></div>
         <div className={styles.impact}>{[["13K+", "Students guided worldwide"], ["600+", "Top universities partnered with"], ["35+", "Countries to study in"], ["98%", "Student satisfaction"]].map(([value, label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div>
       </section>
 
-      <section className={styles.section}>
+      <section className={`${styles.section} ${styles.leadershipSection}`}>
         <div className={styles.sectionTitle}><span className={styles.orangeRule} /><h2>Our leadership</h2><p>A team of passionate experts, dedicated to your success.</p></div>
         <div className={styles.leadership}>{leaders.map(([name, role, image, position]) => <article key={name}><div className={styles.personPlaceholder}><MediaImage src={image} alt="" fit="cover" position={position} /></div><div><h3>{name}</h3><p>{role}</p></div></article>)}</div>
       </section>
 
       <section className={styles.expertBand}><Users size={64} /><div><h2>Our expert consultants</h2><p>Get guidance from experienced study-abroad consultants who understand your goals and know what it takes to get you there.</p></div></section>
 
-      <section className={styles.section}>
+      <section className={`${styles.section} ${styles.servicesSection}`}>
         <div className={styles.sectionTitle}><span className={styles.orangeRule} /><h2>Our services</h2></div>
         <div className={styles.services}>{["Profile and pathway strategy", "University shortlisting", "Application management", "Essays and personal statements", "Interview preparation", "Offers, finance and visas"].map((service, index) => <article key={service}><b>{index + 1}</b><span>{service}</span></article>)}</div>
       </section>
 
-      <section className={styles.section}>
+      <section className={`${styles.section} ${styles.destinationsSection}`}>
         <div className={styles.sectionTitle}><span className={styles.orangeRule} /><h2>Where our students are headed</h2><p>Students choose different destinations, courses and futures. The common thread is a clearer plan for what comes next.</p></div>
-        <div className={styles.destinationGrid}>{destinations.map(([destination, image]) => <article key={destination}><div className={styles.destinationPlaceholder}><MediaImage src={image} alt="" fit="cover" position="center 18%" /></div><strong>{destination}</strong></article>)}</div>
+        <div className={styles.destinationGrid}>{destinations.map(([destination, image, alt]) => <article key={destination}><div className={styles.destinationPlaceholder}><MediaImage src={image} alt={alt} fit="cover" position="center 45%" /></div><strong>{destination}</strong></article>)}</div>
       </section>
 
-      <section className={styles.section}>
+      <section className={`${styles.section} ${styles.outcomesSection}`}>
         <div className={styles.sectionTitle}><span className={styles.orangeRule} /><h2>A closer look at student outcomes</h2></div>
         <div className={styles.outcomeTable}><div className={styles.tableHead}><span>University</span><span>Programme</span><span>Student journey / outcome</span></div>{outcomes.map(([university, programme, outcome]) => <div className={styles.tableRow} key={university}><strong>{university}</strong><span>{programme}</span><span>{outcome}</span></div>)}</div>
       </section>
 
-      <section className={styles.section}>
+      <section className={`${styles.section} ${styles.testimonialsSection}`}>
         <div className={styles.sectionTitle}><span className={styles.orangeRule} /><h2>The people behind every milestone</h2></div>
         <StudentTestimonials />
       </section>
 
-      <section className={styles.opportunityBand}><div><h2>A world of opportunities awaits our students.</h2><p>From top universities to global career paths, our students are building a future without limits.</p></div><div className={styles.opportunityPlaceholder}><MediaImage src="/editorial/library-study.jpg" alt="Students working together in a library" fit="cover" position="center 40%" /></div></section>
+      <section className={styles.opportunityBand}><div><h2>A world of opportunities awaits our students.</h2><p>From top universities to global career paths, our students are building a future without limits.</p></div><div className={styles.opportunityPlaceholder}><MediaImage src="/editorial/supplied/study-group.jpg" alt="Students working together in a library" fit="cover" position="center 40%" /></div></section>
 
       <section className={styles.finalCta}><div><h2>Your next chapter starts here.</h2><p>Get free counselling from our experts and start your study abroad journey today.</p></div><Link className="button button-primary" href="/#consultation">Book a counselling session <ArrowRight size={17} /></Link></section>
       <Footer />

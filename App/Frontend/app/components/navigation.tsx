@@ -262,7 +262,7 @@ export function Navigation({ disableThemeToggle = false, counsellingHref = "/#co
         </div>
         <div className="nav-actions">
           {!disableThemeToggle ? <ThemeToggle /> : null}
-          <Link className="nav-cta" href={counsellingHref}>Book a counselling</Link>
+          <Link className="nav-cta" href={counsellingHref}>Book a call</Link>
         </div>
         <MobileMenu />
       </nav>
