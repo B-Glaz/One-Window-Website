@@ -8,6 +8,10 @@ export const leadSubmissions = sqliteTable("lead_submissions", {
   email: text("email").notNull(),
   phone: text("phone").notNull(),
   message: text("message"),
+  eventSession: text("event_session"),
+  educationLevel: text("education_level"),
+  attendeeType: text("attendee_type"),
+  marketingAttribution: text("marketing_attribution"),
   submissionReference: text("submission_reference").notNull().unique(),
   status: text("status", {
     enum: ["accepted"],

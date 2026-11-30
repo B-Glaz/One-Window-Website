@@ -39,6 +39,9 @@
 .visual::after { position: absolute; inset: 0; background: radial-gradient(circle at 80% 20%, rgba(255,255,255,.35), transparent 28%); content: ""; }
 .malta { background: linear-gradient(135deg, #ffb28e, #ffc9b9 40%, #80c8ec); }
 .europe { background: linear-gradient(135deg, #a9b6ff, #d7c6f6 45%, #ffc7ae); }
+.ntu { background: radial-gradient(circle at 72% 28%, rgba(181,91,229,.52), transparent 30%), linear-gradient(145deg, #24165b, #120d31 64%, #090717); }
+.ntu::before { position: absolute; width: 300px; height: 300px; right: -85px; bottom: -125px; border: 1px solid rgba(242,203,122,.35); border-radius: 50%; box-shadow: 0 0 0 30px rgba(242,203,122,.04), 0 0 0 64px rgba(242,203,122,.025); content: ""; }
+.ntu strong, .ntu span { color: #f2cb7a; }
 .visual strong, .visual span { position: relative; z-index: 1; color: #123b78; }
 .visual strong { font-size: 28px; letter-spacing: -.04em; }
 .visual span { align-self: flex-end; padding: 8px 12px; border: 1px solid rgba(255,255,255,.65); border-radius: 999px; background: rgba(255,255,255,.45); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; backdrop-filter: blur(10px); }
@@ -46,6 +49,8 @@
 .body h2 { margin: 0; color: #123b78; font-size: clamp(24px, 2.25vw, 32px); letter-spacing: -.045em; line-height: 1.08; }
 .tag { display: inline-flex; margin-bottom: 12px; color: #1484cc; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .body p { max-width: 560px; margin: 12px 0 22px; color: #60718a; line-height: 1.6; }
+.cardMeta { display: flex; flex-wrap: wrap; gap: 9px 15px; margin: 18px 0 24px; color: #60718a; font-size: 13px; font-weight: 650; }
+.cardMeta span { display: inline-flex; align-items: center; gap: 6px; }
 .action { display: inline-flex; align-items: center; gap: 8px; color: #147fc6; font-weight: 800; }
 .empty { max-width: 900px; padding: clamp(32px, 4vw, 52px); border: 1px solid rgba(20,51,105,.12); border-radius: 30px; background: rgba(255,255,255,.75); box-shadow: 0 22px 55px -35px rgba(20,51,105,.45); }
 .emptyLabel { margin: 0 0 10px !important; color: #1484cc !important; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
@@ -57,3 +62,4 @@ html[data-theme="dark"] .card, html[data-theme="dark"] .empty { border-color: rg
 html[data-theme="dark"] .hero h1, html[data-theme="dark"] .body h2, html[data-theme="dark"] .empty h2, html[data-theme="dark"] .visual strong, html[data-theme="dark"] .visual span { color: #f1f7ff; }
 html[data-theme="dark"] .directoryHeading h1 { color: #f1f7ff; }
 html[data-theme="dark"] .hero p:last-child, html[data-theme="dark"] .body p, html[data-theme="dark"] .empty p { color: #c6d8ed; }
+html[data-theme="dark"] .cardMeta { color: #c6d8ed; }

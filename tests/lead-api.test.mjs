@@ -50,3 +50,54 @@ test("lead API returns the same reference for the same idempotency key", async (
   assert.equal(secondBody.duplicate, true);
   assert.equal(secondBody.submissionReference, firstBody.submissionReference);
 });
+
+test("event registration requires event-specific selections", async () => {
+  const response = await fetch(`${baseUrl}/api/v1/leads`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "idempotency-key": crypto.randomUUID(),
+    },
+    body: JSON.stringify({
+      formCode: "event_ntu_2_0",
+      sourcePath: "/events/ntu-2-0",
+      name: "Event Test",
+      email: "event.test@example.com",
+      phone: "+91 90000 00002",
+    }),
+  });
+  const body = await response.json();
+  assert.equal(response.status, 400);
+  assert.equal(body.error.code, "VALIDATION_ERROR");
+  assert.equal(body.error.fieldErrors.eventSession, "Please select an option.");
+  assert.equal("redirectTo" in body, false);
+});
+
+test("event registration returns the event confirmation route", async () => {
+  const response = await fetch(`${baseUrl}/api/v1/leads`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "idempotency-key": crypto.randomUUID(),
+    },
+    body: JSON.stringify({
+      formCode: "event_ntu_2_0",
+      sourcePath: "/events/ntu-2-0",
+      name: "Event Test",
+      email: "event.test@example.com",
+      phone: "+91 90000 00003",
+      attendeeType: "student",
+      educationLevel: "class_11_12",
+      eventSession: "2026-12-11",
+      contactConsent: true,
+      attribution: {
+        source: "school_partner",
+        medium: "whatsapp",
+        campaign: "ntu_2_0_hyderabad",
+      },
+    }),
+  });
+  const body = await response.json();
+  assert.equal(response.status, 201);
+  assert.match(body.redirectTo, /^\/events\/ntu-2-0\/thank-you\?ref=OW-/);
+});

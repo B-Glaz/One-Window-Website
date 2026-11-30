@@ -67,10 +67,14 @@ export async function POST(request: Request) {
     );
   try {
     const result = await acceptLead(parsed.data, idempotencyKey);
+    const redirectPath =
+      parsed.data.formCode === "event_ntu_2_0"
+        ? "/events/ntu-2-0/thank-you"
+        : "/thank-you";
     return Response.json(
       {
         ...result,
-        redirectTo: `/thank-you?ref=${encodeURIComponent(result.submissionReference)}`,
+        redirectTo: `${redirectPath}?ref=${encodeURIComponent(result.submissionReference)}`,
       },
       {
         status: result.duplicate ? 200 : 201,
