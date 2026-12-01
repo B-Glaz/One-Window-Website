@@ -1,0 +1,75 @@
+/* ─────────────────────────────────────────────────────────────
+   Small details most people never notice, but feel.
+   Behaviour lives in components/site-details.tsx.
+   ───────────────────────────────────────────────────────────── */
+
+/* Headings never leave one lonely word on the last line; paragraphs avoid orphans. */
+:where(h1, h2, h3) { text-wrap: balance; }
+:where(p, li, figcaption) { text-wrap: pretty; }
+
+/* Numbers line up and don't jiggle while counting. */
+:where(.strategy-proof-item strong, .trust-years strong, [data-count]) { font-variant-numeric: tabular-nums; }
+
+/* Brand-coloured text selection, typing caret and scrollbar. */
+::selection { background: color-mix(in srgb, var(--sky) 30%, transparent); color: inherit; }
+:where(input, textarea) { caret-color: var(--blue); }
+html { scrollbar-color: color-mix(in srgb, var(--navy) 35%, transparent) transparent; }
+html[data-theme="dark"] { scrollbar-color: color-mix(in srgb, var(--sky) 40%, transparent) transparent; }
+
+/* Keyboard focus: a soft ring that grows in rather than snapping on. */
+:where(a, button, summary, [role="button"], input, select, textarea):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  animation: focus-ring var(--dur-2) var(--ease-out-soft);
+}
+@keyframes focus-ring { from { outline-offset: 8px; outline-color: transparent; } }
+
+/* Navigation tucks away while reading down, returns on the way up. */
+.site-header { transition: transform var(--dur-3) var(--ease-out-soft), opacity var(--dur-2) linear; }
+html[data-nav-hidden] .site-header { transform: translateY(calc(-100% - 16px)); opacity: 0; }
+
+/* Reading progress on articles. */
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 2px;
+  background: var(--sky);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* Glass cards catch a soft light where the pointer is (mouse only). */
+@media (hover: hover) and (pointer: fine) {
+  :where(.glass, .blog-card, .step-card, .testimonial-card) { position: relative; }
+  :where(.glass, .blog-card, .step-card, .testimonial-card)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(240px circle at var(--px, 50%) var(--py, 50%), rgba(255, 255, 255, .22), transparent 70%);
+    opacity: 0;
+    transition: opacity var(--dur-3) var(--ease-out-soft);
+    pointer-events: none;
+  }
+  :where(.glass, .blog-card, .step-card, .testimonial-card):hover::after { opacity: 1; }
+}
+
+/* Primary buttons lean very slightly toward the pointer, and press in when clicked. */
+[data-magnetic] { transition: transform var(--dur-3) var(--ease-spring); transform: translate(var(--mx, 0), var(--my, 0)); }
+:where(.button, .nav-cta, button):active { transform: translate(var(--mx, 0), var(--my, 0)) scale(.97); }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-nav-hidden] .site-header { transform: none; opacity: 1; }
+  [data-magnetic] { transform: none; }
+}
+
+/* Printing an article gives clean pages: no navigation, forms or footer, and links show where they go. */
+@media print {
+  .site-header, footer, .zoho-form-shell, .reading-progress, .section-jump-nav, [class*="mobileConversionBar"], .blog-article-cta { display: none !important; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #555; }
+  :where(h2, h3) { break-after: avoid; }
+  :where(p, li) { orphans: 3; widows: 3; }
+}

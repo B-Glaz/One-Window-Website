@@ -4,7 +4,9 @@ import "@fontsource-variable/figtree";
 import "./globals.css";
 import "./styles/icon-motion.css";
 import "./styles/aperture.css";
+import "./styles/details.css";
 import { ApertureTransitions } from "./components/aperture-transitions";
+import { SiteDetails } from "./components/site-details";
 export const metadata: Metadata = {
   title: "One Window | Study Abroad Guidance",
   description:
@@ -31,6 +33,7 @@ export default function RootLayout({
       </head>
       <body>
         <ApertureTransitions />
+        <SiteDetails />
         {children}
       </body>
     </html>
