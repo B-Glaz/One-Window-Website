@@ -1,0 +1,87 @@
+/* ─────────────────────────────────────────────────────────────
+   One Window design tokens — the ONE place to change colour,
+   type, spacing, corner radius and motion for the whole site.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  /* Colour — One Window navy and blue dominate */
+  --navy: #143369;
+  --blue: #0c71c3;
+  --sky: #2ea3f2;
+  --pale: #f1f6ff;
+  --ink: #111827;
+  --coral: #ff9784; /* easter eggs and stamps only */
+  --aqua: #6bd4f2;
+  --muted: #58657a;
+  --line: #dbe5f3;
+  --white: #fff;
+  --teal: #70a6b2;
+  --orange: #ce7d52;
+  --periwinkle: #aaaefe;
+  --cream: #f5eee4;
+  --shadow: 0 14px 50px -18px rgba(20, 51, 105, .28);
+
+  /* Type scale (1.25 ratio from 17px body) */
+  --text-body: 17px;
+  --text-lg: 21px;
+  --text-h4: 27px;
+  --text-h3: 33px;
+  --text-h2: 42px;
+  --text-h1: 52px;
+  --text-display: 66px;
+  --leading-body: 1.6;
+  --measure: 68ch;
+
+  /* Spacing (px so radius maths shares units) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Corner radius by hierarchy — never one radius for everything */
+  --radius-frame: 32px;
+  --radius-panel: 20px;
+  --radius-control: 12px;
+  --radius-chip: 999px;
+  --radius: 24px; /* legacy; migrate usages to the scale above */
+
+  /* Motion */
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 420ms;
+  --dur-4: 700ms;
+  --ease-out-soft: cubic-bezier(.22, 1, .36, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --stagger: 40ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+    --dur-4: 0ms;
+    --stagger: 0ms;
+  }
+}
+
+/* Concentric nesting: a parent with class "nest" sets --r-parent (its radius)
+   and --d (its border + padding). Each direct child gets a matching radius.
+   Rules: small gap → R − d · medium gap → R/2 floor · gap ≥ R → child's own --r-own.
+   Mirrors innerRadius() in app/lib/inner-radius.ts. */
+.nest > * {
+  --R: var(--r-parent, var(--radius-panel));
+  --gap: var(--d, 0px);
+  --r-own: var(--radius-control);
+  --step: clamp(0px, (var(--gap) - var(--R) + 1px) * 1000, 100000px);
+  --r: calc(
+    max(var(--R) - var(--gap), var(--R) / 2)
+    + min(var(--step), max(0px, var(--r-own) - var(--R) / 2))
+    - min(var(--step), max(0px, var(--R) / 2 - var(--r-own)))
+  );
+  border-radius: var(--r);
+}
