@@ -10,6 +10,7 @@ import { SiteDetails } from "./components/site-details";
 import { EasterEggs } from "./components/easter-eggs";
 import { SiteSearch } from "./components/site-search";
 import { MobileCallBar } from "./components/mobile-call-bar";
+import { OrganizationJsonLd } from "./components/organization-json-ld";
 import "./styles/search-and-call-bar.css";
 export const metadata: Metadata = {
   title: "One Window | Study Abroad Guidance",
@@ -36,6 +37,7 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <OrganizationJsonLd />
         <ApertureTransitions />
         <SiteDetails />
         <EasterEggs />
