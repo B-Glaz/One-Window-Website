@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, ChevronDown, ChevronRight, Menu as MenuIcon, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "./theme-toggle";
+import { SearchButton } from "./site-search";
 import { aboutLinks, allCountryLinks, countryLinks, eventLinks, resourceLinks, serviceLinks, type NavLink } from "../navigation/config";
 function Menu({
   label,
@@ -261,6 +262,7 @@ export function Navigation({ disableThemeToggle = false, counsellingHref = "/#co
           </Link>
         </div>
         <div className="nav-actions">
+          <SearchButton />
           {!disableThemeToggle ? <ThemeToggle /> : null}
           <Link className="nav-cta" href={counsellingHref}>Book a call</Link>
         </div>

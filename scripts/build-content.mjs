@@ -13,6 +13,9 @@ async function build() {
   writeFileSync(join(outDir, "blog.json"), JSON.stringify(articles));
   writeFileSync(join(outDir, "video-stories.json"), JSON.stringify(stories));
   writeFileSync(join(outDir, "home.json"), JSON.stringify(home));
+  // Small index for the site search (⌘K): article titles, topics and a short preview.
+  const search = articles.map((a) => ({ title: a.title, href: `/blog/${a.slug}`, group: "Articles", hint: a.tag, text: a.intro.slice(0, 160) }));
+  writeFileSync(join(outDir, "search.json"), JSON.stringify(search));
   console.log(`[content] ${articles.length} blog articles, ${stories.length} video stories, homepage`);
 }
 

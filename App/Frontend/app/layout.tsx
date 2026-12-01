@@ -8,6 +8,9 @@ import "./styles/details.css";
 import { ApertureTransitions } from "./components/aperture-transitions";
 import { SiteDetails } from "./components/site-details";
 import { EasterEggs } from "./components/easter-eggs";
+import { SiteSearch } from "./components/site-search";
+import { MobileCallBar } from "./components/mobile-call-bar";
+import "./styles/search-and-call-bar.css";
 export const metadata: Metadata = {
   title: "One Window | Study Abroad Guidance",
   description:
@@ -36,6 +39,8 @@ export default function RootLayout({
         <ApertureTransitions />
         <SiteDetails />
         <EasterEggs />
+        <SiteSearch />
+        <MobileCallBar />
         {children}
       </body>
     </html>

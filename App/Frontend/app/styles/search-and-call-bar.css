@@ -1,0 +1,104 @@
+/* Site search (⌘K) and the phone "Book a call" bar. */
+
+.site-search-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-chip);
+  background: transparent;
+  color: var(--navy);
+  cursor: pointer;
+}
+.site-search-trigger kbd { font: 500 11px/1 var(--font-interface); color: var(--muted); }
+@media (max-width: 720px) { .site-search-trigger kbd { display: none; } }
+
+.site-search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(6, 21, 45, .38);
+  backdrop-filter: blur(6px);
+  animation: search-fade var(--dur-2) var(--ease-out-soft);
+}
+
+.site-search {
+  --r-parent: var(--radius-panel);
+  --d: 8px;
+  position: fixed;
+  top: min(14vh, 120px);
+  left: 50%;
+  z-index: 101;
+  width: min(640px, calc(100vw - 32px));
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: #fff;
+  box-shadow: 0 30px 80px -30px rgba(6, 21, 45, .55);
+  transform: translateX(-50%);
+  animation: search-open var(--dur-3) var(--ease-spring);
+}
+.site-search-field { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); color: var(--muted); }
+.site-search-field input { flex: 1; border: 0; outline: 0; background: transparent; color: var(--ink); font: 400 var(--text-body)/1.4 var(--font-body); }
+.site-search-field input:focus-visible { outline: 0; animation: none; }
+.site-search-field kbd { font: 500 11px/1 var(--font-interface); }
+.site-search-list { max-height: min(60vh, 460px); overflow: auto; padding: 8px; overscroll-behavior: contain; }
+.site-search-list [cmdk-group-heading] { padding: 10px 10px 4px; color: var(--muted); font: 600 12px/1 var(--font-interface); }
+.site-search-list [cmdk-item] {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: calc(var(--radius-panel) - 8px); /* concentric with the dialog's 8px inset */
+  color: var(--ink);
+  cursor: pointer;
+}
+.site-search-list [cmdk-item][data-selected="true"] { background: var(--pale); color: var(--navy); }
+.site-search-list [cmdk-item] small { color: var(--muted); white-space: nowrap; }
+.site-search-list [cmdk-empty] { padding: 24px 12px; color: var(--muted); text-align: center; }
+
+html[data-theme="dark"] .site-search { background: var(--dark-surface, #0a2142); }
+html[data-theme="dark"] .site-search-field input,
+html[data-theme="dark"] .site-search-list [cmdk-item] { color: #eef4f6; }
+html[data-theme="dark"] .site-search-list [cmdk-item][data-selected="true"] { background: var(--dark-surface-raised, #103361); }
+html[data-theme="dark"] .site-search-trigger { color: #eef4f6; }
+
+@keyframes search-fade { from { opacity: 0; } }
+@keyframes search-open { from { opacity: 0; transform: translate(-50%, -8px) scale(.98); } }
+
+/* Phone call bar */
+.mobile-call-bar { display: none; }
+@media (max-width: 767px) {
+  .mobile-call-bar {
+    position: fixed;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    z-index: 70;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px;
+    padding: 6px;
+    border-radius: var(--radius-chip);
+    background: var(--navy);
+    box-shadow: 0 16px 40px -16px rgba(6, 21, 45, .6);
+    transform: translateY(calc(100% + 24px));
+    transition: transform var(--dur-3) var(--ease-spring);
+  }
+  .mobile-call-bar[data-show] { transform: none; }
+  .mobile-call-bar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: var(--radius-chip);
+    color: #fff;
+    font: 600 15px/1 var(--font-interface);
+  }
+  .mobile-call-bar a:last-child { background: var(--blue); }
+}
+@media (prefers-reduced-motion: reduce) { .mobile-call-bar { transition: none; } }
+@media print { .mobile-call-bar, .site-search-trigger { display: none; } }
