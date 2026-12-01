@@ -31,7 +31,7 @@ function readingProgress(pathname: string) {
   const bar = document.createElement("div");
   bar.className = "reading-progress";
   bar.setAttribute("aria-hidden", "true");
-  document.body.append(bar);
+  document.body.appendChild(bar);
   const update = () => {
     const max = document.documentElement.scrollHeight - innerHeight;
     bar.style.setProperty("--progress", String(max > 0 ? Math.min(1, scrollY / max) : 0));
