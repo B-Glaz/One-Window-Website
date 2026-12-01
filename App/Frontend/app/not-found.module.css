@@ -39,7 +39,6 @@
 }
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
-.secondary { color: var(--blue); font-weight: 600; }
 
 /* Tear-off stub, separated by a perforated edge with punched half-circles. */
 .stub {

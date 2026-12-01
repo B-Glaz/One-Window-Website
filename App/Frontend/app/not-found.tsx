@@ -27,9 +27,7 @@ export default function NotFound() {
               <div><dt>To</dt><dd>Somewhere useful</dd></div>
             </dl>
             <div className={styles.actions}>
-              <Link className="button button-primary" href="/">Back to the homepage</Link>
-              <Link className={styles.secondary} href="/countries">Browse destinations</Link>
-            </div>
+              <Link className="button button-primary" href="/">Back to the homepage</Link>            </div>
           </div>
           <div className={styles.stub} aria-hidden="true">
             <span>Gate</span>
