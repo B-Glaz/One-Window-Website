@@ -18,7 +18,7 @@ import { Navigation } from "../../components/navigation";
 import { ZohoContactForm } from "../../components/zoho-contact-form";
 import { SectionJumpNav } from "../../components/section-jump-nav";
 import { maltaLandingContent as content } from "../../countries-content/malta-landing";
-import styles from "../usa/usa-landing.module.css";
+import styles from "../country-landing.module.css";
 import theme from "./malta-landing.module.css";
 
 const sectionIcons = [GraduationCap, BookOpen, Landmark];

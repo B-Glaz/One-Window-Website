@@ -38,7 +38,7 @@ export function ApertureTransitions() {
         () =>
           new Promise<void>((resolve) => {
             finishNavigation.current = resolve;
-            window.setTimeout(resolve, 1500); // never hold the page if navigation fails
+            window.setTimeout(resolve, 700); // never freeze the screen if a click does not navigate
           }),
       );
       transition.finished.finally(() => root.classList.remove("aperture-nav"));

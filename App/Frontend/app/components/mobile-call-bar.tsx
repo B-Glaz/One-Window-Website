@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, Phone } from "lucide-react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -33,7 +34,7 @@ export function MobileCallBar() {
   return (
     <aside className="mobile-call-bar" data-show={show || undefined} aria-label="Talk to a counsellor" aria-hidden={!show}>
       <a href={phone.href} tabIndex={show ? 0 : -1}><Phone size={17} aria-hidden="true" /> {phone.label}</a>
-      <a href="/#consultation" tabIndex={show ? 0 : -1}>Book free counselling <ArrowRight size={16} aria-hidden="true" /></a>
+      <Link href="/#consultation" tabIndex={show ? 0 : -1}>Book free counselling <ArrowRight size={16} aria-hidden="true" /></Link>
     </aside>
   );
 }
