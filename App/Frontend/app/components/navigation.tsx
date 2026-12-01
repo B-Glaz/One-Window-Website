@@ -70,7 +70,7 @@ function CountryMenu({ open, onToggle, onClose }: { open: boolean; onToggle: () 
 
 const mobileSections = [
   ["About us", aboutLinks],
-  ["Countries", [...countryLinks.slice(0, 4), ...allCountryLinks]],
+  ["Countries", allCountryLinks],
   ["Services", serviceLinks],
   ["Resources", resourceLinks],
   ["Events", eventLinks],
@@ -145,7 +145,7 @@ function MobileMenu() {
               </button>
             ))}
             <Link className="nav-mobile-row nav-mobile-premium" href="/premium" onClick={close} tabIndex={open && !section ? 0 : -1}>
-              <span>Premium</span>
+              <span>Premium Mentorship</span>
               <ChevronRight aria-hidden="true" size={17} />
             </Link>
           </div>
@@ -258,7 +258,7 @@ export function Navigation({ disableThemeToggle = false, counsellingHref = "/#co
             onClose={() => setOpenMenu(null)}
           />
           <Link className="nav-premium" href="/premium">
-            Premium
+            Premium Mentorship
           </Link>
         </div>
         <div className="nav-actions">

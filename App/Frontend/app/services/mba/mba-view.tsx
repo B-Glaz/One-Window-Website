@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Footer } from "../../components/footer";
 import { MediaImage } from "../../components/media-image";
 import { Navigation } from "../../components/navigation";
+import { CountryCounselling } from "../../countries/country-counselling";
 import styles from "../bachelors/bachelors.module.css";
 
 const support = [
@@ -44,11 +45,11 @@ const faqs = [
   ["How early should I start if I’m working full-time?", "Work backwards from your earliest application or funding deadline. Allow time for test preparation, essays and professional references, and check when you’d need to discuss sponsorship, study leave or a notice period."],
   ["Can One Window help me compare funding and the full cost?", "Yes. We help you check scholarship options and compare offers. Alongside tuition and living expenses, factor in travel for campus sessions, income you may give up and any employer sponsorship you can confirm."],
 ] as const;
-const counsel = "/#consultation";
+const counsel = "#consultation";
 
 export function MbaView() {
   return <main className={`${styles.page} mba-service-page`}>
-    <Navigation />
+    <Navigation counsellingHref="#consultation" />
     <section className={styles.hero}><div className={styles.heroMedia}><MediaImage src="/editorial/supplied/student-focus.jpg" alt="Professionals collaborating in an international learning environment" fit="cover" position="center" /></div><div className={`shell ${styles.heroInner}`}><p className="mba-eyebrow">POSTGRADUATE STUDY</p><h1>Build on your experience with an MBA</h1><p className={styles.lede}>You’ve led projects, managed people or built a business. What would help you take on the next set of decisions? One Window helps experienced professionals compare MBA programmes by the roles they want, the peers they’ll learn from and the time they can commit.</p><Link className="button button-primary" href={counsel}>Talk through your MBA options <ArrowRight size={17}/></Link></div></section>
     <section className={styles.signals}><div className={`shell ${styles.signalGrid}`}>{[["01","Start with your direction","Understand your career goals before choosing a course or country."],["02","Compare the complete picture","Look beyond rankings to curriculum, cost, outcomes and opportunities."],["03","Move with a clear plan","Bring applications, funding, deadlines and visa preparation together."]].map(([n,t,d])=><article key={n}><strong>{n}</strong><h2>{t}</h2><p>{d}</p></article>)}</div></section>
     <section className={styles.section}><div className="shell"><div className={styles.heading}><h2>How One Window helps you choose and apply</h2></div><div className={styles.offerGrid}>{support.map(([t,d],i)=><article className={styles.offerCard} key={t}><div className={styles.offerPhoto}><MediaImage src={["/editorial/supplied/campus-students.jpg","/editorial/supplied/study-group.jpg","/editorial/supplied/student-conversation.jpg"][i]} alt="" fit="cover" position="center" /></div><strong>0{i+1}</strong><h3>{t}</h3><p>{d}</p></article>)}</div></div></section>
@@ -59,6 +60,6 @@ export function MbaView() {
     <section className={`${styles.section} ${styles.journeySection}`}><div className="shell"><div className={styles.heading}><h2>Six clear steps from career planning to enrolment.</h2></div><ol className={styles.journey}>{journey.map(([t,d],i)=><li key={t}><strong>{String(i+1).padStart(2,"0")}</strong><h3>{t}</h3><p>{d}</p></li>)}</ol></div></section>
     <section className={`${styles.section} ${styles.tinted}`}><div className="shell"><div className={styles.heading}><h2>Learn from alumni who made a similar move</h2><p>Ask to speak with graduates from your industry or at a similar career stage. If you’re switching fields, ask how they got their first interview. If you’re staying in your organisation, ask what new responsibilities they took on and how they applied what they learned. If you run a business, look for founders who used the programme to test a market or tackle a specific growth decision.</p></div><div className="mba-alumni-note"><strong>Alumni conversations</strong><p>We’ll help you identify the right questions for graduates and compare what you learn with your own career decision.</p></div></div></section>
     <section className={styles.section}><div className={`shell ${styles.faqWrap}`}><div className={styles.heading}><h2>Questions experienced MBA applicants ask</h2></div><div className={styles.faqList}>{faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
-    <section className={styles.end}><div className={`shell ${styles.endInner}`}><div><h2>Talk through what you want from an MBA</h2><p>Bring your CV and the decision you’re weighing. We’ll help you identify MBA formats and schools worth exploring based on your career goals, work commitments and budget.</p></div><Link className="button button-light" href={counsel}>Book a free counselling session <ArrowRight size={17}/></Link></div></section><Footer />
+    <section className={styles.end}><div className={`shell ${styles.endInner}`}><div><h2>Talk through what you want from an MBA</h2><p>Bring your CV and the decision you’re weighing. We’ll help you identify MBA formats and schools worth exploring based on your career goals, work commitments and budget.</p></div><Link className="button button-light" href={counsel}>Book free counselling <ArrowRight size={17}/></Link></div></section><CountryCounselling country="MBA study" id="consultation" /><Footer />
   </main>;
 }

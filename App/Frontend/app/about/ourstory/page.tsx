@@ -4,7 +4,9 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import { Footer } from "../../components/footer";
 import { MediaImage } from "../../components/media-image";
 import { Navigation } from "../../components/navigation";
+import { PremiumTeaser } from "../../components/premium-teaser";
 import { TeamCards } from "../consultants/team-cards";
+import { CountryCounselling } from "../../countries/country-counselling";
 import { StoryChapters } from "./story-chapters";
 import styles from "./ourstory.module.css";
 
@@ -16,7 +18,7 @@ export const metadata: Metadata = {
 export default function OurStoryPage() {
   return (
     <main className={styles.page}>
-      <Navigation />
+      <Navigation counsellingHref="#consultation" />
 
       <section className={styles.hero}>
         <div className={styles.heroMedia}>
@@ -44,6 +46,8 @@ export default function OurStoryPage() {
         <StoryChapters />
       </section>
 
+      <PremiumTeaser text="Where our story is heading. Premium Mentorship is the first step in our shift from helping students choose where to study to helping them discover who they can become." />
+
       <section className={styles.leadership} id="leadership">
         <div className={styles.leadershipIntro}>
           <div>
@@ -61,9 +65,10 @@ export default function OurStoryPage() {
           <p>Every journey has a beginning. Whether you are exploring education, discovering your strengths or preparing for opportunities beyond borders, the right guidance can help you move forward with confidence.</p>
           <strong>Your journey deserves more than a destination. It deserves a direction.</strong>
         </div>
-        <Link className={styles.closingLink} href="/#consultation">Explore your possibilities <ArrowRight size={20} /></Link>
+        <Link className={styles.closingLink} href="#consultation">Book free counselling <ArrowRight size={20} /></Link>
       </section>
 
+      <CountryCounselling country="Study abroad" id="consultation" />
       <Footer />
     </main>
   );

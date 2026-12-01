@@ -7,11 +7,10 @@ export const aboutLinks: NavLink[] = [
 ];
 
 export const countryLinks: NavLink[] = [
-  ["Dubai", "/countries/dubai"],
-  ["Europe", "/countries/europe"],
+  ["Dubai", "/countries/dubai"], ["Canada", "/countries/canada"],
+  ["UK", "/countries/uk"], ["Europe", "/countries/europe"],
+  ["USA", "/countries/usa"], ["Australia", "/countries/australia"],
   ["Singapore", "/countries/singapore"],
-  ["Canada", "/countries/canada"],
-  ["All countries", "/countries"],
 ];
 
 export const europeCountryLinks: NavLink[] = [
@@ -23,6 +22,7 @@ export const europeCountryLinks: NavLink[] = [
 
 export const allCountryLinks: NavLink[] = [
   ["USA", "/countries/usa"], ["UK", "/countries/uk"], ["Australia", "/countries/australia"],
+  ["Canada", "/countries/canada"], ["Europe", "/countries/europe"], ["Singapore", "/countries/singapore"], ["Dubai", "/countries/dubai"],
   ["France", "/countries/france"], ["Germany", "/countries/germany"], ["Denmark", "/countries/denmark"],
   ["Ireland", "/countries/ireland"], ["Italy", "/countries/italy"], ["Netherlands", "/countries/netherlands"],
   ["Luxembourg", "/countries/luxembourg"], ["Spain", "/countries/spain"],

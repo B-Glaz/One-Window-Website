@@ -4,18 +4,27 @@ import { useState } from "react";
 import { ArrowRight, X } from "lucide-react";
 import { ZohoContactForm } from "../components/zoho-contact-form";
 
-export function CountryCounselling({ country }: { country: string }) {
+type CounsellingProps = {
+  country: string;
+  id?: string;
+  title?: string;
+  description?: string;
+};
+
+export function CountryCounselling({
+  country,
+  id = "country-counselling",
+  title = "Book free counselling",
+  description = "Tell us where you want to go and our team will help you make the next move with clarity.",
+}: CounsellingProps) {
   const [modalOpen, setModalOpen] = useState(false);
 
   return (
     <>
-      <section className="country-counselling" id="country-counselling">
+      <section className="country-counselling" id={id}>
         <div className="country-counselling-copy">
-          <h2>Book free counselling session</h2>
-          <p>
-            Tell us where you want to go and our team will help you make the
-            next move with clarity.
-          </p>
+          <h2>{title}</h2>
+          <p>{description}</p>
           <button
             className="country-counselling-modal-button"
             onClick={() => setModalOpen(true)}

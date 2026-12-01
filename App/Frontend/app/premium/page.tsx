@@ -18,7 +18,7 @@ import { ZohoContactForm } from "../components/zoho-contact-form";
 import styles from "./premium.module.css";
 
 export const metadata: Metadata = {
-  title: "Premium Career Counselling & Personalised Mentorship | One Window",
+  title: "Premium Career Mentorship for Students | One Window",
   description:
     "Personalised career counselling and one-to-one mentorship that helps students build clarity, confidence and a practical roadmap for the future.",
 };
@@ -144,14 +144,14 @@ export default function PremiumPage() {
         <div className={styles.heroGlow} aria-hidden="true" />
         <div className={`shell ${styles.heroGrid}`}>
           <div className={styles.heroCopy}>
-            <h1>Every child has potential. The right guidance helps them discover it.</h1>
+            <h1>Help your child find direction, not just a university.</h1>
             <p className={styles.heroLead}>
-              Beyond choosing a university. Beyond choosing a career. Building confidence,
-              clarity and capabilities for life.
+              One-to-one mentorship that turns uncertainty into a clear, personal roadmap for
+              education, careers and life.
             </p>
             <div className={styles.heroActions}>
               <a className={styles.primaryAction} href="#premium-enquiry">
-                Book a career discovery session <ArrowRight aria-hidden="true" size={18} />
+                Book a free discovery session <ArrowRight aria-hidden="true" size={18} />
               </a>
               <a className={styles.secondaryAction} href="#five-pillars">
                 Explore the programme <ArrowDown aria-hidden="true" size={17} />
@@ -163,8 +163,8 @@ export default function PremiumPage() {
               <span>Develop holistically</span>
             </div>
             <div className={styles.privateSignal}>
-              <span>Private mentorship</span>
-              <span>Student-led. Parent-supported.</span>
+              <span>Private and no-pressure</span>
+              <span>We reply within 24 hours.</span>
             </div>
           </div>
           <figure className={styles.heroVisual}>
@@ -173,7 +173,7 @@ export default function PremiumPage() {
               fill
               priority
               sizes="(max-width: 900px) 100vw, 46vw"
-              src="/editorial/supplied/campus-students.jpg"
+              src="/editorial/supplied/student-conversation.jpg"
             />
             <figcaption>
               <Sparkles aria-hidden="true" size={18} />
@@ -189,17 +189,17 @@ export default function PremiumPage() {
             <h2 id="parent-questions-title">Are we preparing them for admission, or for the future?</h2>
           </div>
           <div className={styles.questionList}>
-            <p>Should they pursue engineering, business, design or an emerging career?</p>
-            <p>Are their choices driven by genuine interests or external expectations?</p>
-            <p>Are they developing the confidence and judgement needed beyond academics?</p>
+            <p>Engineering, business, design or something new? How will they choose?</p>
+            <p>Are their choices their own, or shaped by what others expect?</p>
+            <p>Will they have the confidence and judgement they need beyond academics?</p>
           </div>
         </div>
         <div className={`shell ${styles.parentQuestionsNote}`}>
           <p>
-            Every parent wants their child to succeed. But as careers, industries and required
-            skills evolve, knowing what is right is not always easy. For students, that uncertainty
-            can create pressure. For parents, it raises a deeper concern about readiness for the future.
+              Careers and required skills keep changing, so knowing what is right is hard for parents
+              and students alike. Mentorship helps your family decide with clarity, not pressure.
           </p>
+          <a className={styles.inlineAction} href="#premium-enquiry">Talk to a mentor <ArrowRight aria-hidden="true" size={17} /></a>
         </div>
       </section>
 
@@ -207,22 +207,19 @@ export default function PremiumPage() {
         <div className={`shell ${styles.philosophyGrid}`}>
           <div className={styles.philosophyStatement}>
             <span aria-hidden="true">“</span>
-            <h2>A career is a journey. Not a one-time decision.</h2>
+            <h2>A clear journey in four steps.</h2>
           </div>
           <div className={styles.philosophyCopy}>
             <p>
-              A student may excel academically but struggle to identify their interests. Another may
-              have remarkable creativity and leadership potential but lack the confidence to express
-              ideas. Some know what they want to pursue but are uncertain about the pathway.
+              Every step ends with something you can use. We begin with who your child is becoming,
+              then turn insight into a practical plan.
             </p>
             <p>
-              Traditional counselling often focuses on where a student should study. We begin with a
-              more important question: <strong>Who is your child becoming, and how can we help them grow?</strong>
+              Discover strengths and personality, develop confidence and independence, explore possible
+              directions, then plan the milestones that make the next decision clearer.
             </p>
             <p>
-              We consider the complete individual, including their personality, interests, strengths, aspirations,
-              emotional readiness, learning preferences and emerging capabilities, to move from uncertainty
-              to informed choices and from scattered ambitions to a clear direction.
+              The output is a student profile, development goals, a shortlist of directions and an action plan.
             </p>
           </div>
         </div>
@@ -231,16 +228,16 @@ export default function PremiumPage() {
       <section className={styles.profilePreview} aria-labelledby="profile-title">
         <div className={`shell ${styles.profileGrid}`}>
           <div className={styles.profileCopy}>
-            <h2 id="profile-title">Every conversation should leave you with something useful.</h2>
+            <h2 id="profile-title">See what your child’s profile looks like.</h2>
             <p>
-              The journey builds a personalised student profile, highlighting strengths, development
-              opportunities and potential career directions, so the next decision feels considered rather than rushed.
+              Every mentorship starts with a personal profile that shows strengths, development areas
+              and potential career directions, so the next decision feels considered rather than rushed.
             </p>
             <a className={styles.inlineAction} href="#five-pillars">
-              See how the journey works <ArrowRight aria-hidden="true" size={17} />
+              Get a sample profile <ArrowRight aria-hidden="true" size={17} />
             </a>
           </div>
-          <div className={styles.profileCard} aria-label="Illustrative student profile view">
+          <div className={styles.profileCard} aria-label="Sample student profile view">
             <div className={styles.profileCardTop}>
               <div><span>Student profile</span><strong>Working view</strong></div>
               <Sparkles aria-hidden="true" size={18} />
@@ -260,7 +257,7 @@ export default function PremiumPage() {
           </div>
         </div>
         <div className={`shell ${styles.journeyTrack}`} aria-label="Mentorship journey">
-          {[['01', 'Discover', 'Understand the individual'], ['02', 'Develop', 'Build confidence and capability'], ['03', 'Explore', 'Test possible directions'], ['04', 'Plan', 'Turn insight into next steps']].map(([number, title, description]) => (
+          {[['01', 'Discover', 'Student profile'], ['02', 'Develop', 'Development goals'], ['03', 'Explore', 'Shortlist of directions'], ['04', 'Plan', 'Action plan']].map(([number, title, description]) => (
             <div className={styles.journeyStep} key={number}><span className={styles.journeyNumber}>{number}</span><div><h3>{title}</h3><p>{description}</p></div></div>
           ))}
         </div>
@@ -396,7 +393,7 @@ export default function PremiumPage() {
 
       <section className={styles.fitSection} aria-labelledby="fit-title">
         <div className={`shell ${styles.fitGrid}`}>
-          <div><h2 id="fit-title">The right support creates room for better decisions.</h2></div>
+          <div><h2 id="fit-title">Right for you, whether your child studies in India, abroad or both.</h2></div>
           <div className={styles.fitColumns}>
             <div className={styles.fitColumn}><h3>For families who want</h3><ul><li>Direction before deadlines start driving the conversation</li><li>Space for reflection, exploration and honest questions</li><li>A plan that can evolve as the student learns more about themselves</li></ul></div>
             <div className={`${styles.fitColumn} ${styles.fitBoundary}`}><h3>Not built for</h3><ul><li>Instant course recommendations without context</li><li>Guaranteed outcomes or pressure to choose quickly</li><li>A one-size-fits-all process that overlooks the individual</li></ul></div>

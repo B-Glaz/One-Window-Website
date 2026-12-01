@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Footer } from "../../components/footer";
 import { MediaImage } from "../../components/media-image";
 import { Navigation } from "../../components/navigation";
+import { CountryCounselling } from "../../countries/country-counselling";
 import styles from "../bachelors/bachelors.module.css";
 
 const pathways = [
@@ -54,14 +55,14 @@ const faqs = [
   ["Is the first counselling session free?", "Yes. Bring your CV and a sense of what you want to do next. If you’re still deciding whether to study, we can use the conversation to clarify what a degree would need to offer for it to be worthwhile."],
 ] as const;
 
-const counsel = "/#consultation";
+const counsel = "#consultation";
 
 export function MastersView() {
   return <main className={`${styles.page} masters-service-page`}>
-    <Navigation />
+    <Navigation counsellingHref="#consultation" />
     <section className={styles.hero}>
       <div className={styles.heroMedia}><MediaImage src="/editorial/supplied/student-focus.jpg" alt="Graduate professionals collaborating in a learning environment" fit="cover" position="center" /></div>
-      <div className={`shell ${styles.heroInner}`}><h1>Is a master’s the right next move for your career?</h1><p className={styles.lede}>A few years into your career, the decision to study again comes with sharper questions. What role would the degree help you move into? Could you keep working while you study? Is it worth stepping away from a salary? One Window helps graduates and working professionals compare master’s programmes abroad and decide which option makes sense for their goals, budget and timing.</p><Link className="button button-primary" href={counsel}>Start a conversation <ArrowRight size={17} /></Link></div>
+      <div className={`shell ${styles.heroInner}`}><h1>Is a master’s the right next move for your career?</h1><p className={styles.lede}>A few years into your career, the decision to study again comes with sharper questions. What role would the degree help you move into? Could you keep working while you study? Is it worth stepping away from a salary? One Window helps graduates and working professionals compare master’s programmes abroad and decide which option makes sense for their goals, budget and timing.</p><Link className="button button-primary" href={counsel}>Book free counselling <ArrowRight size={17} /></Link></div>
     </section>
     <section className={styles.signals} aria-label="Master’s decision points"><div className={`shell ${styles.signalGrid}`}>{[["01","Build on your experience.","Choose a programme that deepens your expertise, prepares you to lead, or helps you move into a new field."],["02","Weigh the full investment.","Compare tuition, living costs and any income you’d give up during full-time study."],["03","Look at where graduates go.","Check the roles alumni move into, the employers they join and whether the programme gives you access to the projects, internships or network you need."]].map(([n,t,d])=><article key={n}><strong>{n}</strong><h2>{t}</h2><p>{d}</p></article>)}</div></section>
     <section className={styles.section}><div className="shell"><div className={styles.heading}><h2>What do you want the degree to do?</h2></div><div className={styles.offerGrid}>{pathways.map(([t,d],i)=><article className={styles.offerCard} key={t}><div className={styles.offerPhoto}><MediaImage src={["/editorial/supplied/campus-students.jpg","/editorial/supplied/study-group.jpg","/editorial/supplied/student-conversation.jpg"][i]} alt="" fit="cover" position="center" /></div><strong>0{i+1}</strong><h3>{t}</h3><p>{d}</p></article>)}</div></div></section>
@@ -72,7 +73,8 @@ export function MastersView() {
     <section className={`${styles.section} ${styles.tinted}`}><div className="shell"><div className={styles.heading}><h2>Student experiences</h2></div><div className={styles.storyGrid}>{stories.map(([name,uni,text])=><article className={styles.storyCard} key={name}><p>{text}</p><strong>{name}</strong><small>{uni}</small></article>)}</div></div></section>
     <section className={styles.ctaBand}><div className={`shell ${styles.ctaInner}`}><div><h2>Read more in the One Window Master’s Handbook</h2></div><Link className="button button-light" href="https://onewindow.co/masters-handbook/">Explore the Master’s Handbook <ArrowRight size={17}/></Link></div></section>
     <section className={styles.section}><div className={`shell ${styles.faqWrap}`}><div className={styles.heading}><h2>Frequently asked questions</h2></div><div className={styles.faqList}>{faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
-    <section className={styles.end}><div className={`shell ${styles.endInner}`}><div><h2>Talk through your next career move</h2><p>Tell us what you do today and what you’d like to be doing in three to five years. We’ll help you work out where a master’s could fit and which programmes are worth a closer look.</p></div><Link className="button button-light" href={counsel}>Book a free counselling session <ArrowRight size={17}/></Link></div></section>
+    <section className={styles.end}><div className={`shell ${styles.endInner}`}><div><h2>Talk through your next career move</h2><p>Tell us what you do today and what you’d like to be doing in three to five years. We’ll help you work out where a master’s could fit and which programmes are worth a closer look.</p></div><Link className="button button-light" href={counsel}>Book free counselling <ArrowRight size={17}/></Link></div></section>
+    <CountryCounselling country="Master's study" id="consultation" />
     <Footer />
   </main>;
 }

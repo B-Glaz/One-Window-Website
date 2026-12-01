@@ -10,6 +10,7 @@ const handbookLinks = [
 
 const quickLinks = [
   ["Blog", "/blog"], ["Courses", "https://onewindow.co/major-and-degrees/"], ["Countries", "/countries"],
+  ["Premium Mentorship", "/premium"],
   ["For Schools", "https://onewindow.co/for-schools/"], ["Test Prep", "https://onewindow.co/test-prep/"], ["IELTS", "https://onewindow.co/ielts/"],
   ["Scholarship", "https://onewindow.co/scholarship/"], ["Student Recruitment", "https://onewindow.co/student-recruitment/"], ["Event", "https://onewindow.co/events/"],
   ["Resources", "https://onewindow.co/resources/"], ["Alumni Connect", "https://onewindow.co/alumni-connect/"], ["SOP Review", "https://onewindow.co/review-your-statement-of-purpose/"],
@@ -67,11 +68,11 @@ export function Footer() {
             <a href="https://x.com/onewindowhyd" aria-label="X"><SocialIcon name="x" /></a>
             <a href="https://www.facebook.com/onewindow" aria-label="Facebook"><SocialIcon name="facebook" /></a>
           </div>
-          <a href="tel:+919154898944"><Phone size={16} aria-hidden="true" />091548 98944</a>
+          <a href="tel:+919154898944"><Phone size={16} aria-hidden="true" />+91 91548 98944</a>
           <a href="mailto:info@onewindow.co"><Mail size={16} aria-hidden="true" />info@onewindow.co</a>
         </div>
         <div>
-          <strong>Hand Book</strong>
+          <strong>Handbook</strong>
           <FooterLinks links={handbookLinks} />
         </div>
         <div>

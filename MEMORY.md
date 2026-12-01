@@ -45,10 +45,27 @@
 
 ## Current milestone
 
+- Applied confirmed sitewide updates from `docs/content docs/Updates.docx`: the primary country menu now starts with USA, UK, Canada and Australia, with Europe, Singapore and Dubai available in the expanded directory; Premium is labelled “Premium Mentorship”; and footer phone/handbook labels are corrected. Existing page content and protected media remain unchanged.
+
 - Replaced generic editorial/internet-sourced people imagery across About, Our Story, Our Success, Premium, and Bachelor’s/Master’s/MBA service surfaces with supplied multicultural student and campus photography under `App/Frontend/public/editorial/supplied/`. Testimonial portraits under `/students/` and leadership portraits under `/Leadership/` were intentionally preserved. AI-labelled/generated source files were not used.
 - Corrected shared country hero image framing at tablet and smaller desktop widths: artwork now stays within its visual column, copy has a reserved width, and the mobile hero remains a single-column composition. Production build passes with 117 routes.
 - Added a second country-hero framing correction: increased the artwork inset, centered the contain positioning, and added internal top breathing room so landmark tops do not touch or clip against the rounded hero frame. Production build passes with 117 routes.
 - Finalized country hero image alignment by anchoring contained artwork to the top of its reserved frame, ensuring tall monuments retain their full tops instead of appearing vertically clipped.
+- Updated `/premium` from the supplied Premium page layout: hero positioning and copy now lead with direction beyond university choice, parent questions follow the three-card prompts, the journey outputs are explicit, and the sample profile is labelled as a sample. Premium-file ESLint passes. A full build was attempted but is currently blocked by unrelated pre-existing campaign-file changes that removed the USA/UK landing modules and shared Malta stylesheet.
+- Country content grouping now keeps consecutive paragraphs under the same detected topic heading, so blank lines inside a topic no longer create separate country sections. Targeted country-layout ESLint passes.
+- Refined country-page reading layout with consistent paragraph rhythm, readable content width, and clearer spacing between list items across every country section.
+- Fixed country fact-block grouping so tab-separated rows such as “Total Universities 43” remain inside their preceding highlights section instead of becoming standalone tabs.
+- Extended country fact parsing to support equals-sign rows such as “PG= GRE / GMAT”, preventing those rows from being mistaken for headings and keeping the next education section correctly separated.
+- Added line-level country heading detection for source blocks missing blank lines, so headings such as “Education System in Australia” render as real section headings rather than plain paragraph text.
+- Country rendering now strips leftover markdown emphasis markers and converts em dashes to commas, including Australia’s VET and ELICOS notes.
+- Source notes marked with emphasis markers now render in a dedicated supporting-note block with clearer spacing and hierarchy instead of appearing as misplaced body paragraphs.
+- Rounded country supporting-note blocks on all four corners for consistent card styling.
+- Kept numeric exchange-rate lines such as “1 AUD = 52.50 INR” in normal explanatory text instead of misclassifying them as fact cards.
+- Tightened country heading detection to require title-like capitalization and ignore sentence starters, preventing explanatory lines such as “Here are some examples…” from becoming separate tabs.
+- Added breathing room between country fact grids and their explanatory paragraphs so the supporting copy does not sit flush against the final fact card.
+- Grouped related Australian Subclass 500 and Subclass 485 visa sections into a two-column pair on desktop, with a single-column mobile fallback.
+- Prevented consecutive checklist labels such as Offer Letter, Confirmation of Enrolment and Proof of English Proficiency from becoming separate country sections; they now remain together as list content.
+- Switched the site-wide display heading token from Bricolage Grotesque to the SF Pro Display system stack. Heading weights are now explicit: 700 for H1, 650 for H2, and 600 for H3; body and interface typography remain unchanged.
 - Rebalanced country hero artwork after visual review: monuments now use a smaller, bottom-grounded contain frame with safer side and bottom insets, preventing the landmark from reading as an oversized cropped cut-out.
 
 - Increased the homepage accreditation mark scale and balanced NAFSA/USA individually so all four marks read clearly at desktop and mobile sizes. Changed the 18+ experience figure to an accessible yellow-to-gold text gradient. Browser review shows no horizontal overflow; production build passes with 115 routes.
@@ -360,3 +377,62 @@
 - Reworked the SOP article again to follow the supplied hand sketch and read like a blog rather than a card dashboard. The thumbnail now occupies the top of a light editorial hero and fades naturally into the title and summary below. Consolidated thirteen fragmented headings into seven meaningful chapters without deleting the approved substance. Removed per-section cards and icons; chapters now flow continuously across a wide two-column reading grid with subtle dividers and only three editorial pull-quote treatments. Browser review confirmed the faded hero, continuous reading rhythm and wide balanced use of the canvas; TypeScript, targeted ESLint and focused diff checks pass.
 - Ran the SOP page through the frontend-design-direction, interface-polish, WCAG accessibility and browser-QA skill checklists. The audit exposed duplicate React keys for repeated example labels; the shared article renderer now keys paragraphs and bullets by stable position plus content. The verified mobile Unlighthouse rerun reports Performance 100, Accessibility 100, Best Practices 100, zero console errors, LCP 0.7s, CLS 0 and TBT 0ms. SEO remains reported as 91 because the dev audit misses the description even though direct HTML verification confirms description, canonical and JSON-LD are present.
 - Restored explicit disc markers for all semantic unordered lists inside blog articles, including a One Window blue marker and forced `list-item` display so reset or inherited styles cannot hide the bullets.
+
+- 2026-12-01: Fixed country topic grouping so adjacent headings remain separate while three-or-more consecutive title rows (such as Australia scholarship names) are grouped into one section and render as a readable list.
+
+- 2026-12-01: Reverted over-aggressive country line splitting; sections now follow source paragraph/context groups, with only the Australia Top 10 Scholarships run consolidated into one list.
+
+- 2026-12-01: Context grouping now keeps consecutive paragraphs under the same topical heading, so Australia work-opportunity copy renders together instead of as separate cards.
+
+- 2026-12-01: Reduced country section heading scale and enabled safe wrapping to prevent oversized/clipped headings such as Study in Australia Highlights.
+
+- 2026-12-01: Combined nested Education in Australia Highlights into the preceding education context and render it as a subsection instead of a duplicate top-level card.
+
+- 2026-12-01: Restricted context-heading detection to semantic topic headings and numbered/colon headings, preventing visa list items like Offer Letter from becoming section titles.
+
+- 2026-12-01: Admission subheadings such as Undergraduate and Postgraduate Admission Requirements now render as aligned subsection headings instead of stray bullets.
+
+- 2026-12-01: Merged Postgraduate Admission Requirements into the same admission section and narrowed heading detection so explanatory prose is not promoted to oversized headings.
+
+- 2026-12-01: Admission content now keeps the Typically title, undergraduate and postgraduate subsections, lists, and explanatory text inside one contextual section.
+
+- 2026-12-01: Added docs/COUNTRY-CONTENT-LAYOUT-RULES.md as the mandatory semantic parsing and visual QA lookup for all country pages; explicitly prohibits line/paragraph/capitalization-based random splitting.
+
+- 2026-12-01: Rewrote the country layout lookup as a semantic, adaptive framework. Removed Australia-specific hard sets; sections now derive from each country’s topic hierarchy, dependencies, content roles, and reading flow.
+
+## 2026-12-01 — Premium rebuild (branch premium-rebuild)
+
+- Spec: docs/superpowers/specs/2026-12-01-premium-rebuild-design.md · Plan: docs/superpowers/plans/2026-12-01-premium-rebuild.md · Ledger: .superpowers/sdd/2026-12-01-premium-rebuild/progress.md
+- Done (Tasks 1–6): design tokens + concentric radius rule (app/styles/tokens.css, app/lib/inner-radius.ts); Bricolage Grotesque + Figtree actually load (Montserrat removed); images fade in, Zoho form skeleton; blog, homepage text and video stories are editable files in App/Frontend/content via `npm run admin` → http://localhost:3100/keystatic; USA/UK/France landing pages share landingpage/country-landing.tsx.
+- Content pipeline: scripts/build-content.mjs turns content/ into app/lib/content/generated/*.json (runs before dev/build/test). Needed because vinext dev renders in workerd with no file system.
+- FLAG for owner: France landing page copy, sources and metadata are USA leftovers (F-1, US$185, NCES, DHS, "Study in USA").
+- Tasks 7–14, 18, 19 done: unused CSS pruned (9,974→7,773 lines, scripts/css-unused.mjs + css-prune.mjs); Lucide icons animate via styles/icon-motion.css; aperture page/theme transitions (components/aperture-transitions.tsx); micro-details (components/site-details.tsx, styles/details.css); easter eggs (components/easter-eggs, app/not-found.tsx); ⌘K search + phone call bar; Read next on articles; sitemap/robots/org JSON-LD; docs/EDITING-GUIDE.md.
+- Open: globals.css split into section files (wait until no other session edits it); compare-countries + student map (post-launch); native lead form (needs lead destination decision); WhatsApp button (needs number); France copy.
+- Verified 2026-12-01: build 121 pages, lint 0 errors, tests 18/22 (4 lead API tests need a live backend, pre-existing).
+
+## 2026-12-01 — Updates.docx priority pass
+
+- Applied the confirmed, non-destructive priorities from `docs/content docs/Updates.docx` before broader redesign work.
+- Extended the shared `countries/country-counselling.tsx` component with optional section id, title and description props while preserving the existing Zoho integration and form fields.
+- Our Story, Our Success, Our Results, Leadership Team, Bachelors, Masters and MBA now keep navigation and counselling CTAs on the current page through a local `#consultation` section; each route includes the shared enquiry experience before the footer.
+- Added restrained Premium Mentorship cross-links to the homepage, Bachelors and Our Story, plus a Premium Mentorship item in footer Quick Links.
+- Verified that the country menu already begins USA, UK, Canada and Australia and that the navigation already uses the Premium Mentorship label.
+- Deliberately deferred contradictory metrics, leadership titles, free-session wording confirmation, footer address/hours/WhatsApp and any native CRM/API migration because the source document marks these as confirmation-dependent or they alter public claims/lead handling.
+- Focused ESLint on all modified components passes with 0 errors; 5 existing `no-img-element` performance warnings remain in the footer/homepage. TypeScript passes, and the production build succeeds with all 121 routes generated (only the pre-existing `metadataBase` warning remains).
+
+## 2026-12-01 — Country document content audit
+
+- Compared every country document under `docs/content docs/Countries` with the corresponding editable website source under `App/Frontend/content/countries` and the dedicated USA landing content.
+- Denmark, Dubai, France, Germany, Ireland, Italy, Luxembourg, Netherlands, Spain, Switzerland and the standalone UK source contain all substantive document paragraphs.
+- Singapore and Europe also contain all substantive copy; the only unmatched lines are a document title and an internal instruction about presenting Useful Resources as a dropdown.
+- The combined USA/UK reference uses some older wording, but its substantive USA themes, funding guidance and US$185 visa/SEVIS warning are represented in `usa-landing.ts`; phone and enquiry-form labels are implemented through shared site components rather than country body copy. The standalone UK document is fully represented in `uk.mdoc`.
+- No country represented by the supplied documents is missing substantive website content. Hong Kong, New Zealand and Sweden remain separate thin website-only guides with one overview section each and no matching document in this folder.
+
+## 2026-12-01 — Site-wide link destination policy
+
+- Added `app/components/link-behavior-policy.tsx` at the root layout so third-party HTTP(S) links consistently open in a new tab with `noopener noreferrer`, including dynamically rendered links.
+- Same-origin routes, One Window domains and the approved One Window Vercel host remain in the current tab so navigation changes the visible URL normally. Hash links, phone links and email links keep their native same-tab behaviour.
+- The policy removes accidental `_blank` behaviour from internal links and treats protocol-relative external URLs correctly. Targeted ESLint and TypeScript pass; the production build succeeds with all 121 routes generated. The existing `metadataBase` warning remains unrelated.
+
+
+- 2026-12-01: Updated the four featured Countries navigation links to Dubai, Canada, UK and Europe in that exact order; the complete All countries list remains unchanged.

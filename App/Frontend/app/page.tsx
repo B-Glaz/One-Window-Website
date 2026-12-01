@@ -6,6 +6,7 @@ import { ZohoContactForm } from "./components/zoho-contact-form";
 import { Footer } from "./components/footer";
 import { MediaImage } from "./components/media-image";
 import { Navigation } from "./components/navigation";
+import { PremiumTeaser } from "./components/premium-teaser";
 import { StudentTestimonials } from "./components/student-testimonials";
 import { getAllArticles } from "./lib/content/blog";
 import { getHomeContent } from "./lib/content/home";
@@ -141,6 +142,7 @@ export default async function Home() {
           </a>
         </div>
       </section>
+      <PremiumTeaser text="Not sure what to study? Start with who your child is becoming. One-to-one mentorship that maps strengths, builds confidence and gives you a clear roadmap." />
       {/* Counselling Form */}
       <section id="consultation" className="section-pad consultation-section">
         <div className="shell split-panel glass reveal">

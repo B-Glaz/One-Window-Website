@@ -128,6 +128,15 @@ textarea {
   position: relative;
 }
 
+.premium-teaser { padding: 1.25rem 0; background: #eef6ff; }
+.premium-teaser-inner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem 1.4rem; padding: 1.25rem 1.4rem; border: 1px solid rgba(20, 51, 105, .12); border-radius: 22px; color: var(--navy); background: rgba(255, 255, 255, .8); box-shadow: 0 16px 38px -32px rgba(20, 51, 105, .6); }
+.premium-teaser-inner > svg { color: #f28b35; }
+.premium-teaser-inner p { margin: 0; font-size: 1rem; line-height: 1.55; }
+.premium-teaser-inner a { display: inline-flex; align-items: center; gap: .4rem; color: var(--blue); font-family: var(--font-interface); font-weight: 700; white-space: nowrap; }
+html[data-theme="dark"] .premium-teaser { background: #071d3a; }
+html[data-theme="dark"] .premium-teaser-inner { border-color: rgba(133, 204, 255, .22); color: #e8f5ff; background: rgba(18, 55, 106, .78); }
+@media (max-width: 720px) { .premium-teaser-inner { grid-template-columns: auto 1fr; } .premium-teaser-inner a { grid-column: 2; white-space: normal; } }
+
 .glass {
   background: rgba(255, 255, 255, .75);
   border: 1px solid rgba(255, 255, 255, .92);

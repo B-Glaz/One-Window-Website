@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Footer } from "../../components/footer";
 import { MediaImage } from "../../components/media-image";
 import { Navigation } from "../../components/navigation";
+import { PremiumTeaser } from "../../components/premium-teaser";
+import { CountryCounselling } from "../../countries/country-counselling";
 import { servicePages } from "../../institution-pages";
 import styles from "./bachelors.module.css";
 
@@ -32,7 +34,7 @@ const signals = [
 export function BachelorsView() {
   return (
     <main className={`${styles.page} bachelors-service-page`}>
-      <Navigation />
+      <Navigation counsellingHref="#consultation" />
 
       <section className={styles.hero}>
         <div className={styles.heroMedia} aria-hidden="true">
@@ -41,8 +43,8 @@ export function BachelorsView() {
         <div className={`shell ${styles.heroInner}`}>
           <h1>{page.title}</h1>
           <p className={styles.lede}>{page.intro}</p>
-          <Link className="button button-primary" href="/#consultation">
-            Start a conversation <ArrowRight size={17} />
+          <Link className="button button-primary" href="#consultation">
+            Book free counselling <ArrowRight size={17} />
           </Link>
         </div>
       </section>
@@ -126,8 +128,8 @@ export function BachelorsView() {
           <div>
             <h2>Not sure where to begin? Start with the questions.</h2>
           </div>
-          <Link className="button button-light" href="/#consultation">
-            Find my path <ArrowRight size={17} />
+          <Link className="button button-light" href="#consultation">
+            Book free counselling <ArrowRight size={17} />
           </Link>
         </div>
       </section>
@@ -154,8 +156,8 @@ export function BachelorsView() {
                       <span key={item}>{item}</span>
                     ))}
                   </div>
-                  <Link className={styles.inlineLink} href="/#consultation">
-                    Talk to a counsellor <ArrowRight size={15} />
+                  <Link className={styles.inlineLink} href="#consultation">
+                    Book free counselling <ArrowRight size={15} />
                   </Link>
                 </article>
               ))}
@@ -163,6 +165,8 @@ export function BachelorsView() {
           </div>
         </section>
       ) : null}
+
+      <PremiumTeaser text="Not sure which degree fits? Premium Mentorship helps your child understand their strengths before choosing a course or country." />
 
       {page.journey ? (
         <section className={`${styles.section} ${styles.journeySection}`}>
@@ -231,11 +235,12 @@ export function BachelorsView() {
           <div>
             <h2>Let’s shape the right route together.</h2>
           </div>
-          <Link className="button button-light" href="/#consultation">
-            Connect with One Window <ArrowRight size={17} />
+          <Link className="button button-light" href="#consultation">
+            Book free counselling <ArrowRight size={17} />
           </Link>
         </div>
       </section>
+      <CountryCounselling country="Bachelor's study" id="consultation" />
       <Footer />
     </main>
   );

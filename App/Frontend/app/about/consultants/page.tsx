@@ -4,12 +4,13 @@ import { Footer } from "../../components/footer";
 import { Navigation } from "../../components/navigation";
 import { MediaImage } from "../../components/media-image";
 import { TeamCards } from "./team-cards";
+import { CountryCounselling } from "../../countries/country-counselling";
 import styles from "./consultants.module.css";
 
 export default function ConsultantsPage() {
   return (
     <main className={styles.page}>
-      <Navigation />
+      <Navigation counsellingHref="#consultation" />
       <section className={styles.hero}>
         <div className={styles.heroCopy}>
           <h1>Expert guidance.<br /><em>A global</em> future.</h1>
@@ -36,7 +37,8 @@ export default function ConsultantsPage() {
         <div className={styles.quoteCard}><span className={styles.quoteMark}>“</span><p>Riya balanced university applications with academics, internships and extracurriculars. One Window helped manage her shortlist, profile and deadlines, leading to five offers from eight applications, including two Ivy League admits.</p><strong>Riya Sancheti</strong><small>Columbia University</small></div>
       </section>
 
-      <section className={styles.finalCta}><h2>Your global journey<br /><em>starts here.</em></h2><p>Get expert advice and take the first step towards your international education.</p><Link className="button button-primary" href="/#consultation">Talk to an advisor <ArrowRight size={17} /></Link></section>
+      <section className={styles.finalCta}><h2>Your global journey<br /><em>starts here.</em></h2><p>Get expert advice and take the first step towards your international education.</p><Link className="button button-primary" href="#consultation">Book free counselling <ArrowRight size={17} /></Link></section>
+      <CountryCounselling country="Study abroad" id="consultation" />
       <Footer />
     </main>
   );
