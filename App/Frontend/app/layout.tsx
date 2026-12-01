@@ -7,6 +7,7 @@ import "./styles/aperture.css";
 import "./styles/details.css";
 import { ApertureTransitions } from "./components/aperture-transitions";
 import { SiteDetails } from "./components/site-details";
+import { EasterEggs } from "./components/easter-eggs";
 export const metadata: Metadata = {
   title: "One Window | Study Abroad Guidance",
   description:
@@ -34,6 +35,7 @@ export default function RootLayout({
       <body>
         <ApertureTransitions />
         <SiteDetails />
+        <EasterEggs />
         {children}
       </body>
     </html>

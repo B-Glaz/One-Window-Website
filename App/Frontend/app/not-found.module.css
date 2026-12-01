@@ -1,0 +1,117 @@
+.page { min-height: 100svh; background: var(--pale); }
+
+.stage {
+  display: grid;
+  place-items: center;
+  padding: clamp(120px, 16vh, 180px) 16px 96px;
+}
+
+.pass {
+  --r-parent: var(--radius-frame);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 180px;
+  width: min(880px, 100%);
+  border-radius: var(--radius-frame);
+  background: #fff;
+  box-shadow: var(--shadow);
+  animation: pass-arrive var(--dur-4) var(--ease-spring) both;
+}
+
+.main { padding: clamp(28px, 5vw, 56px); }
+.airline { margin: 0 0 20px; color: var(--muted); font: 600 14px/1 var(--font-interface); }
+.main h1 { margin: 0; color: var(--navy); font-family: var(--font-display); font-size: clamp(40px, 6vw, var(--text-display)); line-height: 1; }
+.lede { max-width: 44ch; margin: 16px 0 32px; color: var(--muted); font-size: var(--text-body); }
+
+.route { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 20px; margin: 0 0 36px; }
+.route dt { color: var(--muted); font-size: 13px; }
+.route dd { margin: 2px 0 0; color: var(--navy); font-family: var(--font-display); font-size: var(--text-lg); font-weight: 600; }
+.flightPath { position: relative; height: 2px; margin-bottom: 12px; background: repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 14px); }
+.flightPath span {
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--coral);
+  animation: fly-path 3.2s var(--ease-out-soft) infinite;
+}
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.secondary { color: var(--blue); font-weight: 600; }
+
+/* Tear-off stub, separated by a perforated edge with punched half-circles. */
+.stub {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  padding: 28px 24px;
+  border-left: 2px dashed var(--line);
+  border-radius: 0 var(--radius-frame) var(--radius-frame) 0;
+  background: color-mix(in srgb, var(--pale) 60%, #fff);
+}
+.stub::before, .stub::after {
+  content: "";
+  position: absolute;
+  left: -13px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--pale);
+}
+.stub::before { top: -12px; }
+.stub::after { bottom: -12px; }
+.stub span { color: var(--muted); font-size: 12px; }
+.stub strong { margin-bottom: 12px; color: var(--navy); font: 700 var(--text-h4)/1 var(--font-display); }
+.barcode { height: 44px; background: repeating-linear-gradient(90deg, var(--navy) 0 2px, transparent 2px 4px, var(--navy) 4px 5px, transparent 5px 8px); opacity: .8; }
+
+.stamp {
+  position: absolute;
+  top: 18%;
+  right: 22%;
+  display: grid;
+  place-items: center;
+  width: 128px;
+  height: 128px;
+  padding: 0;
+  border: 3px double var(--coral);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--coral);
+  font-family: var(--font-interface);
+  text-align: center;
+  rotate: -14deg;
+  cursor: grab;
+  touch-action: none;
+  opacity: .9;
+  transition: scale var(--dur-2) var(--ease-spring), filter var(--dur-2);
+  animation: stamp-down 520ms var(--ease-spring) 500ms both;
+}
+.stamp span { font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+.stamp strong { font: 800 30px/1 var(--font-display); }
+.stamp[data-lifted] { cursor: grabbing; scale: 1.08; filter: drop-shadow(0 12px 14px rgba(20, 51, 105, .25)); }
+
+@keyframes pass-arrive { from { opacity: 0; transform: translateY(24px) rotate(-1.5deg); } }
+@keyframes stamp-down { from { opacity: 0; scale: 1.6; } }
+@keyframes fly-path { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 12px); opacity: 0; } }
+
+@media (max-width: 640px) {
+  .pass { grid-template-columns: 1fr; }
+  .stub { border-left: 0; border-top: 2px dashed var(--line); border-radius: 0 0 var(--radius-frame) var(--radius-frame); grid-template-columns: repeat(4, auto); align-items: baseline; justify-content: space-between; }
+  .stub::before, .stub::after { display: none; }
+  .barcode { grid-column: 1 / -1; }
+  .stamp { top: auto; right: 16px; bottom: 120px; width: 104px; height: 104px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pass, .stamp, .flightPath span { animation: none; }
+}
+
+html[data-theme="dark"] .page { background: var(--dark-canvas, #06152d); }
+html[data-theme="dark"] .pass { background: var(--dark-surface, #0a2142); }
+html[data-theme="dark"] .main h1, html[data-theme="dark"] .route dd, html[data-theme="dark"] .stub strong { color: #eef4f6; }
+html[data-theme="dark"] .stub { background: var(--dark-surface-raised, #103361); }
+html[data-theme="dark"] .stub::before, html[data-theme="dark"] .stub::after { background: var(--dark-canvas, #06152d); }
+html[data-theme="dark"] .barcode { background: repeating-linear-gradient(90deg, #d7e5ec 0 2px, transparent 2px 4px, #d7e5ec 4px 5px, transparent 5px 8px); }

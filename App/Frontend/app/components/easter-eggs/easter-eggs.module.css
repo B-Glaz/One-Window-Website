@@ -1,0 +1,33 @@
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.plane {
+  position: absolute;
+  top: var(--row);
+  left: -48px;
+  color: var(--coral);
+  filter: drop-shadow(0 6px 10px rgba(20, 51, 105, .25));
+  animation: fly 2.4s var(--ease-out-soft) var(--delay) both;
+}
+
+.plane:nth-child(even) { color: var(--sky); }
+
+@keyframes fly {
+  0% { transform: translate(0, 0) rotate(8deg); opacity: 0; }
+  10% { opacity: 1; }
+  60% { transform: translate(70vw, -6vh) rotate(-4deg); }
+  100% { transform: translate(115vw, 4vh) rotate(10deg); opacity: 0; }
+}
+
+/* The moon winks: closes like an eyelid, then opens. */
+.wink :global(.theme-icon-moon) { animation: wink 900ms ease-in-out 2; transform-origin: center; }
+
+@keyframes wink {
+  0%, 100% { transform: scaleY(1) rotate(0); }
+  45% { transform: scaleY(.1) rotate(-12deg); }
+}

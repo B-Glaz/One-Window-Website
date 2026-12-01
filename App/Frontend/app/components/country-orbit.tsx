@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import { orbitSpinEvent } from "./easter-eggs";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 const countries = [
@@ -74,6 +75,23 @@ export function CountryOrbit() {
       card.setAttribute("aria-hidden", distance < 0.5 ? "false" : "true");
     });
   }, [active]);
+
+  // Easter egg: five quick logo clicks spin the orbit and land on a surprise destination.
+  useEffect(() => {
+    const spin = () => {
+      const target = Math.floor(Math.random() * countries.length);
+      let step = 0;
+      const total = countries.length + target;
+      const tick = () => {
+        step += 1;
+        setActive((value) => (value >= last ? 0 : value + 1));
+        if (step < total) window.setTimeout(tick, 60 + step * 6);
+      };
+      tick();
+    };
+    window.addEventListener(orbitSpinEvent, spin);
+    return () => window.removeEventListener(orbitSpinEvent, spin);
+  }, [last]);
 
   // Gentle auto-advance; pauses on hover/focus, hidden tabs and reduced motion.
   useEffect(() => {
