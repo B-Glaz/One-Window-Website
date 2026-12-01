@@ -12,7 +12,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Footer } from "../../components/footer";
 import { Navigation } from "../../components/navigation";
-import { articleBySlug, articles } from "../articles";
+import { getAllArticles, getArticle, type BlogArticle } from "../../lib/content/blog";
+import { RichTextView } from "../../components/rich-text";
 
 const sopGuideSlug =
   "how-to-write-an-sop-in-2026-why-generic-and-ai-written-statements-fail-2";
@@ -24,24 +25,25 @@ function sectionId(heading: string) {
     .replace(/(^-|-$)/g, "");
 }
 
-function articleSectionId(sections: (typeof articles)[number]["sections"], index: number) {
+function articleSectionId(sections: BlogArticle["sections"], index: number) {
   const base = sectionId(sections[index].heading);
   return sections.filter((section) => sectionId(section.heading) === base).length > 1
     ? `${base}-${index + 1}`
     : base;
 }
 
-function readingTime(article: (typeof articles)[number]) {
+function readingTime(article: BlogArticle) {
   const words = [
     article.title,
     article.intro,
     ...article.sections.flatMap((section) => [
       section.heading,
-      ...(section.paragraphs ?? []),
-      ...(section.bullets ?? []),
-      ...(section.subsections ?? []).flatMap((subsection) => [
+      ...section.paragraphs.map((paragraph) => paragraph.text),
+      ...section.bullets.map((bullet) => bullet.text),
+      ...section.subsections.flatMap((subsection) => [
         subsection.heading,
-        ...subsection.paragraphs,
+        ...subsection.paragraphs.map((paragraph) => paragraph.text),
+        ...subsection.bullets.map((bullet) => bullet.text),
       ]),
     ]),
   ].join(" ").split(/\s+/).length;
@@ -79,7 +81,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const article = articleBySlug[slug];
+  const article = await getArticle(slug);
   if (!article) return {};
 
   const url = `https://www.onewindow.co.in/blog/${slug}`;
@@ -96,8 +98,8 @@ export async function generateMetadata({
     },
   };
 }
-export function generateStaticParams() {
-  return articles.map(({ slug }) => ({
+export async function generateStaticParams() {
+  return (await getAllArticles()).map(({ slug }) => ({
     slug,
   }));
 }
@@ -109,7 +111,7 @@ export default async function BlogArticlePage({
   }>;
 }) {
   const { slug } = await params;
-  const article = articleBySlug[slug];
+  const article = await getArticle(slug);
   if (!article) notFound();
   const isSopGuide = slug === sopGuideSlug;
   const isFulbrightGuide = slug === "fulbright-nehru-masters-fellowship-for-indian-students";
@@ -234,22 +236,11 @@ export default async function BlogArticlePage({
                       <h2>{section.heading}</h2>
                     )}
                     <div className="blog-section-copy">
-                      {section.paragraphs?.map((paragraph, paragraphIndex) => (
-                        <p key={`${paragraphIndex}-${paragraph}`}>{paragraph}</p>
-                      ))}
-                      {section.bullets ? (
-                        <ul>
-                          {section.bullets.map((bullet, bulletIndex) => (
-                            <li key={`${bulletIndex}-${bullet}`}>{bullet}</li>
-                          ))}
-                        </ul>
-                      ) : null}
-                      {section.subsections?.map((subsection, subsectionIndex) => (
+                      <RichTextView paragraphs={section.paragraphs} bullets={section.bullets} />
+                      {section.subsections.map((subsection, subsectionIndex) => (
                         <div className="blog-subsection" key={`${subsectionIndex}-${subsection.heading}`}>
                           <h3>{subsection.heading}</h3>
-                          {subsection.paragraphs.map((paragraph, paragraphIndex) => (
-                            <p key={`${paragraphIndex}-${paragraph}`}>{paragraph}</p>
-                          ))}
+                          <RichTextView paragraphs={subsection.paragraphs} bullets={subsection.bullets} />
                         </div>
                       ))}
                     </div>

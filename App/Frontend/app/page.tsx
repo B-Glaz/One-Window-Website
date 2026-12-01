@@ -7,9 +7,10 @@ import { Footer } from "./components/footer";
 import { MediaImage } from "./components/media-image";
 import { Navigation } from "./components/navigation";
 import { StudentTestimonials } from "./components/student-testimonials";
-import { articles } from "./blog/blog";
+import { getAllArticles } from "./lib/content/blog";
 import { consultants, proof, services, steps, universityDestinations } from "./home/content";
-export default function Home() {
+export default async function Home() {
+  const articles = (await getAllArticles()).slice(0, 3);
   return (
     <main className="home-page">
       {/* Primary Navigation and Hero */}
@@ -247,7 +248,7 @@ export default function Home() {
             </a>
           </div>
           <div className="journal-grid">
-            {articles.slice(0, 3).map((article) => (
+            {articles.map((article) => (
               <a
                 className="journal-card glass reveal"
                 href={`/blog/${article.slug}`}

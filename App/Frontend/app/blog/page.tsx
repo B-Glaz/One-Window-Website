@@ -3,9 +3,9 @@ import { ArrowUpRight } from "lucide-react";
 import { Footer } from "../components/footer";
 import { MediaImage } from "../components/media-image";
 import { Navigation } from "../components/navigation";
-import { articles } from "./articles";
-const posts = articles;
-export default function BlogPage() {
+import { getAllArticles } from "../lib/content/blog";
+export default async function BlogPage() {
+  const posts = await getAllArticles();
   return (
     <main className="blog-page">
       <Navigation />
