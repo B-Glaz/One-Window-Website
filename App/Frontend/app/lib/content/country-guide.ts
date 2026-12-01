@@ -14,8 +14,12 @@ export type GuideItem =
   | { kind: "links"; items: Array<{ label: string; href: string }> }
   | { kind: "cards"; items: Fact[] }
   | { kind: "cta"; label: string }
+  | { kind: "table"; head: string[]; rows: RichText[][] }
   | Part
-  | { kind: "group"; title: string; parts: Part[] };
+  | Group;
+
+/** A "Dropdown:" block: its parts, lists, facts and tables fold into one expandable bar. */
+export type Group = { kind: "group"; title: string; items: GuideItem[] };
 
 export type GuideSection = { id: string; title: string; items: GuideItem[] };
 
@@ -37,8 +41,9 @@ function asFact(node: Node): Fact | null {
   if (first?.type !== "strong") return null;
   const label = plain(first).trim();
   if (!label.endsWith(":") || label.length > 80) return null;
-  const valueNode = new Markdoc.Ast.Node("inline", {}, rest);
-  return { label: label.slice(0, -1).trim(), value: rich(valueNode) };
+  const value = rich(new Markdoc.Ast.Node("inline", {}, rest));
+  if (!value.text) return null; // "**What you can expect:**" introduces what follows; it is not a fact
+  return { label: label.slice(0, -1).trim(), value };
 }
 
 /** A list item that is nothing but one link. */
@@ -58,7 +63,7 @@ export function parseGuide(document: Node): GuideSection[] {
   const sections: GuideSection[] = [];
   const ids = new Set<string>();
   let section: GuideSection | null = null;
-  let group: Extract<GuideItem, { kind: "group" }> | null = null;
+  let group: Group | null = null;
   let part: Part | null = null;
   let cardsNext = false;
 
@@ -68,7 +73,7 @@ export function parseGuide(document: Node): GuideSection[] {
       sections.push(section);
       ids.add(section.id);
     }
-    return part ? part.items : section.items;
+    return part ? part.items : group ? group.items : section.items;
   };
   const push = (item: GuideItem) => {
     const items = target();
@@ -91,14 +96,10 @@ export function parseGuide(document: Node): GuideSection[] {
       continue;
     }
     if (block.type === "heading") {
-      part = { kind: "part", title: text, items: [] };
-      if (group) group.parts.push(part);
-      else {
-        const saved = part;
-        part = null;
-        target().push(saved);
-        part = saved;
-      }
+      const next: Part = { kind: "part", title: text, items: [] };
+      part = null;
+      target().push(next);
+      part = next;
       continue;
     }
     if (block.type === "paragraph") {
@@ -106,8 +107,10 @@ export function parseGuide(document: Node): GuideSection[] {
       const cta = text.match(/^CTA:\s*(.+)$/i);
       if (dropdown) {
         part = null;
-        group = { kind: "group", title: dropdown[1].trim(), parts: [] };
-        target().push(group);
+        group = null;
+        const next: Group = { kind: "group", title: dropdown[1].trim(), items: [] };
+        target().push(next);
+        group = next;
         continue;
       }
       if (cta) {
@@ -124,6 +127,13 @@ export function parseGuide(document: Node): GuideSection[] {
       if (fact) push({ kind: "facts", items: [fact] });
       else if (isWholeBold(block)) push({ kind: "emphasis", content: rich(inlineOf(block)) });
       else push({ kind: "text", content: rich(inlineOf(block)) });
+      continue;
+    }
+    if (block.type === "table" || (block.type === "tag" && block.tag === "table")) {
+      const rows = (type: string) => [...block.walk()].filter((n) => n.type === type);
+      const cells = (row: Node) => row.children.filter((c) => c.type === "th" || c.type === "td").map((c) => rich(new Markdoc.Ast.Node("inline", {}, c.children)));
+      const [headRow, ...bodyRows] = rows("tr");
+      if (headRow) push({ kind: "table", head: cells(headRow).map((c) => c.text), rows: bodyRows.map(cells) });
       continue;
     }
     if (block.type === "list") {

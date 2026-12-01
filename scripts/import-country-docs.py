@@ -42,7 +42,8 @@ def paragraphs(path):
     links = {m.group(1): m.group(2) for m in re.finditer(r'Id="([^"]+)"[^>]*Target="(https?://[^"]+)"', rels)}
     links.update({m.group(2): m.group(1) for m in re.finditer(r'Target="(https?://[^"]+)"[^>]*Id="([^"]+)"', rels)})
     xml = z.read("word/document.xml").decode("utf8")
-    for p in re.findall(r"<w:p[ >].*?</w:p>", xml, re.S):
+
+    def para(p):
         plain, md = [], []
         # Walk the paragraph in order: hyperlinks become [text](url), other runs stay text.
         for part in re.split(r"(<w:hyperlink.*?</w:hyperlink>)", p, flags=re.S):
@@ -54,9 +55,28 @@ def paragraphs(path):
             url = links.get(rid.group(1)) if rid else None
             md.append(f"[{esc(text.strip())}]({url})" if url else esc(text))
         text = re.sub(r"\s+", " ", "".join(plain)).strip()
-        if text:
-            yield {"text": text, "md": re.sub(r"\s+", " ", "".join(md)).strip(), "linked": any(m.startswith("[") for m in md),
-                   "li": "<w:numPr>" in p, "bold": bool(re.search(r"<w:b/>|<w:b w:val=\"(1|true)\"", p))}
+        if not text:
+            return None
+        return {"text": text, "md": re.sub(r"\s+", " ", "".join(md)).strip(), "linked": any(m.startswith("[") for m in md),
+                "li": "<w:numPr>" in p, "bold": bool(re.search(r"<w:b/>|<w:b w:val=\"(1|true)\"", p))}
+
+    # Tables and paragraphs in document order; a table is read whole (its cells are not loose paragraphs).
+    for block in re.findall(r"<w:tbl>.*?</w:tbl>|<w:p[ >].*?</w:p>", xml, re.S):
+        if block.startswith("<w:tbl>"):
+            rows = []
+            for row in re.findall(r"<w:tr[ >].*?</w:tr>", block, re.S):
+                cells = []
+                for cell in re.findall(r"<w:tc>.*?</w:tc>", row, re.S):
+                    parts = [para(p) for p in re.findall(r"<w:p[ >].*?</w:p>", cell, re.S)]
+                    cells.append(" ".join(x["md"] for x in parts if x))
+                if any(cells):
+                    rows.append(cells)
+            if rows:
+                yield {"table": rows, "text": "", "bold": False, "li": False}
+            continue
+        item = para(block)
+        if item:
+            yield item
 
 
 def esc(text):
@@ -71,8 +91,20 @@ def fact(text):
 
 
 def is_fact(text):
-    head = text.split(":", 1)[0]
-    return ":" in text and 0 < len(head) <= 70 and not head.lower().startswith(("cta", "http"))
+    head, _, value = text.partition(":")
+    return bool(value.strip()) and 0 < len(head) <= 70 and not head.lower().startswith(("cta", "http"))
+
+
+def table(rows):
+    """A Markdoc table: first row is the header."""
+    width = max(len(r) for r in rows)
+    lines = ["{% table %}"]
+    for index, row in enumerate(rows):
+        lines.extend(f"* {cell or ' '}" for cell in row + [""] * (width - len(row)))
+        if index < len(rows) - 1:
+            lines.append("---")
+    lines.append("{% /table %}")
+    return "\n".join(lines)
 
 
 def convert(path, slug):
@@ -92,6 +124,15 @@ def convert(path, slug):
         if i < len(items) and items[i]["text"].lower().startswith("cta:"):
             hero["cta"] = items[i]["text"].split(":", 1)[1].strip(); i += 1
     for p in items[i:]:
+        if "table" in p:
+            rows = p["table"]
+            if cards is not None:
+                # Destination cards arrive as a two-column table: first row is the header.
+                out.extend(f"- **{r[0]}:** {r[1]}" for r in rows[1:] if len(r) >= 2)
+                cards = None
+            else:
+                out.append(table(rows))
+            continue
         t = p["text"]
         low = t.lower()
         if low in ("country", "explore opportunities in"):
@@ -119,7 +160,7 @@ def convert(path, slug):
             if t.lower().startswith("official hyperlinks"):
                 out.append("## Useful resources")
             continue
-        if p["bold"] and (len(t) > 90 or t.endswith(".")):
+        if p["bold"] and ((len(t) > 80 and not t.endswith("?")) or t.endswith(".")):
             out.append(f"**{esc(t)}**"); continue
         if p["bold"]:
             heading = t.rstrip(":")
@@ -135,7 +176,21 @@ def convert(path, slug):
     return hero, "\n\n".join(body) + "\n"
 
 
+# Heroes for countries whose profile file has none (UK uses its approved landing-page hero).
+HERO_OVERRIDES = {
+    "uk": {
+        "name": "UK",
+        "title": "Turn your UK ambition into a clear application plan.",
+        "description": "Build a focused university shortlist, understand the real cost of study and move from course research to CAS and visa preparation with a plan built around your goals.",
+        "cta": "Plan my UK applications",
+        "artwork": "/monuments-premium/monument-uk.png",
+    },
+}
+
+
 def existing_hero(slug):
+    if slug in HERO_OVERRIDES:
+        return HERO_OVERRIDES[slug]
     """The already-approved hero text and artwork from App/Frontend/app/countries-content/<slug>.ts."""
     path = f"App/Frontend/app/countries-content/{slug}.ts"
     if not os.path.exists(path):
@@ -144,7 +199,7 @@ def existing_hero(slug):
     found = {}
     m = re.search(r'name:\s*"([^"]+)"', src)
     if m:
-        found["name"] = m.group(1)
+        found["name"] = m.group(1).title() if m.group(1).isupper() else m.group(1)
     hero = re.search(r"hero:\s*\{(.*?)\}", src, re.S)
     if hero:
         for key in ("title", "description", "artwork"):
@@ -168,9 +223,14 @@ def main():
             value = hero.get(key) or profile.get(key)
             if value:
                 front.append(f"hero{key.capitalize()}: {json.dumps(value, ensure_ascii=False)}")
-        if profile.get("artwork"):
-            front.append(f"image: {json.dumps(profile['artwork'])}")
+        artwork = profile.get("artwork")
+        if not artwork or not os.path.exists("App/Frontend/public" + artwork):
+            fallback = f"/monuments/monument-{slug}.svg"  # the profile pointed at a file that does not exist
+            artwork = fallback if os.path.exists("App/Frontend/public" + fallback) else None
+        if artwork:
+            front.append(f"image: {json.dumps(artwork)}")
         front.append("---")
+        body = re.sub(r"[?&]utm_source=[^)\s&]+", "", body)  # drop tracking tags from links
         open(dest, "w", encoding="utf8").write("\n".join(front) + "\n\n" + body)
         print("wrote", dest, body.count("\n## "), "sections")
 

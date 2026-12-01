@@ -14,9 +14,16 @@ const countries = {
 const MAJOR =
   /^(why (study|choose)|types of|universities|top universities|popular|eligibility|admission|application|cost|tuition|living|expenses|scholarship|funding|financ|(student )?visa|work|part.?time|career|post.?study|jobs|intakes?|student life|life in|faq|frequently)/i;
 
+// Escapes Markdoc characters, but keeps **bold** that the old text already used.
 const escapeText = (text) =>
   text
-    .replace(/[\\*_`[\]<>{}|~]/g, (c) => `\\${c}`)
+    .split(/(\*\*[^*]+\*\*)/)
+    .map((piece) => {
+      const bold = piece.match(/^\*\*([^*]+)\*\*$/);
+      const safe = (bold ? bold[1] : piece).replace(/[\\*_`[\]<>{}|~]/g, (c) => `\\${c}`);
+      return bold ? `**${safe.trim()}**` : safe;
+    })
+    .join("")
     .replace(/^(#+|[-+])(?=\s|$)/, (m) => `\\${m}`)
     .replace(/^(\d+)([.)])/, "$1\\$2");
 
@@ -29,7 +36,13 @@ function convert(raw) {
   let sawSection = false;
   // Short profiles are a single paragraph: keep it as the overview too.
   if (!lines.length) return { intro: intro.split(/(?<=\.)\s/)[0], body: `## Overview\n\n${escapeText(intro)}\n` };
-  for (const [index, line] of lines.entries()) {
+  for (const [index, rawLine] of lines.entries()) {
+    // "**Note text" (opening stars, no closing) marks a note in the old text: show it as a highlighted note.
+    if (/^\*\*(?!.*\*\*)/.test(rawLine)) {
+      out.push(`**${escapeText(rawLine.slice(2).trim())}**`);
+      continue;
+    }
+    const line = rawLine;
     // Old tables arrive as tab-separated rows: header rows are dropped, data rows become facts.
     if (line.includes("\t")) {
       const cells = line.split("\t").map((c) => c.trim()).filter(Boolean);
@@ -66,12 +79,13 @@ function convert(raw) {
     out.push(escapeText(line));
   }
   // Headings with nothing under them are really list items (courses, cities, documents): merge each run into a list.
-  const isHead = (l) => l?.startsWith("### ");
-  const isEmptyHead = (i) => isHead(out[i]) && (out[i + 1] === undefined || out[i + 1].startsWith("#"));
+  // Inside such a run, an empty "##" line (a word like "Tuition fees" that looked like a topic) is also an item.
+  const isHead = (l, anyLevel) => l?.startsWith("### ") || (anyLevel && l?.startsWith("## "));
+  const isEmptyHead = (i, anyLevel = false) => isHead(out[i], anyLevel) && (out[i + 1] === undefined || out[i + 1].startsWith("#"));
   for (let i = 0; i < out.length; i += 1) {
-    if (!isEmptyHead(i) || !isEmptyHead(i + 1)) continue;
+    if (!isEmptyHead(i) || !isEmptyHead(i + 1, true)) continue;
     const items = [];
-    while (isEmptyHead(i)) items.push(`- ${out.splice(i, 1)[0].slice(4)}`);
+    while (isEmptyHead(i, items.length > 0)) items.push(`- ${out.splice(i, 1)[0].replace(/^#+ /, "")}`);
     out.splice(i, 0, items.join("\n"));
   }
   // A guide must start with a section heading.

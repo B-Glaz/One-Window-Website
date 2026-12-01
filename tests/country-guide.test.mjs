@@ -23,7 +23,7 @@ test("Dropdown folds the following parts into one group, ending at a CTA", () =>
   const [section] = guide("## Eligibility\n\nDropdown: Undergraduate\n\n### Grades\n\nA.\n\n### English\n\nB.\n\nCTA: Check my fit");
   assert.deepEqual(kinds(section.items), ["group", "cta"]);
   assert.equal(section.items[0].title, "Undergraduate");
-  assert.deepEqual(section.items[0].parts.map((p) => p.title), ["Grades", "English"]);
+  assert.deepEqual(section.items[0].items.map((p) => p.title), ["Grades", "English"]);
   assert.equal(section.items[1].label, "Check my fit");
 });
 
@@ -48,4 +48,22 @@ test("Cards: turns the next labelled list into destination cards", () => {
   const [section] = guide("## Destinations\n\nCards:\n\n- **Germany:** Engineering\n- **France:** Business");
   assert.deepEqual(kinds(section.items), ["cards"]);
   assert.equal(section.items[0].items[1].label, "France");
+});
+
+test("a table keeps its header row and every cell", () => {
+  const [section] = guide("## Cost\n\n{% table %}\n* University\n* Tuition\n---\n* Middlesex\n* AED 64,557\n{% /table %}");
+  assert.deepEqual(kinds(section.items), ["table"]);
+  assert.deepEqual(section.items[0].head, ["University", "Tuition"]);
+  assert.deepEqual(section.items[0].rows.map((row) => row.map((cell) => cell.text)), [["Middlesex", "AED 64,557"]]);
+});
+
+test("a dropdown also holds lists and facts written directly under it", () => {
+  const [section] = guide("## Eligibility\n\nDropdown: Undergraduate\n\n- School leaving certificate\n- English test\n\n**Grades:** Strong results\n\n## Next");
+  assert.deepEqual(kinds(section.items), ["group"]);
+  assert.deepEqual(kinds(section.items[0].items), ["list", "facts"]);
+});
+
+test("a bold label with nothing after it is not a fact", () => {
+  const [section] = guide("## Next\n\n**What you can expect:**\n\n- Shortlisting");
+  assert.notEqual(section.items[0].kind, "facts");
 });

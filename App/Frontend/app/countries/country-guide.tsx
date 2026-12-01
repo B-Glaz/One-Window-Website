@@ -72,10 +72,15 @@ function Items({ items, formTarget, context }: { items: GuideItem[]; formTarget:
   const out: React.ReactNode[] = [];
   for (let i = 0; i < items.length; i += 1) {
     const item = items[i];
+    if (item.kind === "part" && !item.items.length) {
+      // A heading with nothing under it introduces what follows (e.g. a numbered process).
+      out.push(<h3 key={`sub-${i}`} className={g.subhead}>{item.title}</h3>);
+      continue;
+    }
     if (item.kind === "part") {
       // Consecutive parts sit together: numbered ones become steps, the rest a grid of cards.
       const run: Part[] = [];
-      while (items[i]?.kind === "part") run.push(items[i++] as Part);
+      while (items[i]?.kind === "part" && (items[i] as Part).items.length) run.push(items[i++] as Part);
       i -= 1;
       out.push(<Parts key={`parts-${i}`} parts={run} formTarget={formTarget} context={context} />);
       continue;
@@ -99,6 +104,16 @@ function Parts({ parts, formTarget, context }: { parts: Part[]; formTarget: stri
           </li>
         ))}
       </ol>
+    );
+  }
+  if (parts.length === 1) {
+    // A single part reads as a sub-heading with its content, not a lone stretched card.
+    const [part] = parts;
+    return (
+      <div className={g.single}>
+        <h3 className={g.subhead}>{part.title}</h3>
+        <Items items={part.items} formTarget={formTarget} context={`${context} · ${part.title}`} />
+      </div>
     );
   }
   const compact = parts.every((part) => part.items.length <= 2 && part.items.every((it) => it.kind === "text"));
@@ -153,6 +168,20 @@ function Item({ item, formTarget, context }: { item: GuideItem; formTarget: stri
           })}
         </div>
       );
+    case "table":
+      return (
+        <div className={g.tableWrap}>
+          <table className={g.table}>
+            <caption className={g.srOnly}>{context}</caption>
+            <thead><tr>{item.head.map((cell, i) => <th key={i} scope="col">{cell}</th>)}</tr></thead>
+            <tbody>
+              {item.rows.map((row, r) => (
+                <tr key={r}>{row.map((cell, c) => (c === 0 ? <th key={c} scope="row"><Rich value={cell} /></th> : <td key={c}><Rich value={cell} /></td>))}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
     case "cta":
       return <a className={landing.inlineCta} href={formTarget}>{item.label} <ArrowRight size={16} /></a>;
     case "group":
@@ -160,7 +189,7 @@ function Item({ item, formTarget, context }: { item: GuideItem; formTarget: stri
         <details className={landing.contentDropdown}>
           <summary>{item.title} <span aria-hidden="true" /></summary>
           <div className={g.groupBody}>
-            <Parts parts={item.parts} formTarget={formTarget} context={`${context} · ${item.title}`} />
+            <Items items={item.items} formTarget={formTarget} context={`${context} · ${item.title}`} />
           </div>
         </details>
       );
@@ -179,7 +208,14 @@ export function CountryGuidePage({ guide }: { guide: CountryGuide }) {
   const body = guide.sections.filter((s) => !isNextStep(s) && !isReferences(s));
   const nextStep = guide.sections.find(isNextStep);
   const references = guide.sections.filter(isReferences);
-  const nav = body.map((s) => [navLabel(s.title), s.id] as [string, string]);
+  // Short labels, unless two sections would share one: then the second keeps its own title.
+  const used = new Set<string>();
+  const nav = body.map((s) => {
+    const short = navLabel(s.title);
+    const label = used.has(short) ? sentenceCase(s.title).replace(/\?$/, "").replace(new RegExp(`\\s+in (the )?${guide.name}$`, "i"), "") : short;
+    used.add(label);
+    return [label, s.id] as [string, string];
+  });
   const [active, setActive] = useState(nav[0]?.[1] ?? "");
   const [showBar, setShowBar] = useState(false);
 
@@ -204,7 +240,11 @@ export function CountryGuidePage({ guide }: { guide: CountryGuide }) {
   }, [body]);
 
   const ctaLabel = guide.heroCta || `Plan my ${guide.name} study journey`;
-  const nextLead = nextStep ? splitLead(nextStep.items) : null;
+  // "Your next step": its first card's title becomes the band headline and the card's words follow it.
+  const nextHeading = nextStep?.items.find((it): it is Part => it.kind === "part");
+  const nextItems = (nextStep?.items ?? [])
+    .flatMap((it) => (it === nextHeading ? it.items : [it]))
+    .filter((it) => it.kind !== "cta" && it.kind !== "facts");
 
   return (
     <main className={`${landing.page} ${g.page}`}>
@@ -276,11 +316,10 @@ export function CountryGuidePage({ guide }: { guide: CountryGuide }) {
       <section className={landing.consultation} id={`${guide.slug}-consultation`}>
         <div className={`${landing.container} ${landing.consultationGrid}`}>
           <div>
-            <h2>{nextStep?.items.find((it) => it.kind === "part")?.title ?? `Plan your ${guide.name} study journey`}</h2>
-            {nextLead?.lead ? <p><Rich value={nextLead.lead} /></p> : null}
-            {nextStep ? (
+            <h2>{nextHeading?.title ?? `Plan your ${guide.name} study journey`}</h2>
+            {nextItems.length ? (
               <div className={g.nextStepBody}>
-                <Items items={(nextLead?.rest ?? []).filter((it) => it.kind !== "cta" && it.kind !== "facts")} formTarget={formTarget} context="Next step" />
+                <Items items={nextItems} formTarget={formTarget} context="Next step" />
               </div>
             ) : null}
             <a className={landing.callCard} href={phone.href}><Phone size={20} /><span>Prefer to speak now?<strong>{phone.display}</strong></span></a>

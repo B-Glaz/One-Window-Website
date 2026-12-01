@@ -99,7 +99,7 @@ export default config({
             blockquote: false,
             code: false,
             codeBlock: false,
-            table: false,
+            table: true,
             divider: false,
             strikethrough: false,
           },
