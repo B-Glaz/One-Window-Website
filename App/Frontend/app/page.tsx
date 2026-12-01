@@ -108,7 +108,6 @@ export default async function Home() {
           </div>
           <div className="strategy-deliverables">
             <article>
-              <strong>01</strong>
               <h3>Profile fit</h3>
               <p>
                 A realistic review of your background, test status, course and
@@ -116,7 +115,6 @@ export default async function Home() {
               </p>
             </article>
             <article>
-              <strong>02</strong>
               <h3>Initial shortlist</h3>
               <p>
                 A starting group of institutions or programme types suited to
@@ -124,7 +122,6 @@ export default async function Home() {
               </p>
             </article>
             <article>
-              <strong>03</strong>
               <h3>Cost view</h3>
               <p>
                 An indicative view of tuition, living costs and financing
@@ -132,7 +129,6 @@ export default async function Home() {
               </p>
             </article>
             <article>
-              <strong>04</strong>
               <h3>Next-step plan</h3>
               <p>
                 Deadlines, missing documents and recommended actions for your

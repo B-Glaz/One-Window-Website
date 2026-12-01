@@ -1452,8 +1452,9 @@ html[data-theme="dark"] .consultant-home-card p {
   font-size: 18px;
 }
 
+/* Sections no longer fade in on scroll: the hero is the one entrance moment. */
 .reveal {
-  animation: reveal .45s cubic-bezier(.22, 1, .36, 1) both;
+  animation: none;
 }
 
 @keyframes reveal {

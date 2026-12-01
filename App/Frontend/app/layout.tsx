@@ -3,6 +3,8 @@ import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/figtree";
 import "./globals.css";
 import "./styles/icon-motion.css";
+import "./styles/aperture.css";
+import { ApertureTransitions } from "./components/aperture-transitions";
 export const metadata: Metadata = {
   title: "One Window | Study Abroad Guidance",
   description:
@@ -28,6 +30,7 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <ApertureTransitions />
         {children}
       </body>
     </html>

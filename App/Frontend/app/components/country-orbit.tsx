@@ -127,7 +127,7 @@ export function CountryOrbit() {
         </div>
         <div className="shell orbit-heading">
           <h1>
-            Study abroad, with your <span>whole future</span> in view.
+            Study abroad, with your whole future in view.
           </h1>
           <p>
             Explore best-fit destinations, programmes and pathways with expert guidance at every decision.

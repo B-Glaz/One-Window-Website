@@ -1,0 +1,33 @@
+/* ─────────────────────────────────────────────────────────────
+   The aperture — One Window's signature motion.
+   The next page (or the new theme) opens through a rounded window that grows
+   from the point you clicked. Set up by components/aperture-transitions.tsx
+   and the theme toggle; --ax/--ay are the click point.
+   ───────────────────────────────────────────────────────────── */
+
+html:is(.aperture-nav, .aperture-theme)::view-transition-old(root) {
+  animation: none;
+  opacity: 1;
+}
+
+html:is(.aperture-nav, .aperture-theme)::view-transition-new(root) {
+  animation: aperture-open var(--dur-4) var(--ease-out-soft) both;
+}
+
+/* Page changes travel a touch faster than the theme so navigation never feels slow. */
+html.aperture-nav::view-transition-new(root) { animation-duration: 560ms; }
+
+@keyframes aperture-open {
+  from {
+    clip-path: inset(
+      calc(var(--ay, 50vh) - 28px) calc(100vw - var(--ax, 50vw) - 44px)
+      calc(100vh - var(--ay, 50vh) - 28px) calc(var(--ax, 50vw) - 44px)
+      round var(--radius-panel)
+    );
+  }
+  to { clip-path: inset(0 0 0 0 round 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:is(.aperture-nav, .aperture-theme)::view-transition-new(root) { animation: none; }
+}

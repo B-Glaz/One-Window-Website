@@ -1,7 +1,8 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, type MouseEvent } from "react";
+import { setAperturePoint } from "./aperture-transitions";
 
 const themeEvent = "ow-theme-change";
 
@@ -20,7 +21,7 @@ function getTheme() {
 
 export function ThemeToggle() {
   const dark = useSyncExternalStore(subscribe, getTheme, () => false);
-  function toggle() {
+  function toggle(event: MouseEvent<HTMLButtonElement>) {
     const next = !dark;
     const update = () => {
       window.localStorage.setItem("ow-theme", next ? "dark" : "light");
@@ -28,10 +29,14 @@ export function ThemeToggle() {
       window.dispatchEvent(new Event(themeEvent));
     };
     const doc = document as Document & {
-      startViewTransition?: (callback: () => void) => void;
+      startViewTransition?: (callback: () => void) => { finished: Promise<void> };
     };
-    if (doc.startViewTransition) doc.startViewTransition(update);
-    else update();
+    if (!doc.startViewTransition) return update();
+    // The new theme opens through the aperture, from the toggle itself.
+    const box = event.currentTarget.getBoundingClientRect();
+    setAperturePoint(box.left + box.width / 2, box.top + box.height / 2);
+    document.documentElement.classList.add("aperture-theme");
+    doc.startViewTransition(update).finished.finally(() => document.documentElement.classList.remove("aperture-theme"));
   }
   return (
     <button
