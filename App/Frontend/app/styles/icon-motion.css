@@ -1,0 +1,134 @@
+/* ─────────────────────────────────────────────────────────────
+   Animated icons — one motion per meaning, for every Lucide icon on the site.
+   An icon moves when the link, button or card it sits in is hovered or
+   keyboard-focused. Only transform, opacity and stroke move (GPU-cheap).
+   Nothing moves for people who ask their device for reduced motion.
+   ───────────────────────────────────────────────────────────── */
+
+svg.lucide {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--dur-3) var(--ease-spring);
+}
+
+svg.lucide * { transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The thing being pointed at: a control, or a card that contains the icon. */
+  :is(a, button, summary, label, [role="button"]):is(:hover, :focus-visible) svg.lucide,
+  :is(article, li):hover svg.lucide { --go: 1; }
+
+  /* Arrows travel the way they point, then spring back. */
+  :is(a, button, summary, [role="button"]):is(:hover, :focus-visible) :is(.lucide-arrow-right, .lucide-chevron-right) {
+    transform: translateX(3px);
+  }
+  :is(a, button, summary, [role="button"]):is(:hover, :focus-visible) .lucide-arrow-up-right {
+    transform: translate(2px, -2px);
+  }
+  :is(a, button, summary, [role="button"]):is(:hover, :focus-visible) :is(.lucide-arrow-left, .lucide-chevron-left) {
+    transform: translateX(-3px);
+  }
+  :is(a, button, [role="button"]):is(:hover, :focus-visible) .lucide-arrow-down {
+    animation: icon-bob var(--dur-4) var(--ease-out-soft) infinite alternate;
+  }
+
+  /* Phone rings. */
+  :is(a, button):is(:hover, :focus-visible) .lucide-phone { animation: icon-ring 650ms ease-in-out; }
+
+  /* Mail lifts like a letter being picked up. */
+  :is(a, button):is(:hover, :focus-visible) .lucide-mail { transform: translateY(-2px) rotate(-6deg); }
+
+  /* Ticks draw themselves. */
+  :is(a, button, article, li, label):hover :is(.lucide-check, .lucide-circle-check, .lucide-check-circle-2, .lucide-shield-check) path:last-child {
+    stroke-dasharray: 24;
+    animation: icon-draw var(--dur-4) var(--ease-out-soft);
+  }
+
+  /* Graduation cap is tossed. */
+  :is(a, button, article, li):hover .lucide-graduation-cap { animation: icon-toss var(--dur-4) var(--ease-spring); }
+
+  /* Compass needle and globe turn to find the way. */
+  :is(a, button, article, li):hover :is(.lucide-compass, .lucide-globe, .lucide-earth, .lucide-globe-2) { transform: rotate(24deg); }
+
+  /* Sparkles twinkle. */
+  :is(a, button, article, li):hover .lucide-sparkles { animation: icon-twinkle 900ms ease-in-out; }
+
+  /* Pin drops onto the map. */
+  :is(a, button, article, li):hover .lucide-map-pin { animation: icon-drop var(--dur-4) var(--ease-spring); }
+
+  /* Calendar page flips. */
+  :is(a, button, article, li):hover :is(.lucide-calendar-days, .lucide-calendar) { animation: icon-flip var(--dur-4) var(--ease-out-soft); }
+
+  /* Hearts and people beat with warmth. */
+  :is(a, button, article, li):hover :is(.lucide-heart, .lucide-heart-handshake, .lucide-users, .lucide-users-round) { animation: icon-beat 800ms ease-in-out; }
+
+  /* Achievements rise: trophy, landmark, briefcase, book. */
+  :is(a, button, article, li):hover :is(.lucide-trophy, .lucide-landmark, .lucide-briefcase-business, .lucide-book-open, .lucide-target) {
+    transform: translateY(-3px) scale(1.06);
+  }
+
+  /* Money coin spins once. */
+  :is(a, button, article, li):hover .lucide-circle-dollar-sign { animation: icon-coin var(--dur-4) var(--ease-out-soft); }
+
+  /* Clock hands sweep; route dashes travel. */
+  :is(a, button, article, li):hover .lucide-clock-3 { transform: rotate(30deg); }
+  :is(a, button, article, li):hover .lucide-route path { stroke-dasharray: 4 3; animation: icon-route 900ms linear infinite; }
+
+  /* Questions and messages nod. */
+  :is(a, button, article, li):hover :is(.lucide-message-circle-question, .lucide-message-circle-more, .lucide-brain-circuit) { animation: icon-nod 700ms ease-in-out; }
+
+  /* Play invites a click. */
+  :is(a, button):is(:hover, :focus-visible) .lucide-play { transform: scale(1.14); }
+
+  /* Theme toggle: the sun turns, the moon tilts. Menu lines breathe apart. */
+  button:is(:hover, :focus-visible) .lucide-sun { transform: rotate(45deg); }
+  button:is(:hover, :focus-visible) .lucide-moon { transform: rotate(-16deg); }
+  button:is(:hover, :focus-visible) .lucide-menu line:nth-child(1),
+  button:is(:hover, :focus-visible) .lucide-menu path:nth-child(1) { transform: translateY(-1px); }
+  button:is(:hover, :focus-visible) .lucide-menu line:nth-child(3),
+  button:is(:hover, :focus-visible) .lucide-menu path:nth-child(3) { transform: translateY(1px); }
+  .lucide-menu :is(line, path) { transition: transform var(--dur-2) var(--ease-out-soft); }
+
+  /* Open disclosures turn their chevron. */
+  details[open] > summary .lucide-chevron-down { transform: rotate(180deg); }
+}
+
+@keyframes icon-bob { to { transform: translateY(3px); } }
+@keyframes icon-ring {
+  0%, 100% { transform: rotate(0); }
+  15%, 45% { transform: rotate(-14deg); }
+  30%, 60% { transform: rotate(12deg); }
+  75% { transform: rotate(-4deg); }
+}
+@keyframes icon-draw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+@keyframes icon-toss {
+  0% { transform: none; }
+  40% { transform: translateY(-5px) rotate(-12deg); }
+  100% { transform: none; }
+}
+@keyframes icon-twinkle {
+  0%, 100% { transform: scale(1) rotate(0); opacity: 1; }
+  40% { transform: scale(1.18) rotate(12deg); opacity: .75; }
+}
+@keyframes icon-drop {
+  0% { transform: translateY(-6px); opacity: .4; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes icon-flip {
+  0% { transform: none; }
+  45% { transform: scaleY(.15); }
+  100% { transform: none; }
+}
+@keyframes icon-beat {
+  0%, 100% { transform: scale(1); }
+  20% { transform: scale(1.14); }
+  40% { transform: scale(.98); }
+  60% { transform: scale(1.08); }
+}
+@keyframes icon-coin { from { transform: rotateY(0); } to { transform: rotateY(360deg); } }
+@keyframes icon-route { to { stroke-dashoffset: -14; } }
+@keyframes icon-nod {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(-10deg); }
+  60% { transform: rotate(6deg); }
+}

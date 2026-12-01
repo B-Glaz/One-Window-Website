@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/figtree";
 import "./globals.css";
+import "./styles/icon-motion.css";
 export const metadata: Metadata = {
   title: "One Window | Study Abroad Guidance",
   description:
