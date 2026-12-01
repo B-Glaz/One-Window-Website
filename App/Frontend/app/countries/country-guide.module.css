@@ -1,0 +1,240 @@
+/* Pieces the country guide adds on top of the shared landing styles
+   (landingpage/country-landing.module.css). Same tokens, same rhythm. */
+
+.page { --guide-gap: clamp(20px, 2.4vw, 28px); }
+
+/* ── Lead: headline on navy, monument artwork on the right ── */
+.leadSection { padding: clamp(18px, 3vw, 32px) 0 0; }
+
+.lead {
+  --r-parent: var(--radius-frame);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+  min-height: clamp(380px, 46vw, 520px);
+  overflow: hidden;
+  padding: clamp(32px, 5vw, 64px);
+  border-radius: var(--radius-frame);
+  background:
+    radial-gradient(120% 90% at 85% 20%, rgba(46, 163, 242, .32), transparent 60%),
+    radial-gradient(80% 70% at 0% 100%, rgba(255, 151, 132, .14), transparent 65%),
+    linear-gradient(135deg, #0b2550, var(--navy) 55%, #1a4688);
+  color: #fff;
+  isolation: isolate;
+}
+
+.lead::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(90deg, transparent, #000 70%);
+}
+
+.leadCopy { max-width: 640px; }
+.kicker { margin: 0 0 14px; color: rgba(255, 255, 255, .72); font: 600 15px/1 var(--font-interface); }
+.leadCopy h1 {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5.2vw, var(--text-display));
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.leadCopy > p:not(.kicker) {
+  max-width: 56ch;
+  margin: 18px 0 0;
+  color: rgba(238, 244, 246, .86);
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.6;
+}
+
+.leadActions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 30px; }
+.leadButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: var(--radius-chip);
+  background: #fff;
+  color: var(--navy);
+  font: 650 15px/1 var(--font-interface);
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .5);
+  transition: transform var(--dur-3) var(--ease-spring), box-shadow var(--dur-3) var(--ease-out-soft);
+}
+.leadButton:hover { transform: translateY(-2px); box-shadow: 0 20px 36px -16px rgba(0, 0, 0, .55); }
+.leadPhone { display: inline-flex; align-items: center; gap: 8px; color: #fff; font: 600 15px/1 var(--font-interface); }
+
+.leadArt { position: relative; align-self: stretch; display: grid; place-items: end center; min-height: 220px; }
+.leadArt::before {
+  content: "";
+  position: absolute;
+  inset: 12% 8% 0;
+  border-radius: var(--radius-frame) var(--radius-frame) 0 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .02));
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-bottom: 0;
+}
+.leadArt img {
+  position: relative;
+  width: min(100%, 380px);
+  max-height: 440px;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .35));
+  animation: art-rise var(--dur-4) var(--ease-out-soft) both;
+}
+@keyframes art-rise { from { opacity: 0; transform: translateY(18px); } }
+
+/* ── Section body rhythm ── */
+.sectionBody { display: grid; gap: var(--guide-gap); }
+.sectionBody > * { margin: 0; }
+
+.prose { max-width: 72ch; margin: 0; color: var(--muted); font-size: 17px; line-height: 1.7; }
+.prose a, .list a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+
+.callout {
+  max-width: 78ch;
+  margin: 0;
+  padding: 18px 22px;
+  border-left: 3px solid var(--sky);
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  background: color-mix(in srgb, var(--sky) 8%, #fff);
+  color: var(--navy);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.callout strong { font-weight: 600; }
+
+/* Short parallel items as chips (fields, cities, courses). */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips span {
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-chip);
+  background: #fff;
+  color: var(--navy);
+  font: 550 14px/1.2 var(--font-interface);
+  transition: border-color var(--dur-2), transform var(--dur-3) var(--ease-spring);
+}
+.chips span:hover { border-color: var(--sky); transform: translateY(-1px); }
+
+/* Longer items as a checked list in two columns where there is room. */
+.list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px 28px; margin: 0; padding: 0; list-style: none; }
+.list li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; color: var(--ink); font-size: 16px; line-height: 1.55; }
+.list li svg { margin-top: 3px; color: var(--blue); }
+
+/* Label · value facts reuse the cost table, with a two-column variant. */
+.facts > div { grid-template-columns: minmax(180px, .38fr) 1fr !important; }
+.facts p { margin: 0; }
+
+/* Parts: compact ones as a card grid, richer ones stacked. */
+.cardGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.partStack { display: grid; gap: 16px; }
+.card {
+  --r-parent: var(--radius-panel);
+  --d: 24px;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: #fff;
+  transition: transform var(--dur-3) var(--ease-spring), box-shadow var(--dur-3) var(--ease-out-soft), border-color var(--dur-2);
+}
+.cardGrid .card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--sky) 45%, var(--line)); box-shadow: var(--shadow); }
+.card h3 { margin: 0; color: var(--navy); font: 600 19px/1.3 var(--font-display); letter-spacing: -.01em; }
+.card .prose { font-size: 15.5px; }
+.card .chips span { padding: 8px 13px; font-size: 13px; }
+/* Facts inside a card sit 24px from its 20px corner: radius falls back to the control size (see tokens.css). */
+.card .facts { border-radius: var(--radius-control); }
+
+/* Numbered parts as a vertical journey. */
+.steps { position: relative; display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+.steps::before { content: ""; position: absolute; top: 24px; bottom: 24px; left: 23px; width: 2px; background: linear-gradient(var(--sky), var(--line)); }
+.steps li { position: relative; display: grid; grid-template-columns: 48px 1fr; gap: 18px; }
+.steps li > span {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font: 650 14px/1 var(--font-interface);
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 6px var(--pale);
+}
+.steps li > div { display: grid; gap: 10px; padding: 18px 22px; border: 1px solid var(--line); border-radius: var(--radius-panel); background: #fff; }
+.steps h3 { margin: 0; color: var(--navy); font: 600 18px/1.3 var(--font-display); }
+.steps .prose { font-size: 15.5px; }
+
+/* Destination cards (Study in Europe). */
+.destinations { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.destination {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 20px 44px 20px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: #fff;
+  color: var(--ink);
+  transition: transform var(--dur-3) var(--ease-spring), border-color var(--dur-2), box-shadow var(--dur-3);
+}
+.destination strong { color: var(--navy); font: 650 18px/1.2 var(--font-display); }
+.destination span { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.destination > svg { position: absolute; top: 20px; right: 18px; color: var(--blue); }
+.destination:hover { transform: translateY(-3px); border-color: var(--sky); box-shadow: var(--shadow); }
+
+.groupBody { padding: 4px 4px 8px; }
+.answer { display: grid; gap: 12px; padding: 0 0 18px; }
+.answer .prose { font-size: 16px; }
+
+/* Next step text inside the navy consultation band. */
+.nextStepBody { display: grid; gap: 16px; margin: 18px 0 24px; }
+.nextStepBody .prose, .nextStepBody .list li { color: rgba(238, 244, 246, .88); }
+.nextStepBody .list li svg { color: var(--aqua); }
+.nextStepBody .card { border-color: rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .06); }
+.nextStepBody .card h3 { color: #fff; }
+
+@media (max-width: 860px) {
+  .lead { grid-template-columns: 1fr; padding-bottom: 0; }
+  .leadArt { min-height: 200px; }
+  .leadArt img { width: min(70%, 260px); }
+  .facts > div { grid-template-columns: 1fr !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leadArt img { animation: none; }
+}
+
+/* Dark theme */
+:global(html[data-theme="dark"]) .card,
+:global(html[data-theme="dark"]) .steps li > div,
+:global(html[data-theme="dark"]) .destination,
+:global(html[data-theme="dark"]) .chips span {
+  border-color: var(--dark-border, rgba(146, 211, 255, .22));
+  background: var(--dark-surface, #0a2142);
+}
+:global(html[data-theme="dark"]) .card h3,
+:global(html[data-theme="dark"]) .steps h3,
+:global(html[data-theme="dark"]) .destination strong,
+:global(html[data-theme="dark"]) .chips span,
+:global(html[data-theme="dark"]) .callout { color: #eef4f6; }
+:global(html[data-theme="dark"]) .prose,
+:global(html[data-theme="dark"]) .list li,
+:global(html[data-theme="dark"]) .destination span { color: #d7e5ec; }
+:global(html[data-theme="dark"]) .callout { background: rgba(46, 163, 242, .12); }
+:global(html[data-theme="dark"]) .steps li > span { box-shadow: 0 0 0 6px var(--dark-canvas, #06152d); }
+
+.destinationStatic { padding-right: 20px; }
+.destinationStatic:hover { transform: none; border-color: var(--line); box-shadow: none; }

@@ -3,7 +3,7 @@
 // Usage: node scripts/build-content.mjs [--watch]
 import { mkdirSync, readdirSync, statSync, watch, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { readAllArticles, readHome, readVideoStories } from "../App/Frontend/app/lib/content/source.ts";
+import { readAllArticles, readCountryGuides, readHome, readVideoStories } from "../App/Frontend/app/lib/content/source.ts";
 
 const outDir = "App/Frontend/app/lib/content/generated";
 
@@ -27,7 +27,8 @@ function staticRoutes(dir = "App/Frontend/app", route = "") {
 
 async function build() {
   mkdirSync(outDir, { recursive: true });
-  const [articles, stories, home] = await Promise.all([readAllArticles(), readVideoStories(), readHome()]);
+  const [articles, stories, home, countries] = await Promise.all([readAllArticles(), readVideoStories(), readHome(), readCountryGuides()]);
+  writeFileSync(join(outDir, "countries.json"), JSON.stringify(countries));
   writeFileSync(join(outDir, "blog.json"), JSON.stringify(articles));
   writeFileSync(join(outDir, "video-stories.json"), JSON.stringify(stories));
   writeFileSync(join(outDir, "home.json"), JSON.stringify(home));
@@ -36,7 +37,7 @@ async function build() {
   writeFileSync(join(outDir, "search.json"), JSON.stringify(search));
   // Public pages for the sitemap: every static route plus every article.
   writeFileSync(join(outDir, "routes.json"), JSON.stringify([...staticRoutes(), ...articles.map((a) => `/blog/${a.slug}`)]));
-  console.log(`[content] ${articles.length} blog articles, ${stories.length} video stories, homepage`);
+  console.log(`[content] ${articles.length} blog articles, ${stories.length} video stories, ${countries.length} country guides, homepage`);
 }
 
 await build();

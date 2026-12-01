@@ -14,7 +14,8 @@ const phone = { label: "Call", href: "tel:+919154898944" };
 export function MobileCallBar() {
   const pathname = usePathname();
   const [show, setShow] = useState(false);
-  const ownBar = pathname.startsWith("/landingpage/") || pathname.startsWith("/keystatic");
+  // Landing and country pages have their own call bar.
+  const ownBar = /^\/(landingpage|countries)\/./.test(pathname) || pathname.startsWith("/keystatic");
 
   useEffect(() => {
     if (ownBar) return;

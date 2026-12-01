@@ -1,8 +1,8 @@
-import { CountryLandingLayout } from "../country-landing-layout";
-import { newZealand } from "../../countries-content/new-zealand";
+import { CountryGuidePage } from "../country-guide";
+import { getCountryGuide } from "../../lib/content/countries";
 
 export default function NewZealandPage() {
-  return <CountryLandingLayout content={newZealand} />;
+  return <CountryGuidePage guide={getCountryGuide("new-zealand")} />;
 }
 
 export const metadata = {

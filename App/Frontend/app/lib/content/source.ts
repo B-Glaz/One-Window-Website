@@ -5,6 +5,7 @@ import { join } from "node:path";
 import Markdoc, { type Node, type RenderableTreeNode } from "@markdoc/markdoc";
 import { createReader, type EntryWithResolvedLinkedFiles } from "@keystatic/core/reader";
 import keystaticConfig from "../../../keystatic.config.ts";
+import { parseGuide, type GuideSection } from "./country-guide.ts";
 
 /** A paragraph or list item: plain text (for search, reading time) plus a renderable tree (bold, links). */
 export type RichText = { text: string; node: RenderableTreeNode };
@@ -115,4 +116,29 @@ export async function readHome(): Promise<HomeContent> {
     services: home.services.map(({ title, text }) => ({ title, text })),
     steps: home.steps.map(({ title, text }) => ({ title, text })),
   };
+}
+
+export type CountryGuide = {
+  slug: string;
+  name: string;
+  heroTitle: string;
+  heroDescription: string;
+  heroCta: string;
+  image: string;
+  sections: GuideSection[];
+};
+
+export async function readCountryGuides(): Promise<CountryGuide[]> {
+  const entries = await reader.collections.countries.all({ resolveLinkedFiles: true });
+  return entries
+    .map(({ slug, entry }) => ({
+      slug,
+      name: entry.name,
+      heroTitle: entry.heroTitle,
+      heroDescription: entry.heroDescription,
+      heroCta: entry.heroCta,
+      image: entry.image,
+      sections: parseGuide(entry.body.node),
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name));
 }

@@ -1,8 +1,8 @@
-import { CountryLandingLayout } from "../country-landing-layout";
-import { hongKong } from "../../countries-content/hong-kong";
+import { CountryGuidePage } from "../country-guide";
+import { getCountryGuide } from "../../lib/content/countries";
 
 export default function HongKongPage() {
-  return <CountryLandingLayout content={hongKong} />;
+  return <CountryGuidePage guide={getCountryGuide("hong-kong")} />;
 }
 
 export const metadata = {

@@ -1,8 +1,8 @@
-import { CountryLandingLayout } from "../country-landing-layout";
-import { ireland } from "../../countries-content/ireland";
+import { CountryGuidePage } from "../country-guide";
+import { getCountryGuide } from "../../lib/content/countries";
 
 export default function IrelandPage() {
-  return <CountryLandingLayout content={ireland} />;
+  return <CountryGuidePage guide={getCountryGuide("ireland")} />;
 }
 
 export const metadata = {

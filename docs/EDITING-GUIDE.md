@@ -50,14 +50,30 @@ Click **Homepage**. Each list (proof numbers, universities, team, services, step
 
 Numbers and claims on the homepage must be verified before you publish them.
 
-## 6. Publish your changes
+## 6. Edit a country page
+
+Click **Country guides** and open a country. The top fields are the big headline band (headline, introduction, button text, artwork). The big text area is the guide itself. Write it like a Word document, using these few rules:
+
+| You write | The page shows |
+| --- | --- |
+| **Heading 2** | A main section, with its own place in the "Go to section" bar |
+| **Heading 3** | A card inside that section (or a step, if it starts with 1., 2., 3. …) |
+| A line `Dropdown: Undergraduate eligibility` | The Heading 3 cards after it fold into one expandable bar with that title |
+| A line `CTA: Find universities that match my profile` | A button that takes visitors to the enquiry form |
+| Bold label with a colon, e.g. **Tuition:** €3,000 a year | A neat label–value row |
+| A bullet list of short items | Chips (for fields, cities, courses) |
+| A bullet list of links | "Official and supporting sources" buttons |
+| A section called "Frequently asked questions" with Heading 3 questions | An FAQ list that opens on click |
+| A section called "Your next step" | The closing band next to the enquiry form |
+
+## 7. Publish your changes
 
 Saving changes the files in the project. To put them on the live website:
 
 1. Tell your developer what you changed, or
 2. If you have been shown how: commit and push the changes; the website rebuilds automatically.
 
-## 7. If something looks wrong
+## 8. If something looks wrong
 
 - **The editor shows "Empty collection"**: the editor was started from the wrong folder. Close the terminal and run `npm run admin` again from the project folder.
 - **A change does not show on the site**: refresh the page. If it still doesn't show, run `npm run content` in the terminal.
