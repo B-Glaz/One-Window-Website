@@ -14,6 +14,7 @@ import { Footer } from "../../components/footer";
 import { Navigation } from "../../components/navigation";
 import { getAllArticles, getArticle, type BlogArticle } from "../../lib/content/blog";
 import { RichTextView } from "../../components/rich-text";
+import { RelatedArticles, relatedTo } from "./related-articles";
 
 const sopGuideSlug =
   "how-to-write-an-sop-in-2026-why-generic-and-ai-written-statements-fail-2";
@@ -273,6 +274,7 @@ export default async function BlogArticlePage({
           )}
         </div>
       </article>
+      <RelatedArticles articles={relatedTo(article, await getAllArticles())} />
       <Footer />
     </main>
   );
