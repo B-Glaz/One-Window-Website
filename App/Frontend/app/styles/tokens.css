@@ -21,6 +21,11 @@
   --cream: #f5eee4;
   --shadow: 0 14px 50px -18px rgba(20, 51, 105, .28);
 
+  /* Typefaces (self-hosted via @fontsource-variable, imported in app/layout.tsx) */
+  --font-display: "Bricolage Grotesque Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-interface: var(--font-body);
+
   /* Type scale (1.25 ratio from 17px body) */
   --text-body: 17px;
   --text-lg: 21px;
