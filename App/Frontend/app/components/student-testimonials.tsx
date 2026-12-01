@@ -3,7 +3,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowUpRight, Play, X } from "lucide-react";
 import { getYoutubeEmbed, getYoutubeThumbnail } from "../content/media";
-import { testimonials } from "../content/testimonials";
+import { getTestimonials } from "../lib/content/testimonials";
+
+const testimonials = getTestimonials();
 import { MediaImage } from "./media-image";
 
 const PAGE_SIZE = 3;

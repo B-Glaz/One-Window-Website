@@ -1,4 +1,4 @@
-// Node-only: reads content/blog/*.mdoc. Used by scripts/build-content.mjs, never by pages
+// Node-only: reads App/Frontend/content. Used by scripts/build-content.mjs, never by pages
 // (the dev server runs pages in a worker runtime with no file system).
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -87,3 +87,32 @@ export async function readAllArticles(): Promise<BlogArticle[]> {
   return articles.sort((a, b) => b.sortDate.localeCompare(a.sortDate));
 }
 
+
+export type VideoStory = { name: string; outcome: string; summary: string; trustLine: string; video: string };
+
+/** Video stories, lowest position first. */
+export async function readVideoStories(): Promise<VideoStory[]> {
+  const entries = await reader.collections.videoStories.all();
+  return entries
+    .sort((a, b) => a.entry.position - b.entry.position)
+    .map(({ entry }) => ({ name: entry.name, outcome: entry.outcome, summary: entry.summary, trustLine: entry.trustLine, video: entry.video }));
+}
+
+export type HomeContent = {
+  proof: Array<{ value: string; label: string }>;
+  universities: Array<{ name: string; logo: string }>;
+  team: Array<{ image: string; position: string; name: string; role: string; note: string }>;
+  services: Array<{ title: string; text: string }>;
+  steps: Array<{ title: string; text: string }>;
+};
+
+export async function readHome(): Promise<HomeContent> {
+  const home = await reader.singletons.home.readOrThrow();
+  return {
+    proof: home.proof.map(({ value, label }) => ({ value, label })),
+    universities: home.universities.map(({ name, logo }) => ({ name, logo })),
+    team: home.team.map(({ image, position, name, role, note }) => ({ image, position, name, role, note })),
+    services: home.services.map(({ title, text }) => ({ title, text })),
+    steps: home.steps.map(({ title, text }) => ({ title, text })),
+  };
+}

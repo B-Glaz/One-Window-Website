@@ -1,11 +1,73 @@
-import { config, collection, fields } from "@keystatic/core";
+import { config, collection, fields, singleton } from "@keystatic/core";
 
 export const blogTags = ["Admissions", "Destinations", "Exams", "Funding", "Life abroad", "Scholarships", "Visa"] as const;
 
 export default config({
   storage: { kind: "local" },
   ui: { brand: { name: "One Window editor" } },
+  singletons: {
+    home: singleton({
+      label: "Homepage",
+      path: "content/site/home",
+      format: { data: "yaml" },
+      schema: {
+        proof: fields.array(
+          fields.object({
+            value: fields.text({ label: "Number", validation: { isRequired: true } }),
+            label: fields.text({ label: "What it counts", validation: { isRequired: true } }),
+          }),
+          { label: "Proof numbers", itemLabel: (item) => `${item.fields.value.value} ${item.fields.label.value}` },
+        ),
+        universities: fields.array(
+          fields.object({
+            name: fields.text({ label: "University", validation: { isRequired: true } }),
+            logo: fields.text({ label: "Logo image path", description: "For example /university-logos/ucla.png" }),
+          }),
+          { label: "Our students admitted to", itemLabel: (item) => item.fields.name.value },
+        ),
+        team: fields.array(
+          fields.object({
+            name: fields.text({ label: "Name", validation: { isRequired: true } }),
+            role: fields.text({ label: "Role" }),
+            note: fields.text({ label: "One-line note", multiline: true }),
+            image: fields.text({ label: "Photo path", description: "For example /Leadership/Laxmi.jpg" }),
+            position: fields.text({ label: "Photo focus", description: "Which part of the photo stays in view, e.g. center 30%", defaultValue: "center 30%" }),
+          }),
+          { label: "Study abroad team", itemLabel: (item) => item.fields.name.value },
+        ),
+        services: fields.array(
+          fields.object({
+            title: fields.text({ label: "Service", validation: { isRequired: true } }),
+            text: fields.text({ label: "Description", multiline: true }),
+          }),
+          { label: "Services", itemLabel: (item) => item.fields.title.value },
+        ),
+        steps: fields.array(
+          fields.object({
+            title: fields.text({ label: "Step", validation: { isRequired: true } }),
+            text: fields.text({ label: "Description", multiline: true }),
+          }),
+          { label: "Process steps (numbered in this order)", itemLabel: (item) => item.fields.title.value },
+        ),
+      },
+    }),
+  },
   collections: {
+    videoStories: collection({
+      label: "Video stories",
+      slugField: "name",
+      path: "content/video-stories/*",
+      format: { data: "yaml" },
+      columns: ["name", "outcome"],
+      schema: {
+        name: fields.slug({ name: { label: "Student or parent name", validation: { isRequired: true } } }),
+        position: fields.integer({ label: "Position", description: "Lower numbers show first.", defaultValue: 100, validation: { isRequired: true } }),
+        outcome: fields.text({ label: "Outcome", description: "For example: Boston University · MS Computer Science", validation: { isRequired: true } }),
+        summary: fields.text({ label: "Summary", multiline: true, validation: { isRequired: true } }),
+        trustLine: fields.text({ label: "Short line under the video" }),
+        video: fields.url({ label: "YouTube link", validation: { isRequired: true } }),
+      },
+    }),
     blog: collection({
       label: "Blog articles",
       slugField: "title",

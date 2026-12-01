@@ -8,9 +8,10 @@ import { MediaImage } from "./components/media-image";
 import { Navigation } from "./components/navigation";
 import { StudentTestimonials } from "./components/student-testimonials";
 import { getAllArticles } from "./lib/content/blog";
-import { consultants, proof, services, steps, universityDestinations } from "./home/content";
+import { getHomeContent } from "./lib/content/home";
 export default async function Home() {
   const articles = (await getAllArticles()).slice(0, 3);
+  const { proof, universities, team, services, steps } = getHomeContent();
   return (
     <main className="home-page">
       {/* Primary Navigation and Hero */}
@@ -20,7 +21,7 @@ export default async function Home() {
       {/* Trust and Accreditation */}
       <section className="strategy-proof">
         <div className="shell strategy-proof-grid">
-          {proof.map(([value, label]) => (
+          {proof.map(({ value, label }) => (
             <div className="strategy-proof-item" key={value}>
               <strong>{value}</strong>
               <span>{label}</span>
@@ -57,7 +58,7 @@ export default async function Home() {
               <p>A selection of universities represented across One Window student journeys.</p>
             </div>
             <div className="university-logo-grid">
-              {universityDestinations.map(([name, logo]) => (
+              {universities.map(({ name, logo }) => (
                 <div className="university-logo-card" key={name}>
                   <div className="university-logo-stage">
                     <Image src={logo} alt={`${name} logo`} width={240} height={72} />
@@ -83,7 +84,7 @@ export default async function Home() {
             </a>
           </div>
           <div className="consultant-home-cards">
-            {consultants.map(([image, position, name, role, note]) => (
+            {team.map(({ image, position, name, role, note }) => (
               <article className="consultant-home-card glass reveal" key={name}>
                 <div className="consultant-avatar">
                   <MediaImage src={image} alt="" fit="cover" position={position} />
@@ -175,7 +176,7 @@ export default async function Home() {
             </p>
           </div>
           <div className="service-grid">
-            {services.map(([title, text], i) => (
+            {services.map(({ title, text }, i) => (
               <article className="service-card reveal" key={title}>
                 <span>{String(i + 1).padStart(2, "0")}</span>
                 <h3>{title}</h3>
@@ -196,13 +197,16 @@ export default async function Home() {
             </p>
           </div>
           <div className="steps-grid">
-            {steps.map(([number, title, text]) => (
-              <article className="step-card reveal" key={number}>
-                <span>{number}</span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
+            {steps.map(({ title, text }, index) => {
+              const number = String(index + 1).padStart(2, "0");
+              return (
+                <article className="step-card reveal" key={number}>
+                  <span>{number}</span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

@@ -3,15 +3,17 @@
 // Usage: node scripts/build-content.mjs [--watch]
 import { mkdirSync, watch, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { readAllArticles } from "../App/Frontend/app/lib/content/blog-source.ts";
+import { readAllArticles, readHome, readVideoStories } from "../App/Frontend/app/lib/content/source.ts";
 
 const outDir = "App/Frontend/app/lib/content/generated";
 
 async function build() {
   mkdirSync(outDir, { recursive: true });
-  const articles = await readAllArticles();
+  const [articles, stories, home] = await Promise.all([readAllArticles(), readVideoStories(), readHome()]);
   writeFileSync(join(outDir, "blog.json"), JSON.stringify(articles));
-  console.log(`[content] ${articles.length} blog articles`);
+  writeFileSync(join(outDir, "video-stories.json"), JSON.stringify(stories));
+  writeFileSync(join(outDir, "home.json"), JSON.stringify(home));
+  console.log(`[content] ${articles.length} blog articles, ${stories.length} video stories, homepage`);
 }
 
 await build();

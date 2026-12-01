@@ -16,5 +16,5 @@ export function getYoutubeThumbnail(url: string) {
 
 export function getYoutubeEmbed(url: string) {
   const id = getYoutubeVideoId(url);
-  return id ? `https://www.youtube.com/embed/${id}?autoplay=1&rel=0` : "";
+  return id ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0` : "";
 }

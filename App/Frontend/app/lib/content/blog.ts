@@ -1,9 +1,9 @@
 // Blog articles for the website. Edit articles at /keystatic (run `npm run admin`);
 // the data below is rebuilt from content/blog by scripts/build-content.mjs.
 import articlesData from "./generated/blog.json" with { type: "json" };
-import type { BlogArticle } from "./blog-source.ts";
+import type { BlogArticle } from "./source.ts";
 
-export type { BlogArticle, BlogSection, RichText } from "./blog-source.ts";
+export type { BlogArticle, BlogSection, RichText } from "./source.ts";
 
 const articles = articlesData as unknown as BlogArticle[];
 const bySlug = new Map(articles.map((article) => [article.slug, article]));
