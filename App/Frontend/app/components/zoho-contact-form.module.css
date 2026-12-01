@@ -1,0 +1,31 @@
+/* Placeholder form lines shown while the Zoho form loads, so the slot never looks empty. */
+.shell { position: relative; }
+
+.skeleton {
+  position: absolute;
+  inset: 24px 28px;
+  display: grid;
+  align-content: start;
+  gap: 22px;
+  pointer-events: none;
+  transition: opacity var(--dur-3) var(--ease-out-soft);
+}
+
+.skeleton span {
+  height: 44px;
+  border-radius: var(--radius-control);
+  background: linear-gradient(90deg, var(--pale) 0%, #e4eefb 50%, var(--pale) 100%) 0 0 / 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+.skeleton span:last-child { width: 40%; height: 48px; border-radius: var(--radius-chip); }
+
+.shell[data-loaded] .skeleton { opacity: 0; }
+
+.shell iframe { position: relative; }
+
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton span { animation: none; }
+}

@@ -1,4 +1,7 @@
-import type { CSSProperties, ImgHTMLAttributes } from "react";
+"use client";
+
+import { useState, type CSSProperties, type ImgHTMLAttributes } from "react";
+import styles from "./media-image.module.css";
 
 type MediaImageProps = ImgHTMLAttributes<HTMLImageElement> & {
   fallbackLabel?: string;
@@ -6,7 +9,33 @@ type MediaImageProps = ImgHTMLAttributes<HTMLImageElement> & {
   position?: CSSProperties["objectPosition"];
 };
 
-export function MediaImage({ alt, fallbackLabel = "Image coming soon", fit, position, style, ...props }: MediaImageProps) {
-  if (!props.src) return <span role="img" aria-label={alt || fallbackLabel}>{fallbackLabel}</span>;
-  return <img {...props} alt={alt} style={{ ...style, ...(fit ? { objectFit: fit } : {}), ...(position ? { objectPosition: position } : {}) }} />;
+/** An <img> that fades in over a soft placeholder once loaded, and shows a label if it fails. */
+export function MediaImage({ alt, fallbackLabel = "Image coming soon", fit, position, style, className, ...props }: MediaImageProps) {
+  const [state, setState] = useState<"loading" | "loaded" | "failed">("loading");
+
+  if (!props.src || state === "failed") {
+    return <span className={styles.fallback} role="img" aria-label={alt || fallbackLabel}>{fallbackLabel}</span>;
+  }
+
+  return (
+    <img
+      {...props}
+      ref={(img) => {
+        if (img?.complete && img.naturalWidth > 0 && state === "loading") setState("loaded");
+      }}
+      alt={alt}
+      decoding="async"
+      className={[styles.image, className].filter(Boolean).join(" ")}
+      data-loaded={state === "loaded" || undefined}
+      onLoad={(event) => {
+        setState("loaded");
+        props.onLoad?.(event);
+      }}
+      onError={(event) => {
+        setState("failed");
+        props.onError?.(event);
+      }}
+      style={{ ...style, ...(fit ? { objectFit: fit } : {}), ...(position ? { objectPosition: position } : {}) }}
+    />
+  );
 }

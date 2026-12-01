@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import styles from "./zoho-contact-form.module.css";
 
 const formUrl =
   "https://forms.zohopublic.in/onewindow/form/OneWindowContactform/formperma/4n9nj4fNP6XVi5nF9cYdZsGOZeVLOOfwaSoIJ-tud2k";
@@ -9,6 +10,7 @@ type ZohoContactFormProps = { country?: string; loading?: "eager" | "lazy" };
 
 export function ZohoContactForm({ country = "", loading = "lazy" }: ZohoContactFormProps) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const [loaded, setLoaded] = useState(false);
   const title = country ? `One Window ${country} counselling form` : "One Window Contact form";
 
   useEffect(() => {
@@ -29,12 +31,16 @@ export function ZohoContactForm({ country = "", loading = "lazy" }: ZohoContactF
   }, []);
 
   return (
-    <div className="zoho-form-shell">
+    <div className={`zoho-form-shell ${styles.shell}`} data-loaded={loaded || undefined}>
+      <div className={styles.skeleton} aria-hidden="true">
+        <span /><span /><span /><span /><span />
+      </div>
       <iframe
         ref={iframeRef}
         aria-label={title}
         frameBorder="0"
         loading={loading}
+        onLoad={() => setLoaded(true)}
         src={formUrl}
         title={title}
       />
