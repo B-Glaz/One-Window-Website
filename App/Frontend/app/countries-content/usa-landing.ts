@@ -1,3 +1,5 @@
+import type { LandingContent } from "./landing-types";
+
 export const usaLandingContent = {
   // SHARED CONTACT
   phone: {
@@ -185,5 +187,63 @@ export const usaLandingContent = {
     ["Fulbright-Nehru Master's Fellowships", "https://usief.org.in/fulbright-fellowships/fellowships-for-indian-citizen/fulbright-nehru-masters-fellowships/"],
     ["J N Tata Endowment eligibility criteria", "https://jntataendowment.org/eligibility-criteria/"],
   ],
-} as const;
-
+  // PAGE HEADINGS AND NOTES (around the lists above)
+  page: {
+    countryName: "USA",
+    overview: {
+      title: "Why study in the USA?",
+      text: "The US higher education system offers flexibility, academic depth and opportunities to combine classroom learning with research, internships and campus experiences.",
+    },
+    universitiesTitle: "Types of Universities & Courses",
+    eligibility: {
+      title: "Eligibility",
+      copy: "Requirements vary by programme and institution. Verify the official admissions page for every course because grades, prerequisites, test policies and document formats can change by intake.",
+    },
+    applications: {
+      title: "Application process",
+      copy: "Start early, work backwards from each deadline and maintain one reliable record of requirements, documents and decisions.",
+    },
+    cost: {
+      title: "Cost",
+      copy: "Planning note: These USA figures are references rather than quotes. Use each institution's current published fees and cost-of-attendance guidance before deciding.",
+      note: "NCES averages describe U.S. institutions broadly. International tuition and individual university budgets can differ significantly.",
+      link: {
+        label: "View NCES source",
+        source: 2,
+      },
+    },
+    scholarships: {
+      title: "Find the funding route that fits",
+      copy: "Funding options vary by study level, provider and intake. Awards remain subject to each provider's eligibility, selection and renewal conditions.",
+      guide: {
+        label: "Read the Fulbright-Nehru Master's Fellowship guide",
+        href: "/blog/fulbright-nehru-masters-fellowship-for-indian-students",
+      },
+    },
+    visa: {
+      title: "Student visa",
+      copy: "The F-1 process begins after an eligible institution admits you. Requirements, fees and appointment availability can change, so use U.S. government guidance and your university's Designated School Official.",
+      link: {
+        label: "Check official student visa guidance",
+        source: 3,
+      },
+      card: {
+        label: "Current official reference",
+        title: "The listed F/M visa application fee is US$185.",
+        text: "Verify the current visa and SEVIS fees before paying. A visa does not guarantee admission at the port of entry.",
+      },
+    },
+    intakesTitle: "Intakes and deadlines",
+    lifeTitle: "Student life",
+    careers: {
+      title: "Career opportunities",
+      copy: "Practical training is regulated authorisation, not a job promise. Eligibility depends on immigration status, programme, timing and approval.",
+      link: {
+        label: "Read DHS practical training guidance",
+        source: 4,
+      },
+    },
+    faqTitle: "Frequently asked questions",
+    formTitle: "Tell us about your study plans",
+  },
+} as const satisfies LandingContent;

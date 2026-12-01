@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
@@ -13,36 +14,66 @@ import {
   Phone,
   ShieldCheck,
 } from "lucide-react";
-import { Navigation } from "../../components/navigation";
-import { Footer } from "../../components/footer";
-import { SectionJumpNav } from "../../components/section-jump-nav";
-import { ZohoContactForm } from "../../components/zoho-contact-form";
-import { ukLandingContent as content } from "../../countries-content/uk-landing";
-import styles from "./uk-landing.module.css";
+import { Navigation } from "../components/navigation";
+import { Footer } from "../components/footer";
+import { SectionJumpNav } from "../components/section-jump-nav";
+import { AdaptiveContentGrid } from "../components/adaptive-content-grid";
+import { ZohoContactForm } from "../components/zoho-contact-form";
+import type { LandingContent, SourceLink } from "../countries-content/landing-types";
+import styles from "./country-landing.module.css";
 
 const sectionIcons = [GraduationCap, BookOpen, Landmark];
 
-function SectionHeading({
-  eyebrow: _eyebrow,
-  title,
-  copy,
-}: {
-  eyebrow: string;
-  title: string;
-  copy?: string;
-}) {
+function renderInlineBold(text: string) {
+  const tokens = text.split(/(\*\*.*?\*\*|\[\[size=\d+(?:px|rem)\]\].*?\[\[\/size\]\])/g);
+
+  return tokens.map((part, index) => {
+    const bold = part.match(/^\*\*(.*?)\*\*$/);
+    const sized = part.match(/^\[\[size=(\d+(?:px|rem))\]\](.*?)\[\[\/size\]\]$/);
+
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    if (sized) return <span key={index} style={{ fontSize: sized[1] }}>{renderInlineBold(sized[2])}</span>;
+    return part;
+  });
+}
+
+function renderScholarshipText(text: string) {
+  return text.split(/\n+/).map((line, index) => {
+    const isBullet = line.trimStart().startsWith("- ");
+    const content = isBullet ? line.trimStart().slice(2) : line;
+
+    return isBullet ? (
+      <ul key={index}><li>{renderInlineBold(content)}</li></ul>
+    ) : (
+      <p key={index}>{renderInlineBold(content)}</p>
+    );
+  });
+}
+
+function SectionHeading({ id, title, copy }: { id?: string; title: string; copy?: string }) {
   return (
     <div className={styles.sectionHeading}>
-      <h2>{title}</h2>
+      <h2 id={id}>{title}</h2>
       {copy ? <div>{copy}</div> : null}
     </div>
   );
 }
 
-export function UkLandingPage({ formPlacement = "top" }: { formPlacement?: "top" | "bottom" }) {
+/** The shared country landing page. All words come from countries-content/<country>-landing.ts. */
+export function CountryLanding({
+  code,
+  content,
+  formPlacement = "top",
+}: {
+  code: string;
+  content: LandingContent;
+  formPlacement?: "top" | "bottom";
+}) {
+  const { page } = content;
+  const sourceHref = (link: SourceLink) => content.sources[link.source]?.[1];
   const [activeSection, setActiveSection] = useState("overview");
   const [showMobileBar, setShowMobileBar] = useState(false);
-  const formTarget = formPlacement === "top" ? "#uk-hero-form" : "#uk-enquiry-form";
+  const formTarget = formPlacement === "top" ? `#${code}-hero-form` : `#${code}-enquiry-form`;
 
   useLayoutEffect(() => {
     const root = document.documentElement;
@@ -77,7 +108,7 @@ export function UkLandingPage({ formPlacement = "top" }: { formPlacement?: "top"
     );
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [content.navigation]);
 
   return (
     <main className={styles.page}>
@@ -97,72 +128,33 @@ export function UkLandingPage({ formPlacement = "top" }: { formPlacement?: "top"
                 <Phone size={16} /> {content.hero.secondaryCta}
               </a>
             </div>
-            <div className={styles.heroProof} aria-label="What One Window can help with">
-              {content.hero.proofPoints.map((point) => (
-                <span key={point}><CheckCircle2 size={16} />{point}</span>
-              ))}
-            </div>
           </div>
-          {formPlacement === "top" ? <div className={styles.heroForm} id="uk-hero-form">
+          {formPlacement === "top" ? <div className={styles.heroForm} id={`${code}-hero-form`}>
             <p>{content.hero.formEyebrow}</p>
             <h2>{content.hero.formTitle}</h2>
-            <ZohoContactForm country="UK" loading="eager" />
+            <ZohoContactForm country={page.countryName} loading="eager" />
           </div> : null}
         </div>
       </section> : null}
 
-      {/* COUNTRY HERO: Keep immediately after the form-first hero. */}
-      <section className={styles.countryHero} aria-label="Explore studying in the UK">
-        <div className={styles.countryCanvas}>
-          <div className={styles.heroCopy}>
-            <h2>{content.hero.title}</h2>
-            <p className={styles.heroDescription}>{content.hero.description}</p>
-            <div className={styles.heroActions}>
-              <a className={styles.primaryButton} href={formTarget}>
-                {content.hero.primaryCta} <ArrowRight size={17} />
-              </a>
-              <a className={styles.phoneLink} href={content.phone.href}>
-                <Phone size={16} /> {content.hero.secondaryCta}
-              </a>
-            </div>
-            <div className={styles.heroProof} aria-label="What One Window can help with">
-              {content.hero.proofPoints.map((point) => (
-                <span key={point}><CheckCircle2 size={16} />{point}</span>
-              ))}
-            </div>
-          </div>
-          <div className={styles.countryMedia}>
-            <Image
-              alt={content.hero.imageAlt}
-              fill
-              priority
-              sizes="(max-width: 980px) calc(100vw - 32px), 560px"
-              src={content.hero.image}
-              unoptimized
-            />
-            <div className={styles.countryBadge}>
-              <span>One clear plan</span>
-              <strong>Shortlist · Applications · Visa</strong>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* SECTION NAVIGATION: Labels and destinations are editable in content.ts. */}
-      <SectionJumpNav activeSection={activeSection} ariaLabel="UK study guide sections" items={content.navigation} />
+      <SectionJumpNav activeSection={activeSection} ariaLabel={`${page.countryName} study guide sections`} items={content.navigation} />
 
       {/* OVERVIEW */}
       <section className={styles.section} id="overview">
         <div className={styles.container}>
-          <div className={styles.introGrid}>
-            <SectionHeading
-              eyebrow="Why the UK"
-              title="Room to explore. Structure to move forward."
-              copy="The UK offers research universities, specialist schools and focused degrees across diverse student cities. Choose courses by academic fit, total cost and the support available for your goals."
+          <div className={styles.overviewLead}>
+            <Image
+              alt={content.hero.imageAlt}
+              fill
+              sizes="(max-width: 980px) calc(100vw - 32px), 1200px"
+              src={content.hero.image}
+              unoptimized
             />
-            <div className={styles.introStatement}>
-              <strong>One Window helps you turn a large set of options into a focused shortlist based on evidence.</strong>
-              <a href={formTarget}>Discuss your profile <ArrowRight size={16} /></a>
+            <div className={styles.overviewLeadShade} />
+            <div className={styles.overviewLeadCopy}>
+              <h2>{page.overview.title}</h2>
+              <p>{page.overview.text}</p>
             </div>
           </div>
           <div className={styles.highlightGrid}>
@@ -192,25 +184,27 @@ export function UkLandingPage({ formPlacement = "top" }: { formPlacement?: "top"
       <section className={`${styles.section} ${styles.softSection}`} id="universities">
         <div className={styles.container}>
           <SectionHeading
-            eyebrow="Universities & courses"
-            title="Find the kind of institution where you can do your best work."
+            title={page.universitiesTitle}
             copy={content.universities.intro}
           />
           <div className={styles.universityLayout}>
-            <div className={styles.typeGrid}>
+            <details className={styles.contentDropdown}>
+            <summary>Explore university types <span aria-hidden="true" /></summary>
+              <div className={styles.typeGrid}>
               {content.universities.types.map(([title, text]) => (
                 <article key={title}>
                   <h3>{title}</h3>
                   <p>{text}</p>
                 </article>
               ))}
-            </div>
+              </div>
+            </details>
             <aside className={styles.fieldPanel}>
               <span>Popular fields to explore</span>
               <div>
                 {content.universities.fields.map((field) => <i key={field}>{field}</i>)}
               </div>
-              <a href={formTarget}>Find universities that fit your goals <ArrowRight size={16} /></a>
+            <a href={formTarget}>Find Universities That Match My Profile <ArrowRight size={16} /></a>
             </aside>
           </div>
         </div>
@@ -220,11 +214,12 @@ export function UkLandingPage({ formPlacement = "top" }: { formPlacement?: "top"
       <section className={styles.section} id="eligibility">
         <div className={styles.container}>
           <SectionHeading
-            eyebrow="Eligibility"
-            title="Requirements vary by programme. Prepare the common building blocks early."
-            copy="Always verify the official international admissions page for each programme. Test policies, score expectations and document formats can change by university and intake."
+            title={page.eligibility.title}
+            copy={page.eligibility.copy}
           />
-          <div className={styles.eligibilityGrid}>
+          <details className={styles.contentDropdown}>
+            <summary>View eligibility requirements <span aria-hidden="true" /></summary>
+            <div className={styles.eligibilityGrid}>
             {content.eligibility.map(([title, text], index) => (
               <article key={title}>
                 <span>{String(index + 1).padStart(2, "0")}</span>
@@ -232,7 +227,8 @@ export function UkLandingPage({ formPlacement = "top" }: { formPlacement?: "top"
                 <p>{text}</p>
               </article>
             ))}
-          </div>
+            </div>
+          </details>
           <aside className={styles.conversionBand}>
             <div>
               <span>{content.eligibilityCta.eyebrow}</span>
@@ -249,18 +245,20 @@ export function UkLandingPage({ formPlacement = "top" }: { formPlacement?: "top"
       <section className={`${styles.section} ${styles.navySection}`} id="admissions">
         <div className={styles.container}>
           <SectionHeading
-            eyebrow="Application process"
-            title="A clear sequence makes a complex application manageable."
-            copy="Start early, work backwards from each deadline and keep one reliable record of requirements, documents and decisions."
+            title={page.applications.title}
+            copy={page.applications.copy}
           />
-          <div className={styles.timeline}>
-            {content.admissions.map(([number, title, text]) => (
-              <article key={number}>
-                <span>{number}</span>
-                <div><h3>{title}</h3><p>{text}</p></div>
-              </article>
-            ))}
-          </div>
+          <details className={styles.contentDropdown}>
+            <summary>View the application process <span aria-hidden="true" /></summary>
+            <div className={styles.timeline}>
+              {content.admissions.map(([number, title, text]) => (
+                <article key={number}>
+                  <span>{number}</span>
+                  <div><h3>{title}</h3><p>{text}</p></div>
+                </article>
+              ))}
+            </div>
+          </details>
           <a className={styles.lightButton} href={formTarget}>
             Get help with your applications <ArrowRight size={17} />
           </a>
@@ -271,11 +269,10 @@ export function UkLandingPage({ formPlacement = "top" }: { formPlacement?: "top"
       <section className={styles.section} id="cost">
         <div className={styles.container}>
           <SectionHeading
-            eyebrow="Cost of study"
-            title="Plan the full cost of attendance, not only tuition."
-            copy="These figures are planning references, not quotes. Your actual budget depends on institution, programme, location, housing and lifestyle. Use every university’s published cost of attendance before making a decision."
+            title={page.cost.title}
+            copy={page.cost.copy}
           />
-          <div className={styles.costTable} role="table" aria-label="UK study cost planning reference">
+          <div className={styles.costTable} role="table" aria-label={`${page.countryName} study cost planning reference`}>
             {content.costs.map(([item, figure, note]) => (
               <div role="row" key={item}>
                 <strong role="cell">{item}</strong>
@@ -286,8 +283,8 @@ export function UkLandingPage({ formPlacement = "top" }: { formPlacement?: "top"
           </div>
           <div className={styles.sourceNote}>
             <CircleDollarSign size={20} />
-            <p>These are planning estimates. Check each university’s current international fees and the official visa maintenance requirement before deciding.</p>
-            <a href={content.sources[1][1]} target="_blank" rel="noreferrer">Check official visa costs <ArrowRight size={14} /></a>
+            <p>{page.cost.note}</p>
+            <a href={sourceHref(page.cost.link)} target="_blank" rel="noreferrer">{page.cost.link.label} <ArrowRight size={14} /></a>
           </div>
         </div>
       </section>
@@ -296,15 +293,32 @@ export function UkLandingPage({ formPlacement = "top" }: { formPlacement?: "top"
       <section className={`${styles.section} ${styles.softSection}`} id="scholarships">
         <div className={styles.container}>
           <SectionHeading
-            eyebrow="Scholarships & aid"
-            title="Build funding research into your shortlist from the start."
-            copy="Funding is competitive and often partial. Admission and financial aid requirements may have different documents and deadlines."
+            title={page.scholarships.title}
+            copy={page.scholarships.copy}
           />
-          <div className={styles.scholarshipGrid}>
-            {content.scholarships.map(([title, text]) => (
-              <article key={title}><h3>{title}</h3><p>{text}</p></article>
-            ))}
-          </div>
+          <details className={styles.contentDropdown}>
+            <summary>Explore funding options <span aria-hidden="true" className={styles.contentDropdownToggle} /></summary>
+            <div className={styles.scholarshipAdaptiveWrap}>
+              <AdaptiveContentGrid
+                items={content.scholarships.map(([title, text]) => ({ id: title, title, text }))}
+                rowSplits={content.scholarships.map(() => 1)}
+                contentDriven
+                renderItem={({ title, text }) => (
+                  <details className={styles.scholarshipCard}>
+                    <summary><span>{title}</span><b aria-hidden="true" /></summary>
+                    <div className={styles.scholarshipBody}>
+                      <div className={styles.scholarshipText}>{renderScholarshipText(text)}</div>
+                      {page.scholarships.guide ? (
+                        <Link className={styles.scholarshipArticleLink} href={page.scholarships.guide.href}>
+                          {page.scholarships.guide.label} <ArrowRight size={15} />
+                        </Link>
+                      ) : null}
+                    </div>
+                  </details>
+                )}
+              />
+            </div>
+          </details>
           <a className={styles.inlineCta} href={formTarget}>Explore scholarship opportunities <ArrowRight size={16} /></a>
         </div>
       </section>
@@ -315,22 +329,21 @@ export function UkLandingPage({ formPlacement = "top" }: { formPlacement?: "top"
           <div className={styles.visaLayout}>
             <div>
               <SectionHeading
-                eyebrow="Student visa"
-                title="Your Student visa application starts with a confirmed offer and CAS."
-                copy="Visa rules, fees and processing times can change. Check the UK government guidance and your university’s international student team before applying."
+                title={page.visa.title}
+                copy={page.visa.copy}
               />
               <ol className={styles.visaSteps}>
                 {content.visaSteps.map((step) => <li key={step}>{step}</li>)}
               </ol>
-              <a className={styles.officialLink} href={content.sources[1][1]} target="_blank" rel="noreferrer">
-                Check official student visa guidance <ArrowRight size={15} />
+              <a className={styles.officialLink} href={sourceHref(page.visa.link)} target="_blank" rel="noreferrer">
+                {page.visa.link.label} <ArrowRight size={15} />
               </a>
             </div>
             <aside className={styles.visaCard}>
               <ShieldCheck size={30} />
-              <span>Current official reference</span>
-              <strong>Check the current Student visa fee and health surcharge.</strong>
-              <p>Confirm the latest amounts and financial evidence rules on GOV.UK before you submit your application.</p>
+              <span>{page.visa.card.label}</span>
+              <strong>{page.visa.card.title}</strong>
+              <p>{page.visa.card.text}</p>
             </aside>
           </div>
         </div>
@@ -338,7 +351,7 @@ export function UkLandingPage({ formPlacement = "top" }: { formPlacement?: "top"
 
       <section className={`${styles.section} ${styles.intakeSection}`} id="intakes">
         <div className={styles.container}>
-          <SectionHeading eyebrow="Intakes & deadlines" title="Choose the intake that matches your preparation, not only the calendar." />
+          <SectionHeading title={page.intakesTitle} />
           <div className={styles.intakeGrid}>
             {content.intakes.map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}
           </div>
@@ -358,7 +371,7 @@ export function UkLandingPage({ formPlacement = "top" }: { formPlacement?: "top"
             />
           </div>
           <div>
-            <SectionHeading eyebrow="Student life" title="Plan for the experience around the classroom, too." />
+            <SectionHeading title={page.lifeTitle} />
             <div className={styles.lifeList}>
               {content.life.items.map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}
             </div>
@@ -370,31 +383,43 @@ export function UkLandingPage({ formPlacement = "top" }: { formPlacement?: "top"
       <section className={`${styles.section} ${styles.careerSection}`} id="careers">
         <div className={styles.container}>
           <SectionHeading
-            eyebrow="Career opportunities"
-            title="Understand work options before you make a study decision."
-            copy="Student work limits, placements and post study routes depend on your course and immigration status. Check current rules with your university before accepting a role."
+            title={page.careers.title}
+            copy={page.careers.copy}
           />
           <div className={styles.careerGrid}>
             {content.careers.map(([title, text]) => <article key={title}><BriefcaseBusiness size={21} /><h3>{title}</h3><p>{text}</p></article>)}
           </div>
-          <a className={styles.officialLink} href={content.sources[1][1]} target="_blank" rel="noreferrer">Read official UK Student visa guidance <ArrowRight size={15} /></a>
+          {page.careers.link ? (
+            <a className={styles.officialLink} href={sourceHref(page.careers.link)} target="_blank" rel="noreferrer">{page.careers.link.label} <ArrowRight size={15} /></a>
+          ) : null}
         </div>
       </section>
 
       {/* FAQ */}
       <section className={styles.section} id="faqs">
         <div className={`${styles.container} ${styles.faqLayout}`}>
-          <SectionHeading eyebrow="FAQs" title="Questions students and families ask before applying." />
+          <SectionHeading title={page.faqTitle} />
           <div className={styles.faqs}>
             {content.faqs.map(([question, answer]) => (
-              <details key={question}><summary>{question}<span>+</span></summary><p>{answer}</p></details>
+              <details key={question}><summary>{question}<span aria-hidden="true" /></summary><p>{answer}</p></details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={`${styles.section} ${styles.softSection}`} aria-labelledby={`${code}-sources-title`}>
+        <div className={styles.container}>
+          <SectionHeading id={`${code}-sources-title`} title="Official and supporting sources" />
+          <div className={styles.sourceLinks}>
+            {content.sources.map(([label, href]) => (
+              <a href={href} key={href} target="_blank" rel="noreferrer">{label}<ArrowRight size={15} /></a>
             ))}
           </div>
         </div>
       </section>
 
       {/* CONSULTATION CTA */}
-      <section className={styles.consultation} id="uk-consultation">
+      <section className={styles.consultation} id={`${code}-consultation`}>
         <div className={`${styles.container} ${styles.consultationGrid} ${formPlacement === "top" ? styles.singleColumn : ""}`}>
           <div>
             <h2>{content.finalCta.title}</h2>
@@ -406,15 +431,15 @@ export function UkLandingPage({ formPlacement = "top" }: { formPlacement?: "top"
             </ul>
             <a className={styles.callCard} href={content.phone.href}><Phone size={20} /><span>Prefer to speak now?<strong>{content.phone.display}</strong></span></a>
           </div>
-          {formPlacement === "bottom" ? <div className={styles.consultationForm} id="uk-enquiry-form">
-            <h3>Tell us about your study plans</h3>
-            <ZohoContactForm country="UK" />
+          {formPlacement === "bottom" ? <div className={styles.consultationForm} id={`${code}-enquiry-form`}>
+            <h3>{page.formTitle}</h3>
+            <ZohoContactForm country={page.countryName} />
           </div> : null}
         </div>
       </section>
 
       <Footer />
-      {showMobileBar ? <aside className={styles.mobileConversionBar} aria-label="UK counselling actions">
+      {showMobileBar ? <aside className={styles.mobileConversionBar} aria-label={`${page.countryName} counselling actions`}>
         <a href={content.phone.href}><Phone size={17} /> Call</a>
         <a href={formTarget}>{content.mobileCta} <ArrowRight size={16} /></a>
       </aside> : null}

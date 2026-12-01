@@ -1,7 +1,8 @@
-import { UkLandingPage } from "../../landingpage/uk/landing-page-uk";
+import { CountryLanding } from "../../landingpage/country-landing";
+import { ukLandingContent } from "../../countries-content/uk-landing";
 
 export default function UkPage() {
-  return <UkLandingPage formPlacement="bottom" />;
+  return <CountryLanding code="uk" content={ukLandingContent} formPlacement="bottom" />;
 }
 
 export const metadata = {

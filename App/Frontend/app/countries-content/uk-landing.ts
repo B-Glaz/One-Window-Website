@@ -1,3 +1,5 @@
+import type { LandingContent } from "./landing-types";
+
 export const ukLandingContent = {
   // SHARED CONTACT
   phone: { display: "9154 89 89 44", href: "tel:+919154898944" },
@@ -162,4 +164,59 @@ export const ukLandingContent = {
     ["UCAS: Undergraduate applications", "https://www.ucas.com/undergraduate/applying-university"],
     ["UKCISA: Immigration and working advice", "https://www.ukcisa.org.uk/"],
   ],
-} as const;
+  // PAGE HEADINGS AND NOTES (around the lists above)
+  page: {
+    universitiesTitle: "Find the kind of institution where you can do your best work.",
+    eligibility: {
+      title: "Requirements vary by programme. Prepare the common building blocks early.",
+      copy: "Always verify the official international admissions page for each programme. Test policies, score expectations and document formats can change by university and intake.",
+    },
+    applications: {
+      title: "A clear sequence makes a complex application manageable.",
+      copy: "Start early, work backwards from each deadline and keep one reliable record of requirements, documents and decisions.",
+    },
+    scholarships: {
+      title: "Build funding research into your shortlist from the start.",
+      copy: "Funding is competitive and often partial. Admission and financial aid requirements may have different documents and deadlines.",
+    },
+    intakesTitle: "Choose the intake that matches your preparation, not only the calendar.",
+    lifeTitle: "Plan for the experience around the classroom, too.",
+    faqTitle: "Questions students and families ask before applying.",
+    formTitle: "Tell us about your study plans",
+    countryName: "UK",
+    overview: {
+      title: "Room to explore. Structure to move forward.",
+      text: "The UK offers research universities, specialist schools and focused degrees across diverse student cities. Choose courses by academic fit, total cost and the support available for your goals.",
+    },
+    cost: {
+      title: "Plan the full cost of attendance, not only tuition.",
+      copy: "These figures are planning references, not quotes. Your actual budget depends on institution, programme, location, housing and lifestyle. Use every university’s published cost of attendance before making a decision.",
+      note: "These are planning estimates. Check each university’s current international fees and the official visa maintenance requirement before deciding.",
+      link: {
+        label: "Check official visa costs",
+        source: 1,
+      },
+    },
+    visa: {
+      title: "Your Student visa application starts with a confirmed offer and CAS.",
+      copy: "Visa rules, fees and processing times can change. Check the UK government guidance and your university’s international student team before applying.",
+      link: {
+        label: "Check official student visa guidance",
+        source: 1,
+      },
+      card: {
+        label: "Current official reference",
+        title: "Check the current Student visa fee and health surcharge.",
+        text: "Confirm the latest amounts and financial evidence rules on GOV.UK before you submit your application.",
+      },
+    },
+    careers: {
+      title: "Understand work options before you make a study decision.",
+      copy: "Student work limits, placements and post study routes depend on your course and immigration status. Check current rules with your university before accepting a role.",
+      link: {
+        label: "Read official UK Student visa guidance",
+        source: 1,
+      },
+    },
+  },
+} as const satisfies LandingContent;

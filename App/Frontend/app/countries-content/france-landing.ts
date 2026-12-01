@@ -1,4 +1,6 @@
-export const usaLandingContent = {
+import type { LandingContent } from "./landing-types";
+
+export const franceLandingContent = {
   // SHARED CONTACT
   phone: {
     display: "9154 89 89 44",
@@ -168,5 +170,59 @@ export const usaLandingContent = {
     ["U.S. Department of State: student visas", "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html"],
     ["DHS Study in the States: practical training", "https://studyinthestates.dhs.gov/students/training-opportunities-in-the-united-states"],
   ],
-} as const;
-
+  // PAGE HEADINGS AND NOTES (around the lists above)
+  page: {
+    universitiesTitle: "Find the kind of institution where you can do your best work.",
+    eligibility: {
+      title: "Requirements vary by programme. Prepare the common building blocks early.",
+      copy: "Always verify the official international admissions page for each programme. Test policies, score expectations and document formats can change by university and intake.",
+    },
+    applications: {
+      title: "A clear sequence makes a complex application manageable.",
+      copy: "Start early, work backwards from each deadline and keep one reliable record of requirements, documents and decisions.",
+    },
+    scholarships: {
+      title: "Build funding research into your shortlist from the start.",
+      copy: "Funding is competitive and often partial. Admission and financial aid requirements may have different documents and deadlines.",
+    },
+    intakesTitle: "Choose the intake that matches your preparation, not only the calendar.",
+    lifeTitle: "Plan for the experience around the classroom, too.",
+    faqTitle: "Questions students and families ask before applying.",
+    formTitle: "Tell us about your study plans",
+    countryName: "France",
+    overview: {
+      title: "Room to explore. Structure to move forward.",
+      text: "The U.S. system offers a wide range of institutions and study formats. The opportunity is valuable, but only when your choices are grounded in fit, cost and a realistic admissions plan.",
+    },
+    cost: {
+      title: "Plan the full cost of attendance, not only tuition.",
+      copy: "These figures are planning references, not quotes. Your actual budget depends on institution, programme, location, housing and lifestyle. Use every university’s published cost of attendance before making a decision.",
+      note: "NCES averages describe U.S. institutions broadly. International tuition and individual university budgets can differ significantly.",
+      link: {
+        label: "View NCES source",
+        source: 2,
+      },
+    },
+    visa: {
+      title: "The F-1 process starts after an eligible university admits you.",
+      copy: "Requirements, fees and appointment availability can change. Follow the U.S. Department of State, your embassy or consulate, SEVP and your university’s Designated School Official.",
+      link: {
+        label: "Check official student visa guidance",
+        source: 3,
+      },
+      card: {
+        label: "Current official reference",
+        title: "The listed F/M visa application fee is US$185.",
+        text: "Verify the current visa and SEVIS fees before paying. A visa does not guarantee admission at the port of entry.",
+      },
+    },
+    careers: {
+      title: "Understand practical training as regulated authorisation, not a job promise.",
+      copy: "Internships and training after graduation depend on your status, programme, timing and authorisation. Speak with the university DSO before accepting work or training.",
+      link: {
+        label: "Read DHS practical training guidance",
+        source: 4,
+      },
+    },
+  },
+} as const satisfies LandingContent;

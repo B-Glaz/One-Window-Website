@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { UkLandingPage } from "./landing-page-uk";
+import { CountryLanding } from "../country-landing";
+import { ukLandingContent } from "../../countries-content/uk-landing";
 
 export const metadata: Metadata = {
   title: "Study in UK for Indian Students | One Window",
@@ -14,5 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function UkLandingRoute() {
-  return <UkLandingPage />;
+  return <CountryLanding code="uk" content={ukLandingContent} />;
 }
