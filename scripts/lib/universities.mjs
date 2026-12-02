@@ -10,7 +10,7 @@ export const COUNTRIES = {
   ireland: { names: ["ireland", "republic of ireland"], lat: [51.3, 55.5], lng: [-10.7, -5.9] },
   germany: { names: ["germany"], lat: [47.2, 55.1], lng: [5.8, 15.1] },
   france: { names: ["france"], lat: [41.3, 51.2], lng: [-5.2, 9.7] },
-  netherlands: { names: ["netherlands", "the netherlands", "holland"], lat: [50.7, 53.6], lng: [3.3, 7.3] },
+  netherlands: { names: ["netherlands", "netherland", "the netherlands", "holland"], lat: [50.7, 53.6], lng: [3.3, 7.3] },
   italy: { names: ["italy"], lat: [36.6, 47.1], lng: [6.6, 18.6] },
   spain: { names: ["spain"], lat: [27.6, 43.9], lng: [-18.2, 4.4] },
   switzerland: { names: ["switzerland"], lat: [45.8, 47.9], lng: [5.9, 10.5] },

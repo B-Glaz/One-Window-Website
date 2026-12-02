@@ -27,7 +27,7 @@ const HOME = { x: homeX, y: homeY };
 type View = { x: number; y: number; z: number };
 /** A name tag: anchored at the campus (map units), offset in pixels so tags never overlap. */
 type Label = { slug: string; name: string; logo: string; x: number; y: number; dx: number; dy: number; w: number; side: "left" | "right" };
-const { width: W, height: H, outlines } = mapData as { width: number; height: number; outlines: Record<string, string> };
+const { width: W, height: H, outlines, dots: DOTS } = mapData as { width: number; height: number; outlines: Record<string, string>; dots: string };
 
 /** Nearby pins merge into one numbered dot on the main map, so cities never pile up. */
 function cluster(pins: Pin[]) {
@@ -126,6 +126,8 @@ export function UniversityMap() {
   const [seen, setSeen] = useState(false);
   const [labels, setLabels] = useState<Label[]>([]);
   const stage = useRef<HTMLDivElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
+  const lastTouch = useRef(0);
   const lens = useRef<HTMLDivElement>(null);
   const target = useRef<View>({ x: W / 2, y: H / 2, z: BROWSE_ZOOM });
   const current = useRef<View>({ x: W / 2, y: H / 2, z: BROWSE_ZOOM });
@@ -190,7 +192,28 @@ export function UniversityMap() {
     setLabels(placeLabels(list, view, size, scale));
     setActive(country);
     setLensOn(true);
+    // On phones, slide the wide map so this country sits in the middle of the screen.
+    const vp = viewport.current;
+    if (vp && vp.scrollWidth > vp.clientWidth + 1) {
+      vp.scrollTo({ left: Math.max(0, lensAt.current.x * scale - vp.clientWidth / 2), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
   };
+
+  // Phones have no cursor: while nobody is touching the map, the lens tours the countries by itself.
+  useEffect(() => {
+    if (!seen || !matchMedia("(hover: none)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let index = 0;
+    const id = window.setInterval(() => {
+      if (Date.now() - lastTouch.current < 6000 || document.hidden) return; // paused just after a touch
+      const box = viewport.current?.getBoundingClientRect();
+      if (!box || box.bottom < 0 || box.top > innerHeight) return; // only while on screen
+      showCountry(countries[index % countries.length]);
+      index += 1;
+    }, 3200);
+    return () => window.clearInterval(id);
+    // showCountry reads only refs and stable data
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seen, countries]);
 
   // Mouse: the glass follows the cursor, and every university inside it is named. No need to aim at a country.
   const visibleKey = useRef("");
@@ -219,7 +242,7 @@ export function UniversityMap() {
   const layer = (magnified: boolean) => (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={styles.dots} src="/maps/world-dots.svg" alt="" draggable={false} />
+      <img className={styles.dots} src={DOTS} alt="" draggable={false} />
       <svg className={styles.svg} viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
         {countries.map((c) => (
           <path key={c} d={outlines[c]} data-country={magnified ? undefined : c} className={styles.country} data-active={active === c || undefined} />
@@ -263,11 +286,13 @@ export function UniversityMap() {
   return (
     <div className={styles.wrap}>
       <div className={styles.heading}>
-        <h3 aria-label={`From Hyderabad to ${total} universities across ${countryCount} countries`}>
-          From Hyderabad to <span>{shownTotal}</span> universities across <span>{shownCountries}</span> countries
+        <h3 aria-label={`From One Window to ${total} universities across ${countryCount} countries`}>
+          From One Window to <span>{shownTotal}</span> universities across <span>{shownCountries}</span> countries
         </h3>
         <p>Move over the map to see where our students have been admitted.</p>
       </div>
+      {/* On phones the map is wider than the screen: swipe it, or let the lens tour the countries. */}
+      <div ref={viewport} className={styles.viewport}>
       <div
         ref={stage}
         className={styles.stage}
@@ -280,6 +305,9 @@ export function UniversityMap() {
           setLensOn(false);
           setActive(null);
           setLabels([]);
+        }}
+        onPointerDown={(e) => {
+          if (e.pointerType !== "mouse") lastTouch.current = Date.now();
         }}
         onClick={(e) => {
           const country = (e.target as Element).closest<SVGElement>("[data-country]")?.dataset.country;
@@ -316,6 +344,7 @@ export function UniversityMap() {
             </span>
           ) : null}
         </div>
+      </div>
       </div>
 
       {/* Keyboard access: invisible until focused; tabbing moves the lens from country to country. */}

@@ -3,6 +3,7 @@
 //   app/lib/content/generated/world-map.json    projection + outlines of our countries
 // Pins use project() from app/lib/map-projection.ts, the same maths as the dots, so they line up exactly.
 // Usage: node scripts/build-world-map.mjs   (runs inside scripts/build-content.mjs)
+import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { feature } from "topojson-client";
@@ -68,5 +69,7 @@ const outlines = Object.fromEntries(
   }),
 );
 
-writeFileSync("App/Frontend/app/lib/content/generated/world-map.json", JSON.stringify({ ...MAP, outlines }));
+// A version stamp so browsers never keep an old dots image that no longer matches the map.
+const version = createHash("sha1").update(svg).digest("hex").slice(0, 10);
+writeFileSync("App/Frontend/app/lib/content/generated/world-map.json", JSON.stringify({ ...MAP, outlines, dots: `/maps/world-dots.svg?v=${version}` }));
 console.log(`[map] ${dots.length} land dots, ${Object.keys(outlines).length} country outlines`);

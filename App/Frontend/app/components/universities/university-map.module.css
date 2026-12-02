@@ -202,3 +202,22 @@
 .heading p { margin: 0; color: var(--muted); }
 :global(html[data-theme="dark"]) .heading h3 { color: #eef4f6; }
 :global(html[data-theme="dark"]) .heading h3 span { color: var(--sky); }
+
+
+/* Phones: the map is wider than the screen and swipes sideways; the lens tours it. */
+.viewport { position: relative; border-radius: var(--radius-frame); }
+@media (max-width: 720px) {
+  .viewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-radius: var(--radius-panel);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .viewport::-webkit-scrollbar { display: none; }
+  .viewport .stage { width: 230%; max-width: none; border-radius: 0; }
+  .lens { --size: min(46vw, 190px); }
+  .label { font-size: 9px; height: 20px; }
+  .labelLogo { width: 22px; height: 15px; }
+}

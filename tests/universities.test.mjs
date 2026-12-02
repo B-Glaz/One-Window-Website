@@ -67,3 +67,8 @@ test("no university is listed twice", () => {
   const ids = readdirSync(dir).filter((f) => f.endsWith(".yaml")).map((f) => readFileSync(`${dir}/${f}`, "utf8").match(/^wikidata:\s*"(.*)"$/m)?.[1]).filter(Boolean);
   assert.equal(new Set(ids).size, ids.length);
 });
+
+test("the same name in two countries stays two campuses", () => {
+  const src = readFileSync("scripts/add-universities.mjs", "utf8");
+  assert.match(src, /nameKey\(u\.name\) === key && u\.country === country/);
+});
