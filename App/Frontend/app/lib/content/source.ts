@@ -142,3 +142,31 @@ export async function readCountryGuides(): Promise<CountryGuide[]> {
     }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
+
+export type University = {
+  slug: string;
+  name: string;
+  country: string;
+  lat: number;
+  lng: number;
+  qsRank: number | null;
+  featured: boolean;
+  logo: string;
+};
+
+/** Every university on the map, best QS rank first (unranked last). */
+export async function readUniversities(): Promise<University[]> {
+  const entries = await reader.collections.universities.all();
+  return entries
+    .map(({ slug, entry }) => ({
+      slug,
+      name: entry.name,
+      country: entry.country,
+      lat: entry.lat,
+      lng: entry.lng,
+      qsRank: entry.qsRank ?? null,
+      featured: entry.featured,
+      logo: entry.logo,
+    }))
+    .sort((a, b) => (a.qsRank ?? 9999) - (b.qsRank ?? 9999) || a.name.localeCompare(b.name));
+}

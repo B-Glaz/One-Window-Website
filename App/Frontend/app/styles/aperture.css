@@ -11,11 +11,14 @@ html:is(.aperture-nav, .aperture-theme)::view-transition-old(root) {
 }
 
 html:is(.aperture-nav, .aperture-theme)::view-transition-new(root) {
-  animation: aperture-open var(--dur-4) var(--ease-out-soft) both;
+  animation: aperture-open 420ms cubic-bezier(.16, 1, .3, 1) both;
 }
 
 /* Page changes travel a touch faster than the theme so navigation never feels slow. */
-html.aperture-nav::view-transition-new(root) { animation-duration: 560ms; }
+html.aperture-nav::view-transition-new(root) { animation-duration: 340ms; }
+
+/* The old page holds still underneath and is never re-painted. */
+html:is(.aperture-nav, .aperture-theme)::view-transition-group(root) { animation-duration: 0s; }
 
 @keyframes aperture-open {
   from {

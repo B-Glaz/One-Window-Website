@@ -10,9 +10,11 @@ import { PremiumTeaser } from "./components/premium-teaser";
 import { StudentTestimonials } from "./components/student-testimonials";
 import { getAllArticles } from "./lib/content/blog";
 import { getHomeContent } from "./lib/content/home";
+import { UniversityScroller } from "./components/universities/university-scroller";
+import { UniversityMap } from "./components/universities/university-map";
 export default async function Home() {
   const articles = (await getAllArticles()).slice(0, 3);
-  const { proof, universities, team, services, steps } = getHomeContent();
+  const { proof, team, services, steps } = getHomeContent();
   return (
     <main className="home-page">
       {/* Primary Navigation and Hero */}
@@ -58,17 +60,10 @@ export default async function Home() {
               <h3>Our students admitted to</h3>
               <p>A selection of universities represented across One Window student journeys.</p>
             </div>
-            <div className="university-logo-grid">
-              {universities.map(({ name, logo }) => (
-                <div className="university-logo-card" key={name}>
-                  <div className="university-logo-stage">
-                    <Image src={logo} alt={`${name} logo`} width={240} height={72} />
-                  </div>
-                  <span>{name}</span>
-                </div>
-              ))}
-            </div>
+            <UniversityScroller />
           </div>
+          {/* Full-width world map: hover a country to see its universities inside the lens. */}
+          <UniversityMap />
         </div>
       </section>
       {/* Consultant-led guidance */}

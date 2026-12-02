@@ -1,0 +1,88 @@
+/* University logos: one height, one calm colour, full colour on hover. */
+.logo {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 180px;
+  height: 72px;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: #fff;
+}
+.logo img {
+  max-width: 100%;
+  max-height: 48px;
+  object-fit: contain;
+  /* Calm but readable: grey tones with extra contrast so thin wordmarks stay visible. */
+  filter: grayscale(1) contrast(1.15);
+  /* Logos sit on a white background in their file: "multiply" makes that white vanish into the tile. */
+  mix-blend-mode: multiply;
+  transition: filter var(--dur-3) var(--ease-out-soft), opacity var(--dur-3);
+}
+.logo:hover img, .tile:hover .logo img { filter: none; opacity: 1; }
+.wordmark {
+  color: var(--navy);
+  font: 650 13px/1.2 var(--font-display);
+  letter-spacing: -.01em;
+  text-align: center;
+  text-wrap: balance;
+  opacity: .82;
+}
+
+/* Scroller */
+.scroller {
+  display: grid;
+  gap: 14px;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.row { overflow: hidden; }
+.track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  animation: drift calc(var(--count) * 4.5s) linear infinite;
+  will-change: transform;
+}
+.row[data-direction="right"] .track { animation-direction: reverse; }
+.scroller:hover .track { animation-play-state: paused; }
+@keyframes drift { to { transform: translateX(calc(-50% - 7px)); } }
+
+.srList { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .scroller { mask-image: none; }
+  .row + .row { display: none; }
+  .track { flex-wrap: wrap; justify-content: center; width: auto; animation: none; }
+  .track > :nth-child(n + 16) { display: none; }
+}
+@media (max-width: 640px) {
+  .logo { width: 140px; height: 60px; padding: 8px 12px; }
+  .logo img { max-height: 36px; }
+}
+
+/* Country page list */
+.countryList { display: grid; gap: 16px; }
+.countryLead { margin: 0; color: var(--muted); font: 600 14px/1.3 var(--font-interface); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.tile {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: #fff;
+  text-align: center;
+  transition: transform var(--dur-3) var(--ease-spring), box-shadow var(--dur-3);
+}
+.tile:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+/* Logo box sits 14px inside a 20px tile: concentric rule gives 20 - 14 = 6 → floor 10 (half of 20). */
+.tile .logo { width: 100%; border: 0; border-radius: calc(var(--radius-panel) / 2); background: color-mix(in srgb, var(--pale) 60%, #fff); }
+.tile > span:last-child { color: var(--navy); font: 600 13.5px/1.35 var(--font-interface); }
+
+:global(html[data-theme="dark"]) .logo { border-color: var(--dark-border, rgba(146, 211, 255, .22)); background: #f4f8fd; }
+:global(html[data-theme="dark"]) .tile { border-color: var(--dark-border, rgba(146, 211, 255, .22)); background: var(--dark-surface, #0a2142); }
+:global(html[data-theme="dark"]) .tile > span:last-child, :global(html[data-theme="dark"]) .wordmark { color: #eef4f6; }
+:global(html[data-theme="dark"]) .tile .wordmark { color: var(--navy); }

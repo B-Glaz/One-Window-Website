@@ -1,0 +1,11 @@
+name: "Duke University"
+country: "usa"
+lat: 36.00111
+lng: -78.93889
+wikidata: "Q168751"
+qsRank: 70
+featured: false
+logo: "/university-logos/trimmed/duke-university.png"
+logoOriginal: "/university-logos/duke-university.svg"
+logoSource: "https://upload.wikimedia.org/wikipedia/commons/e/e6/Duke_University_logo.svg"
+brandPage: "https://brand.duke.edu/logos/"

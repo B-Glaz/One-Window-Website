@@ -13,6 +13,8 @@ import { Navigation } from "../components/navigation";
 import { SectionJumpNav } from "../components/section-jump-nav";
 import { ZohoContactForm } from "../components/zoho-contact-form";
 import { allCountryLinks, countryLinks } from "../navigation/config";
+import { CountryUniversities } from "../components/universities/country-universities";
+import { getUniversitiesIn } from "../lib/content/universities";
 import type { CountryGuide, Fact, GuideItem, GuideSection, Part, RichText } from "../lib/content/countries";
 import landing from "../landingpage/country-landing.module.css";
 import g from "./country-guide.module.css";
@@ -302,6 +304,15 @@ export function CountryGuidePage({ guide }: { guide: CountryGuide }) {
           </section>
         );
       })}
+
+      {/* Universities our students were admitted to here (from the shared university list). */}
+      {getUniversitiesIn(guide.slug).length ? (
+        <section className={landing.section} aria-label={`Universities in ${guide.name}`}>
+          <div className={landing.container}>
+            <CountryUniversities country={guide.slug} countryName={guide.name} />
+          </div>
+        </section>
+      ) : null}
 
       {references.map((section) => (
         <section key={section.id} className={`${landing.section} ${landing.softSection}`} aria-labelledby={`${section.id}-title`}>
