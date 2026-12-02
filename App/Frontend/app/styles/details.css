@@ -73,3 +73,31 @@ html[data-nav-hidden] .site-header { transform: translateY(calc(-100% - 16px)); 
   :where(h2, h3) { break-after: avoid; }
   :where(p, li) { orphans: 3; widows: 3; }
 }
+
+/* Navigation call-to-action: one line, text centred, at every width. */
+.site-header .nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  line-height: 1;
+  white-space: nowrap;
+}
+@media (min-width: 1101px) {
+  .site-header .nav-cta { padding: 0 18px; }
+}
+
+/* Video stories: a soft YouTube-red play button, so it reads as "watch" at a glance. */
+.testimonial-play {
+  background: rgba(255, 0, 0, .86) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 26px -10px rgba(204, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .25) !important;
+  backdrop-filter: none !important;
+}
+.testimonial-play svg { color: #fff; fill: #fff; }
+.testimonial-card:hover .testimonial-play,
+.testimonial-card:focus-visible .testimonial-play {
+  background: #ff0000 !important;
+  box-shadow: 0 14px 30px -10px rgba(204, 0, 0, .7), 0 0 0 6px rgba(255, 0, 0, .18) !important;
+}
+.testimonial-play { width: 58px !important; height: 42px !important; border-radius: 12px !important; }

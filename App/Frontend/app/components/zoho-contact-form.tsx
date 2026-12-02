@@ -6,12 +6,21 @@ import styles from "./zoho-contact-form.module.css";
 const formUrl =
   "https://forms.zohopublic.in/onewindow/form/OneWindowContactform/formperma/4n9nj4fNP6XVi5nF9cYdZsGOZeVLOOfwaSoIJ-tud2k";
 
-type ZohoContactFormProps = { country?: string; loading?: "eager" | "lazy" };
+type ZohoContactFormProps = {
+  country?: string;
+  loading?: "eager" | "lazy";
+  /** Another Zoho form (e.g. an event registration). Defaults to the main contact form. */
+  formUrl?: string;
+  /** Accessible name for the form, e.g. "NTU Coffee Chat | Hyderabad". */
+  title?: string;
+  /** Starting height before the form loads. */
+  height?: number;
+};
 
-export function ZohoContactForm({ country = "", loading = "lazy" }: ZohoContactFormProps) {
+export function ZohoContactForm({ country = "", loading = "lazy", formUrl: src = formUrl, title: label, height }: ZohoContactFormProps) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [loaded, setLoaded] = useState(false);
-  const title = country ? `One Window ${country} counselling form` : "One Window Contact form";
+  const title = label ?? (country ? `One Window ${country} counselling form` : "One Window Contact form");
 
   useEffect(() => {
     let referrer = window.location.href;
@@ -22,16 +31,16 @@ export function ZohoContactForm({ country = "", loading = "lazy" }: ZohoContactF
       referrer = referrer.slice(0, 1800);
     }
 
-    const iframeUrl = new URL(formUrl);
+    const iframeUrl = new URL(src);
     iframeUrl.searchParams.set("referrername", referrer);
 
     if (iframeRef.current && iframeRef.current.src !== iframeUrl.toString()) {
       iframeRef.current.src = iframeUrl.toString();
     }
-  }, []);
+  }, [src]);
 
   return (
-    <div className={`zoho-form-shell ${styles.shell}`} data-loaded={loaded || undefined}>
+    <div className={`zoho-form-shell ${styles.shell}`} data-loaded={loaded || undefined} style={height ? { height } : undefined}>
       <div className={styles.skeleton} aria-hidden="true">
         <span /><span /><span /><span /><span />
       </div>
@@ -41,7 +50,7 @@ export function ZohoContactForm({ country = "", loading = "lazy" }: ZohoContactF
         frameBorder="0"
         loading={loading}
         onLoad={() => setLoaded(true)}
-        src={formUrl}
+        src={src}
         title={title}
       />
     </div>

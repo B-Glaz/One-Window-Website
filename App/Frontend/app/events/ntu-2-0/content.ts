@@ -5,6 +5,12 @@ export const ntuEvent = {
   promise: "Ask NTU directly. Leave with a clearer next step.",
   location: "Hyderabad",
   capacity: "Limited seats",
+  // From the official NTU Coffee Chat poster (One Window marketing, December 2026).
+  stats: [
+    { value: "#12", label: "World" },
+    { value: "331K+", label: "Alumni" },
+    { value: "174+", label: "Countries" },
+  ],
   sessions: [
     { value: "2026-12-11", label: "Friday, 11 December" },
     { value: "2026-12-12", label: "Saturday, 12 December" },

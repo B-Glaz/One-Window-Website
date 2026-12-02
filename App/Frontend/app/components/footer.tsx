@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
 import { additionalServiceLinks } from "../navigation/config";
+import { CountryDirectoryLink } from "./country-directory-link";
 
 const handbookLinks = [
   ["Masters Hand Book", "https://onewindow.co/masters-handbook/"],
@@ -9,7 +10,7 @@ const handbookLinks = [
 ] as const;
 
 const quickLinks = [
-  ["Blog", "/blog"], ["Courses", "https://onewindow.co/major-and-degrees/"], ["Countries", "/countries"],
+  ["Blog", "/blog"], ["Courses", "https://onewindow.co/major-and-degrees/"], ["Countries", "#all-countries"],
   ["Premium Mentorship", "/premium"],
   ["For Schools", "https://onewindow.co/for-schools/"], ["Test Prep", "https://onewindow.co/test-prep/"], ["IELTS", "https://onewindow.co/ielts/"],
   ["Scholarship", "https://onewindow.co/scholarship/"], ["Student Recruitment", "https://onewindow.co/student-recruitment/"], ["Event", "https://onewindow.co/events/"],
@@ -38,7 +39,7 @@ const supportLinks = [
 ] as const;
 
 function FooterLinks({ links }: { links: readonly (readonly [string, string])[] }) {
-  return <>{links.map(([label, href]) => href.startsWith("/") ? <Link href={href} key={`${label}-${href}`}>{label}</Link> : <a href={href} key={`${label}-${href}`}>{label}</a>)}</>;
+  return <>{links.map(([label, href]) => href === "#all-countries" ? <CountryDirectoryLink key={label}>{label}</CountryDirectoryLink> : href.startsWith("/") ? <Link href={href} key={`${label}-${href}`}>{label}</Link> : <a href={href} key={`${label}-${href}`}>{label}</a>)}</>;
 }
 
 function SocialIcon({ name }: { name: "youtube" | "instagram" | "linkedin" | "x" | "facebook" }) {

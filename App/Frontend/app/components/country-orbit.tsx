@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { orbitSpinEvent } from "./easter-eggs";
+import { openCountryDirectory } from "./country-directory-link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 const countries = [
@@ -37,7 +38,7 @@ const countries = [
   {
     name: "All countries",
     image: "/monuments/monument-france.svg",
-    href: "/countries",
+    href: "/#destinations",
     accent: "aqua",
   },
 ];
@@ -198,7 +199,7 @@ export function CountryOrbit() {
                 key={country.name}
                 {...cardProps}
                 type="button"
-                onClick={() => window.dispatchEvent(new CustomEvent("ow:open-country-directory"))}
+                onClick={openCountryDirectory}
               >
                 {cardContent}
               </button>

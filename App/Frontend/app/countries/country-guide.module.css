@@ -273,3 +273,12 @@
 
 .single { display: grid; gap: 14px; }
 .single .subhead { margin: 0; }
+
+/* University logos next to university names in the guide text. */
+.uniLogo { flex: none; width: auto; max-width: 92px; height: 26px; object-fit: contain; mix-blend-mode: multiply; }
+.chips span { display: inline-flex; align-items: center; gap: 8px; }
+.chips .uniLogo { height: 20px; max-width: 64px; }
+.list li:has(.uniLogo) { grid-template-columns: 64px 1fr; align-items: center; }
+.list .uniLogo { max-width: 64px; }
+.factLabel { display: flex; align-items: center; gap: 10px; }
+.card > .uniLogo { height: 34px; max-width: 140px; justify-self: start; }

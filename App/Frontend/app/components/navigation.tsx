@@ -79,6 +79,16 @@ const mobileSections = [
 function MobileMenu() {
   const [open, setOpen] = useState(false);
   const [section, setSection] = useState<(typeof mobileSections)[number] | null>(null);
+  // "All countries" links elsewhere on the site open this menu on its Countries screen (phones only).
+  useEffect(() => {
+    const openCountries = () => {
+      if (!matchMedia("(max-width: 1100px)").matches) return;
+      setOpen(true);
+      setSection(mobileSections[1]);
+    };
+    window.addEventListener("ow:open-country-directory", openCountries);
+    return () => window.removeEventListener("ow:open-country-directory", openCountries);
+  }, []);
   const menu = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const back = useRef<HTMLButtonElement>(null);
@@ -264,7 +274,7 @@ export function Navigation({ disableThemeToggle = false, counsellingHref = "/#co
         <div className="nav-actions">
           <SearchButton />
           {!disableThemeToggle ? <ThemeToggle /> : null}
-          <Link className="nav-cta" href={counsellingHref}>Book a call</Link>
+          <Link className="nav-cta" href={counsellingHref}>Free consultation</Link>
         </div>
         <MobileMenu />
       </nav>

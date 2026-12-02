@@ -14,7 +14,7 @@ import { SectionJumpNav } from "../components/section-jump-nav";
 import { ZohoContactForm } from "../components/zoho-contact-form";
 import { allCountryLinks, countryLinks } from "../navigation/config";
 import { CountryUniversities } from "../components/universities/country-universities";
-import { getUniversitiesIn } from "../lib/content/universities";
+import { findUniversity, getUniversitiesIn } from "../lib/content/universities";
 import type { CountryGuide, Fact, GuideItem, GuideSection, Part, RichText } from "../lib/content/countries";
 import landing from "../landingpage/country-landing.module.css";
 import g from "./country-guide.module.css";
@@ -50,11 +50,28 @@ const shortLabels: Array<[RegExp, string]> = [
 const navLabel = (title: string) => shortLabels.find(([pattern]) => pattern.test(title))?.[1] ?? sentenceCase(title).replace(/\?$/, "");
 
 /** Short, parallel items read best as chips; longer ones as a list. */
+/** A university's small logo before its name, when the name is one of the universities on our map. */
+function UniLogo({ name }: { name: string }) {
+  const university = findUniversity(name);
+  if (!university?.logo) return null;
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className={g.uniLogo} src={university.logo} alt="" loading="lazy" decoding="async" />;
+}
+
 function ListBlock({ items }: { items: RichText[] }) {
   if (items.every((item) => item.text.length <= 48)) {
-    return <div className={g.chips}>{items.map((item) => <span key={item.text}><Rich value={item} /></span>)}</div>;
+    return <div className={g.chips}>{items.map((item) => <span key={item.text}><UniLogo name={item.text} /><Rich value={item} /></span>)}</div>;
   }
-  return <ul className={g.list}>{items.map((item) => <li key={item.text}><CheckCircle2 size={17} aria-hidden="true" /><span><Rich value={item} /></span></li>)}</ul>;
+  return (
+    <ul className={g.list}>
+      {items.map((item) => (
+        <li key={item.text}>
+          {findUniversity(item.text)?.logo ? <UniLogo name={item.text} /> : <CheckCircle2 size={17} aria-hidden="true" />}
+          <span><Rich value={item} /></span>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 function FactTable({ items, label }: { items: Fact[]; label: string }) {
@@ -62,7 +79,7 @@ function FactTable({ items, label }: { items: Fact[]; label: string }) {
     <div className={`${landing.costTable} ${g.facts}`} role="table" aria-label={label}>
       {items.map((fact) => (
         <div role="row" key={fact.label}>
-          <strong role="cell">{fact.label}</strong>
+          <strong role="cell" className={g.factLabel}><UniLogo name={fact.label} />{fact.label}</strong>
           <p role="cell"><Rich value={fact.value} /></p>
         </div>
       ))}
@@ -123,6 +140,7 @@ function Parts({ parts, formTarget, context }: { parts: Part[]; formTarget: stri
     <div className={compact ? g.cardGrid : g.partStack}>
       {parts.map((part) => (
         <article key={part.title} className={g.card}>
+          <UniLogo name={part.title} />
           <h3>{part.title}</h3>
           <Items items={part.items} formTarget={formTarget} context={`${context} · ${part.title}`} />
         </article>

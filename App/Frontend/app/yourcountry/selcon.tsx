@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Globe2 } from "lucide-react";
+import { openCountryDirectory } from "../components/country-directory-link";
 
 const featuredCountries = [
   { name: "USA", flag: "usa", slug: "usa" },
@@ -27,9 +28,8 @@ export function Selcon() {
 
   function continueToCountry() {
     if (destination) {
-      router.push(
-        destination === "countries" ? "/countries" : "/countries/" + destination,
-      );
+      if (destination === "countries") openCountryDirectory();
+      else router.push("/countries/" + destination);
     }
   }
 

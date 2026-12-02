@@ -4,6 +4,7 @@ lat: 41.92356
 lng: -87.65354
 wikidata: "Q1179603"
 featured: false
-logo: ""
-logoSource: ""
+logo: "/university-logos/trimmed/depaul-university.png"
+logoOriginal: "/university-logos/depaul-university.png"
+logoSource: "https://commons.wikimedia.org/wiki/Special:FilePath/DePaul_Blue_Demons_Script_Logo.png?width=800"
 brandPage: ""

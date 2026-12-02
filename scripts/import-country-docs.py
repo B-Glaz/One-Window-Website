@@ -33,7 +33,7 @@ MAJOR = re.compile(
 )
 
 # Notes the document writer left for the web team, not for students.
-EDITOR_NOTES = re.compile(r"^(these can appear as|official hyperlinks for the main page|explore more$)", re.I)
+EDITOR_NOTES = re.compile(r"^(these can appear as|official hyperlinks for the main page|explore more$|\[(hyperlink|link|image|button|note)\b)", re.I)
 
 
 def paragraphs(path):
