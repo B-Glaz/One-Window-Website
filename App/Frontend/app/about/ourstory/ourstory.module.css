@@ -12,7 +12,7 @@
   min-height: min(820px, calc(100svh - 32px));
   margin: 0 20px;
   overflow: hidden;
-  border-radius: 0 0 42px 42px;
+  border-radius: 0 0 var(--radius-frame) var(--radius-frame);
   background: var(--story-navy);
   color: #fff;
 }
@@ -146,10 +146,10 @@
   cursor: pointer;
 }
 
-.chapterNumber { color: #8ba0bc; font-size: 1rem; font-weight: 600; }
+.chapterNumber { color: #8ba0bc; font-size: 16px; font-weight: 600; }
 .chapterHeading { display: grid; gap: 8px; }
 .chapterHeading strong { font-family: var(--font-display); font-size: clamp(1.5rem, 2.3vw, 1.75rem); font-weight: 600; line-height: 1.18; letter-spacing: -.025em; }
-.chapterHeading small { color: #63738a; font-family: var(--font-body); font-size: 1rem; font-weight: 400; line-height: 1.45; }
+.chapterHeading small { color: #63738a; font-family: var(--font-body); font-size: 16px; font-weight: 400; line-height: 1.45; }
 
 .chapterIcon {
   display: grid;
@@ -165,12 +165,12 @@
 .chapterReveal { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .6s cubic-bezier(.2,.7,.2,1), opacity .35s ease; }
 .chapterOpen .chapterReveal { grid-template-rows: 1fr; opacity: 1; }
 .chapterRevealInner { min-height: 0; overflow: hidden; display: grid; grid-template-columns: minmax(280px, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 76px); }
-.chapterImage { position: relative; min-height: 470px; margin-bottom: 42px; overflow: hidden; border-radius: 2px 36px 2px 36px; background: #dce6f3; }
+.chapterImage { position: relative; min-height: 470px; margin-bottom: 42px; overflow: hidden; border-radius: 2px var(--radius-frame) 2px var(--radius-frame); background: #dce6f3; }
 .chapterImage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
 .chapterOpen .chapterImage img { transform: scale(1.035); }
 .chapterCopy { padding: 4px 0 54px; columns: 2 280px; column-gap: 34px; }
-.chapterCopy p { margin: 0 0 1rem; color: #4e6079; font-size: 1rem; line-height: 1.68; break-inside: avoid; }
-.chapterClosing { display: block; margin-top: 24px; color: var(--story-navy); font-size: 1.08rem; line-height: 1.5; break-inside: avoid; }
+.chapterCopy p { margin: 0 0 1rem; color: #4e6079; font-size: 16px; line-height: 1.68; break-inside: avoid; }
+.chapterClosing { display: block; margin-top: 24px; color: var(--story-navy); font-size: 17px; line-height: 1.5; break-inside: avoid; }
 
 .leadership {
   padding: 32px 0 88px;
@@ -186,7 +186,7 @@
 }
 
 .leadershipIntro h2 { max-width: 720px; margin: 0; color: var(--story-navy); font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.12; letter-spacing: -.025em; }
-.leadershipIntro > p { margin: 0 0 5px; color: #53647b; font-size: 1.04rem; line-height: 1.65; }
+.leadershipIntro > p { margin: 0 0 5px; color: #53647b; font-size: 17px; line-height: 1.65; }
 
 .closing {
   display: grid;
@@ -195,14 +195,14 @@
   align-items: end;
   margin-bottom: 76px;
   padding: clamp(42px, 7vw, 88px);
-  border-radius: 36px;
+  border-radius: var(--radius-frame);
   background: var(--story-navy);
   color: #fff;
 }
 
 .closing h2 { max-width: 780px; margin: 0; color: #fff; font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.12; letter-spacing: -.025em; }
-.closing p { max-width: 760px; margin: 28px 0 18px; color: #c8d9f0; font-size: 1.05rem; line-height: 1.65; }
-.closing strong { color: #fff; font-size: 1.05rem; line-height: 1.5; }
+.closing p { max-width: 760px; margin: 28px 0 18px; color: #c8d9f0; font-size: 17px; line-height: 1.65; }
+.closing strong { color: #fff; font-size: 17px; line-height: 1.5; }
 .closingLink { display: inline-flex; gap: 14px; align-items: center; padding: 17px 22px; border-radius: 999px; color: var(--story-navy); background: #fff; font-family: var(--font-interface); font-weight: 600; white-space: nowrap; transition: transform .25s ease, background .25s ease; }
 .closingLink:hover { transform: translateY(-3px); background: #dff2ff; }
 
@@ -228,19 +228,19 @@
 }
 
 @media (max-width: 560px) {
-  .hero { min-height: 700px; border-radius: 0 0 28px 28px; }
+  .hero { min-height: 700px; border-radius: 0 0 var(--radius-frame) var(--radius-frame); }
   .heroContent { min-height: 540px; padding-bottom: 190px; }
-  .heroContent h1 { font-size: 2.25rem; }
+  .heroContent h1 { font-size: 33px; }
   .heroProof { grid-template-columns: 1fr 1fr; }
-  .heroProof strong { font-size: 1.35rem; }
+  .heroProof strong { font-size: 21px; }
   .storyIntro { padding-top: 82px; }
   .chapterTrigger { grid-template-columns: 36px minmax(0,1fr) 40px; padding: 26px 0; }
-  .chapterHeading strong { font-size: 1.5rem; }
+  .chapterHeading strong { font-size: 24px; }
   .chapterHeading small { font-size: .86rem; }
   .chapterIcon { width: 40px; height: 40px; }
   .chapterImage { min-height: 310px; margin-bottom: 28px; }
   .leadership { padding-block: 80px; }
-  .closing { gap: 36px; margin-bottom: 36px; padding: 34px 24px; border-radius: 26px; }
+  .closing { gap: 36px; margin-bottom: 36px; padding: 34px 24px; border-radius: var(--radius-frame); }
   .closingLink { width: 100%; justify-content: center; white-space: normal; }
 }
 

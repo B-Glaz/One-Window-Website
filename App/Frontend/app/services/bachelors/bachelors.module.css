@@ -90,9 +90,9 @@
 .signalGrid article {
   padding: 22px 22px 20px;
   border: 1px solid #dce5f3;
-  border-radius: 24px;
+  border-radius: var(--radius-panel);
   background: white;
-  box-shadow: 0 22px 50px rgb(20 51 105 / .1);
+  box-shadow: var(--shadow-lg);
 }
 
 .signalGrid strong {
@@ -103,7 +103,7 @@
 
 .signalGrid h2 {
   margin: 10px 0 8px;
-  font-size: 20px;
+  font-size: 21px;
 }
 
 .signalGrid p {
@@ -162,9 +162,9 @@
   min-height: 100%;
   overflow: hidden;
   border: 1px solid #dce5f3;
-  border-radius: 28px;
+  border-radius: var(--radius-frame);
   background: white;
-  box-shadow: 0 18px 44px rgb(20 51 105 / .08);
+  box-shadow: var(--shadow-lg);
   text-decoration: none;
   color: inherit;
 }
@@ -228,7 +228,7 @@
 .programmeCard h3,
 .storyCard strong {
   margin: 8px 0;
-  font-size: 22px;
+  font-size: 21px;
 }
 
 .offerCard p,
@@ -254,7 +254,7 @@
   grid-template-columns: auto 1fr;
   gap: 18px;
   padding: 22px;
-  border-radius: 22px;
+  border-radius: var(--radius-panel);
   background: white;
   border: 1px solid #dce5f3;
 }
@@ -266,7 +266,7 @@
 
 .momentumList h3 {
   margin: 0 0 6px;
-  font-size: 20px;
+  font-size: 21px;
 }
 
 .momentumList p {
@@ -373,7 +373,7 @@
 
 .journey li {
   padding: 24px;
-  border-radius: 26px;
+  border-radius: var(--radius-frame);
   background: white;
   border: 1px solid #dce5f3;
   min-height: 220px;
@@ -386,7 +386,7 @@
 
 .journey h3 {
   margin: 12px 0 10px;
-  font-size: 20px;
+  font-size: 21px;
 }
 
 .journey p {
@@ -533,7 +533,7 @@ html[data-theme="dark"] .heading p:not(.kicker) {
 
   .heroInner h1 {
     max-width: none;
-    font-size: 40px;
+    font-size: 42px;
     line-height: 1.02;
     letter-spacing: -.035em;
   }
@@ -542,11 +542,11 @@ html[data-theme="dark"] .heading p:not(.kicker) {
   .lede { font-size: 17px; line-height: 1.55; }
   .section { padding: 52px 0; }
   .heading { margin-bottom: 24px; }
-  .heading h2 { font-size: 28px; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+  .heading h2 { font-size: 27px; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
   .heading p:not(.kicker) { font-size: 16px; line-height: 1.6; }
 
   .signals { margin-top: -24px; }
-  .signalGrid { gap: 0; overflow: hidden; border: 1px solid #dce5f3; border-radius: 24px; background: white; box-shadow: 0 18px 44px rgb(20 51 105 / .1); }
+  .signalGrid { gap: 0; overflow: hidden; border: 1px solid #dce5f3; border-radius: var(--radius-panel); background: white; box-shadow: var(--shadow-lg); }
   .signalGrid article { display: grid; grid-template-columns: 34px 1fr; gap: 2px 10px; padding: 18px 20px; border: 0; border-bottom: 1px solid #e1e8f2; border-radius: 0; box-shadow: none; }
   .signalGrid article:last-child { border-bottom: 0; }
   .signalGrid strong { grid-row: 1 / 3; padding-top: 2px; }
@@ -554,10 +554,10 @@ html[data-theme="dark"] .heading p:not(.kicker) {
   .signalGrid p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; }
 
   .offerGrid,.destinationGrid,.storyGrid,.programmeGrid,.journey,.momentumList { gap: 12px; }
-  .offerCard,.destinationCard,.programmeCard,.storyCard,.journey li,.momentumList li { border-radius: 20px; box-shadow: 0 10px 28px rgb(20 51 105 / .07); }
+  .offerCard,.destinationCard,.programmeCard,.storyCard,.journey li,.momentumList li { border-radius: var(--radius-panel); box-shadow: var(--shadow-md); }
   .offerPhoto { height: 148px; }
   .offerCard strong { margin-top: 14px; }
-  .offerCard h3,.destinationCard h3,.programmeCard h3,.storyCard strong { font-size: 19px; line-height: 1.3; }
+  .offerCard h3,.destinationCard h3,.programmeCard h3,.storyCard strong { font-size: 18px; line-height: 1.3; }
   .offerCard p,.destinationCard p,.storyCard p,.journey p,.momentumList p { font-size: 15px; line-height: 1.58; }
 
   .destinationCard { display: grid; grid-template-columns: 104px 1fr; grid-template-rows: auto auto auto; min-height: 190px; padding: 0; }
@@ -582,7 +582,7 @@ html[data-theme="dark"] .heading p:not(.kicker) {
   .storyCard p,.storyCard strong,.storyCard small { padding-inline: 16px; }
 
   .ctaBand,.end { padding: 36px 0; }
-  .ctaInner h2,.end h2 { font-size: 28px; line-height: 1.12; }
+  .ctaInner h2,.end h2 { font-size: 27px; line-height: 1.12; }
   .faqList summary { min-height: 52px; padding: 15px 0; font-size: 16px; line-height: 1.4; }
   .faqList p { font-size: 15px; line-height: 1.6; }
   .endInner .button,.ctaInner .button { width: 100%; justify-content: center; }

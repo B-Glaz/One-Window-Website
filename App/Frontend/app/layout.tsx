@@ -13,6 +13,7 @@ import { MobileCallBar } from "./components/mobile-call-bar";
 import { OrganizationJsonLd } from "./components/organization-json-ld";
 import { LinkBehaviorPolicy } from "./components/link-behavior-policy";
 import "./styles/search-and-call-bar.css";
+import "./styles/system.css"; // last: the design system has the final word
 export const metadata: Metadata = {
   title: "One Window | Study Abroad Guidance",
   description:

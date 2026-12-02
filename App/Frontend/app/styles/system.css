@@ -1,0 +1,92 @@
+/* ─────────────────────────────────────────────────────────────
+   The design system's final word, loaded after every page style.
+   One heading scale, one button shape, three elevations.
+   ───────────────────────────────────────────────────────────── */
+
+/* Headings: one loud moment (the h1), calmer section titles, quiet card titles. */
+h2 {
+  font-size: clamp(30px, 3.2vw, var(--text-h2));
+  line-height: 1.1;
+  letter-spacing: -.03em;
+}
+h3 { font-size: clamp(18px, 1.4vw, 21px); letter-spacing: -.015em; }
+
+/* A section that deserves emphasis opts in with .display-heading. */
+.display-heading { font-size: clamp(36px, 4.6vw, var(--text-h1)); letter-spacing: -.04em; line-height: 1.02; }
+
+/* Buttons: one shape and size; variants change colour only. */
+:is(.button, .nav-cta) {
+  min-height: 48px;
+  padding: 0 22px;
+  gap: 8px;
+  border-radius: var(--radius-chip);
+  font: 600 15px/1 var(--font-interface);
+  letter-spacing: 0;
+  transition: transform var(--dur-3) var(--ease-spring), box-shadow var(--dur-3) var(--ease-out-soft), background var(--dur-2);
+}
+.nav-cta { min-height: 40px; padding: 0 18px; font-size: 14px; white-space: nowrap; }
+.button-primary { background: var(--navy); color: #fff; box-shadow: var(--shadow-sm); }
+.button-primary:hover { background: #0d2858; box-shadow: var(--shadow-md); }
+:is(.button-secondary, .button-ghost) { border: 1px solid var(--line); background: #fff; color: var(--navy); box-shadow: none; }
+:is(.button-secondary, .button-ghost):hover { border-color: color-mix(in srgb, var(--blue) 40%, var(--line)); }
+.button-light { background: #fff; color: var(--navy); box-shadow: var(--shadow-sm); }
+
+/* Readable floor for small print. */
+:where(small, figcaption, .caption) { font-size: max(13px, .8125rem); }
+
+/* Dark theme: shadows need black, not navy, to read. */
+html[data-theme="dark"] {
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 12px -6px rgba(0, 0, 0, .45);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, .25), 0 16px 32px -18px rgba(0, 0, 0, .6);
+  --shadow-lg: 0 4px 8px rgba(0, 0, 0, .25), 0 32px 64px -28px rgba(0, 0, 0, .7);
+}
+html[data-theme="dark"] :is(.button-secondary, .button-ghost) { border-color: var(--dark-border, rgba(146, 211, 255, .22)); background: transparent; color: #eef4f6; }
+
+/* Homepage ending: the evaluation's four parts read as a calm list beside the form. */
+.home-ending-list { display: grid; gap: 14px; margin-top: 26px; }
+.home-ending-list li { line-height: 1.5; }
+.home-ending-list strong { display: block; color: var(--navy); font-weight: 650; }
+html[data-theme="dark"] .home-ending-list strong { color: #eef4f6; }
+
+/* Proof band: university logos rest in grey and come into colour when pointed at. */
+.accreditation-section [class*="_logo_"] img { opacity: .8; transition: filter var(--dur-3) var(--ease-out-soft), opacity var(--dur-3); }
+.accreditation-section [class*="_logo_"]:hover img { filter: none; opacity: 1; }
+
+/* Inner pages share one headline voice (the homepage hero keeps its own). */
+main:not(.home-page) h1 {
+  font-size: clamp(40px, 5.2vw, var(--text-display));
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+/* Navigation: the search button is an icon; ⌘K still opens it. */
+.site-search-trigger kbd { display: none; }
+.site-search-trigger { width: 36px; padding: 0; justify-content: center; }
+
+/* Video stories: a branded play button instead of a red disc, and a soft navy fade. */
+.testimonial-thumbnail { position: relative; overflow: hidden; }
+.testimonial-thumbnail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(11, 37, 80, .45));
+  pointer-events: none;
+}
+.testimonial-play {
+  z-index: 1;
+  display: grid !important;
+  place-items: center;
+  width: 58px !important;
+  height: 58px !important;
+  border: 1px solid rgba(255, 255, 255, .6);
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, .82) !important;
+  color: var(--navy) !important;
+  box-shadow: var(--shadow-md) !important;
+  backdrop-filter: blur(10px) saturate(1.3);
+  transition: transform var(--dur-3) var(--ease-spring), background var(--dur-2);
+}
+.testimonial-play svg { margin-left: 3px; }
+.testimonial-thumbnail:is(:hover, :focus-visible) .testimonial-play { transform: scale(1.08); background: #fff !important; }

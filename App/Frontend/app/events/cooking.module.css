@@ -13,9 +13,9 @@
   overflow: hidden;
   margin-bottom: 28px;
   border: 1px solid rgba(20, 51, 105, .1);
-  border-radius: 34px;
+  border-radius: var(--radius-frame);
   background: #eef5ff;
-  box-shadow: 0 24px 60px -34px rgba(20, 51, 105, .45);
+  box-shadow: var(--shadow-lg);
 }
 
 .art img {

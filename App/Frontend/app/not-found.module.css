@@ -88,7 +88,7 @@
   transition: scale var(--dur-2) var(--ease-spring), filter var(--dur-2);
   animation: stamp-down 520ms var(--ease-spring) 500ms both;
 }
-.stamp span { font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+.stamp span { font-size: 12px; font-weight: 700; letter-spacing: .04em; }
 .stamp strong { font: 800 30px/1 var(--font-display); }
 .stamp[data-lifted] { cursor: grabbing; scale: 1.08; filter: drop-shadow(0 12px 14px rgba(20, 51, 105, .25)); }
 

@@ -104,7 +104,7 @@
   font: 650 10.5px/14px var(--font-interface);
   white-space: nowrap;
   text-overflow: ellipsis;
-  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .55);
+  box-shadow: var(--shadow-sm);
   animation: fade 300ms var(--ease-out-soft) both;
 }
 .lensTitle {
@@ -191,7 +191,7 @@
 }
 
 /* Logo inside each name tag: a small white chip, concentric with the tag (24px pill, 3px inset → 18px). */
-.labelLogo { flex: none; width: 26px; height: 18px; padding: 2px; border-radius: 9px; background: #fff; object-fit: contain; mix-blend-mode: multiply; }
+.labelLogo { flex: none; width: 26px; height: 18px; padding: 2px; border-radius: var(--radius-control); background: #fff; object-fit: contain; mix-blend-mode: multiply; }
 .labelText { overflow: hidden; text-overflow: ellipsis; }
 .label:not(:has(img)) { padding-left: 9px; }
 
@@ -218,6 +218,6 @@
   .viewport::-webkit-scrollbar { display: none; }
   .viewport .stage { width: 230%; max-width: none; border-radius: 0; }
   .lens { --size: min(46vw, 190px); }
-  .label { font-size: 9px; height: 20px; }
+  .label { font-size: 12px; height: 20px; }
   .labelLogo { width: 22px; height: 15px; }
 }

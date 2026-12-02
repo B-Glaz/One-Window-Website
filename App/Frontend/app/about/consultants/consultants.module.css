@@ -36,7 +36,7 @@
 
 .heroCopy p {
     max-width: 460px;
-    font-size: 19px;
+    font-size: 18px;
     line-height: 1.5
 }
 
@@ -61,7 +61,7 @@
     text-align: center;
     color: #6a80ad;
     font-weight: 700;
-    box-shadow: 0 24px 70px rgb(20 51 105 / .14)
+    box-shadow: var(--shadow-lg)
 }
 
 .heroPlaceholder small {
@@ -129,21 +129,21 @@
     min-height: 100%;
     padding: 14px;
     border: 1px solid #dce5f3;
-    border-radius: 28px;
+    border-radius: var(--radius-frame);
     background: rgb(255 255 255 / .92);
-    box-shadow: 0 18px 48px rgb(20 51 105 / .08);
+    box-shadow: var(--shadow-lg);
     overflow: hidden;
     transition: box-shadow .35s ease
 }
 
 .personCardOpen {
-    box-shadow: 0 24px 58px rgb(20 51 105 / .18)
+    box-shadow: var(--shadow-lg)
 }
 
 .personPlaceholder,
 .quotePlaceholder {
     min-height: 220px;
-    border-radius: 22px;
+    border-radius: var(--radius-panel);
     background: linear-gradient(145deg, #e4e9ff, #fdf7f2);
     display: grid;
     place-items: center;
@@ -242,7 +242,7 @@
 
 .personCardOpen {
     border-color: #0c71c3;
-    box-shadow: 0 24px 58px rgb(20 51 105 / .18)
+    box-shadow: var(--shadow-lg)
 }
 
 .personPanel {
@@ -252,9 +252,9 @@
     gap: 28px;
     padding: 22px;
     border: 1px solid #dce5f3;
-    border-radius: 28px;
+    border-radius: var(--radius-frame);
     background: rgb(255 255 255 / .96);
-    box-shadow: 0 24px 58px rgb(20 51 105 / .12);
+    box-shadow: var(--shadow-lg);
     animation: personPanelIn .35s cubic-bezier(.2, .7, .2, 1)
 }
 
@@ -263,7 +263,7 @@
     overflow: hidden;
     aspect-ratio: 3 / 4;
     max-height: 420px;
-    border-radius: 22px
+    border-radius: var(--radius-panel)
 }
 
 .personPanelPhoto img {
@@ -285,7 +285,7 @@
 
 .personPanelCopy h3 {
     margin: 0 0 4px;
-    font-size: 28px
+    font-size: 27px
 }
 
 @keyframes personPanelIn {
@@ -303,7 +303,7 @@
 .peopleGrid .personPlaceholder small {
     display: block;
     margin-top: 6px;
-    font-size: 11px
+    font-size: 12px
 }
 
 .personCard .role {
@@ -326,7 +326,7 @@
     grid-template-columns: .7fr 1.3fr;
     gap: 42px;
     padding: 54px;
-    border-radius: 38px;
+    border-radius: var(--radius-frame);
     background: linear-gradient(135deg, #eaf1ff, #f3f0ff)
 }
 
@@ -369,7 +369,7 @@
     border-radius: 50%;
     background: white;
     color: #0c71c3;
-    box-shadow: 0 8px 24px rgb(20 51 105 / .12)
+    box-shadow: var(--shadow-md)
 }
 
 .step h3 {
@@ -394,7 +394,7 @@
 
 .quotePlaceholder {
     min-height: 330px;
-    border-radius: 34px;
+    border-radius: var(--radius-frame);
     overflow: hidden;
     padding: 0;
     position: relative
@@ -424,20 +424,20 @@
 
 .quoteCard {
     padding: 48px;
-    border-radius: 34px;
+    border-radius: var(--radius-frame);
     background: white;
-    box-shadow: 0 20px 58px rgb(20 51 105 / .1)
+    box-shadow: var(--shadow-lg)
 }
 
 .quoteMark {
-    font-size: 68px;
+    font-size: 66px;
     line-height: .5;
     color: #ffb8a3
 }
 
 .quoteCard p {
     max-width: 560px;
-    font-size: 25px;
+    font-size: 24px;
     line-height: 1.25
 }
 
@@ -454,7 +454,7 @@
     align-items: center;
     margin-bottom: 72px;
     padding: 34px 42px;
-    border-radius: 30px;
+    border-radius: var(--radius-frame);
     background: #143369;
     color: white
 }
@@ -531,7 +531,7 @@
 
     .proofRow span {
         padding-right: 8px;
-        font-size: 10px
+        font-size: 12px
     }
 
     .teamGrid {
@@ -627,7 +627,7 @@ html[data-theme="dark"] .step p {
 
 .heroPlaceholder:hover {
     transform: translateY(-7px);
-    box-shadow: 0 28px 62px rgb(20 51 105 / .17)
+    box-shadow: var(--shadow-lg)
 }
 
 .personCard {
