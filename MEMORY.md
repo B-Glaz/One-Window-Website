@@ -436,3 +436,9 @@
 
 
 - 2026-12-01: Updated the four featured Countries navigation links to Dubai, Canada, UK and Europe in that exact order; the complete All countries list remains unchanged.
+
+## 2026-12-02 — NTU in-person event routing
+
+- Added the NTU Coffee Chat as a folder-tab event card on `/events/in-person`; the card displays its NTU identity, Hyderabad location and 11–12 December dates and links to `/events/in-person/ntu02`. The listing continues to use the original shared events-directory blue gradient background and light/dark palette; `/events/virtual` and the NTU landing-page colours were not changed.
+- `/events/in-person/ntu02` reuses the complete `/events/ntu-2-0` landing-page implementation and metadata, so the hero, NTU details, registration form and supporting content stay in one source of truth while the original shared URL remains valid.
+- Browser verification confirmed the card opens the requested route and renders the full registration experience with zero console errors. Focused ESLint passes, and the production build succeeds with both event routes among 121 generated pages; the unrelated `metadataBase` warning remains.
