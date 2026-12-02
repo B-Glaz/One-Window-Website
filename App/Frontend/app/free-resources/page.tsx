@@ -10,7 +10,9 @@ export default function FreeResourcesPage() {
   );
 }
 
+// Not finished yet: kept out of search results until it has real content.
 export const metadata = {
+  robots: { index: false, follow: true },
   title: "Free Study Abroad Resources | One Window",
   description: "Free tools, checklists and guides for planning study abroad.",
 };

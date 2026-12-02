@@ -140,10 +140,10 @@ export default function StudentStoriesPage() {
             ))}
           </div>
           <div className="stories-toolbar">
-            <p>
+            <h1 className="stories-title">
               Student stories from{" "}
               <strong>{country === "All countries" ? "every direction" : country}</strong>
-            </p>
+            </h1>
           </div>
           <div className="stories-grid">
             {visible.map((person) => (

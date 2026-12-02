@@ -10,7 +10,9 @@ export default function NewsroomPage() {
   );
 }
 
+// Not finished yet: kept out of search results until it has real content.
 export const metadata = {
+  robots: { index: false, follow: true },
   title: "Newsroom | One Window",
   description: "News and announcements from One Window.",
 };

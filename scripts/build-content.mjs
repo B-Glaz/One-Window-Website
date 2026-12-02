@@ -9,6 +9,8 @@ const outDir = "App/Frontend/app/lib/content/generated";
 
 // Folders that are not public pages, or not meant for search engines.
 const hiddenRoutes = /(^|\/)(api|keystatic|thank-you|landingpage)(\/|$)/;
+// Pages that only redirect elsewhere, or are not finished yet (they carry robots: noindex).
+const unlistedRoutes = new Set(["/about", "/about/results", "/about/story", "/bachelors", "/india", "/free-resources", "/newsroom", "/events/europe"]);
 
 function staticRoutes(dir = "App/Frontend/app", route = "") {
   const routes = [];
@@ -22,7 +24,7 @@ function staticRoutes(dir = "App/Frontend/app", route = "") {
     const segment = name.startsWith("(") ? "" : `/${name}`;
     routes.push(...staticRoutes(path, route + segment));
   }
-  return routes.filter((r) => !hiddenRoutes.test(r)).sort();
+  return routes.filter((r) => !hiddenRoutes.test(r) && !unlistedRoutes.has(r)).sort();
 }
 
 async function build() {

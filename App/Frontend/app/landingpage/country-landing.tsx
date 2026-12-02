@@ -153,7 +153,8 @@ export function CountryLanding({
             />
             <div className={styles.overviewLeadShade} />
             <div className={styles.overviewLeadCopy}>
-              <h2>{page.overview.title}</h2>
+              {/* Without the form hero, this is the page's main heading. */}
+              {formPlacement === "top" ? <h2>{page.overview.title}</h2> : <h1>{page.overview.title}</h1>}
               <p>{page.overview.text}</p>
             </div>
           </div>

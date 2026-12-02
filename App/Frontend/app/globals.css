@@ -1518,7 +1518,7 @@ html[data-theme="dark"] .consultant-home-card p {
   padding: 0 0 20px;
 }
 
-.stories-toolbar>p {
+.stories-toolbar>:is(p, .stories-title) {
   margin: 0;
   color: #6da3e6;
   font-size: 13px;
@@ -1824,7 +1824,7 @@ html[data-theme="dark"] .consultant-home-card p {
   padding-top: 28px;
 }
 
-.stories-toolbar>p {
+.stories-toolbar>:is(p, .stories-title) {
   font-size: 14px;
 }
 
@@ -1907,13 +1907,13 @@ html[data-theme="dark"] .consultant-home-card p {
   padding-bottom: 30px;
 }
 
-.stories-toolbar>p {
+.stories-toolbar>:is(p, .stories-title) {
   color: #637896;
   font-size: clamp(24px, 2.5vw, 39px);
   letter-spacing: -.035em;
 }
 
-.stories-toolbar>p:before {
+.stories-toolbar>:is(p, .stories-title):before {
   content: "";
   display: block;
   width: 72px;
@@ -1923,7 +1923,7 @@ html[data-theme="dark"] .consultant-home-card p {
   background: #f48438;
 }
 
-.stories-toolbar>p strong {
+.stories-toolbar>:is(p, .stories-title) strong {
   color: #143369;
   font-weight: 700;
 }
@@ -6099,12 +6099,12 @@ html[data-theme="dark"] .mba-process p,html[data-theme="dark"] .mba-format-table
 html[data-theme="dark"] .stories-page { color: #f4f8ff; }
 html[data-theme="dark"] .stories-page { background: #071a38; }
 html[data-theme="dark"] .stories-page .stories-list { background: #0a2144; }
-html[data-theme="dark"] .stories-page .stories-toolbar > p { color: #c8d9f3; }
-html[data-theme="dark"] .stories-page .stories-toolbar > p { color: #b9d0e8; }
+html[data-theme="dark"] .stories-page .stories-toolbar > :is(p, .stories-title) { color: #c8d9f3; }
+html[data-theme="dark"] .stories-page .stories-toolbar > :is(p, .stories-title) { color: #b9d0e8; }
 html[data-theme="dark"] .stories-page .stories-toolbar label { border-color: rgba(133, 204, 255, .22); background: rgba(12, 52, 98, .68); box-shadow: inset 0 1px rgba(255, 255, 255, .08); }
 html[data-theme="dark"] .stories-page .stories-toolbar select { color: #edf6ff; }
 html[data-theme="dark"] .stories-page .story-card { background: rgba(21, 76, 132, .42); border-color: rgba(133, 204, 255, .22); box-shadow: 0 20px 60px -30px rgba(0, 0, 0, .7), inset 0 1px rgba(255, 255, 255, .08); }
-html[data-theme="dark"] .stories-page .story-card h2, html[data-theme="dark"] .stories-page .stories-toolbar > p strong { color: #f7fbff; }
+html[data-theme="dark"] .stories-page .story-card h2, html[data-theme="dark"] .stories-page .stories-toolbar > :is(p, .stories-title) strong { color: #f7fbff; }
 html[data-theme="dark"] .stories-page .stories-pagination button { color: #a9c8e7; }
 html[data-theme="dark"] .stories-page .stories-pagination .stories-page-move { color: #dff3ff; background: rgba(21, 76, 132, .55); }
 html[data-theme="dark"] .stories-page .stories-pagination span { color: #9db9d6; }

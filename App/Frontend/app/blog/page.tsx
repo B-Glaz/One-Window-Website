@@ -11,6 +11,7 @@ export default async function BlogPage() {
       <Navigation />
       <section className="blog-list">
         <div className="shell">
+          <h1 className="blog-list-title">Ideas for your next move.</h1>
           <div className="blog-grid">
             {posts.map((article) => (
               <article className="blog-card" key={article.slug}>

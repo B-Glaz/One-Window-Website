@@ -90,3 +90,7 @@ main:not(.home-page) h1 {
 }
 .testimonial-play svg { margin-left: 3px; }
 .testimonial-thumbnail:is(:hover, :focus-visible) .testimonial-play { transform: scale(1.08); background: #fff !important; }
+
+/* Page headings that replaced a styled line keep that line's look. */
+.stories-toolbar > .stories-title { max-width: none; margin: 0; font-weight: inherit; line-height: inherit; letter-spacing: inherit; }
+.blog-list .blog-list-title { margin: 0 0 36px; font-size: clamp(32px, 3.6vw, var(--text-h2)); }

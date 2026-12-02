@@ -128,7 +128,8 @@ export function MaltaLandingPage({ formPlacement = "top" }: { formPlacement?: "t
       >
         <div className={styles.previousCanvas}>
           <div className={styles.heroCopy}>
-            <h2>Malta can be a strong fit, when the course and budget are real.</h2>
+            {/* Without the form hero, this is the page's main heading. */}
+            {formPlacement === "top" ? <h2>Malta can be a strong fit, when the course and budget are real.</h2> : <h1>Malta can be a strong fit, when the course and budget are real.</h1>}
             <p className={styles.heroDescription}>
               Compare recognition, outcomes, total cost and permit rules before
               choosing an institution.
