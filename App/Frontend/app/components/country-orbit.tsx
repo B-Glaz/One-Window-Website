@@ -6,27 +6,9 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 const countries = [
   {
-    name: "Dubai",
-    image: "/monuments/monument-dubai.svg",
-    href: "/countries/dubai",
-    accent: "coral",
-  },
-  {
-    name: "Europe",
-    image: "/monuments/monument-germany.svg",
-    href: "/countries/europe",
-    accent: "aqua",
-  },
-  {
-    name: "Singapore",
-    image: "/monuments/monument-singapore.svg",
-    href: "/countries/singapore",
-    accent: "periwinkle",
-  },
-  {
-    name: "Canada",
-    image: "/monuments/monument-canada.svg",
-    href: "/countries/canada",
+    name: "USA",
+    image: "/monuments/monument-usa.svg",
+    href: "/countries/usa",
     accent: "orange",
   },
   {
@@ -36,10 +18,35 @@ const countries = [
     accent: "periwinkle",
   },
   {
-    name: "All countries",
-    image: "/monuments/monument-france.svg",
-    href: "/#destinations",
+    name: "Australia",
+    image: "/monuments/monument-australia.svg",
+    href: "/countries/australia",
     accent: "aqua",
+  },
+  {
+    name: "Singapore",
+    image: "/monuments/monument-singapore.svg",
+    href: "/countries/singapore",
+    accent: "periwinkle",
+  },
+  {
+    name: "Europe",
+    image: "/monuments/monument-france.svg",
+    href: "/countries/europe",
+    accent: "aqua",
+  },
+  {
+    name: "Ireland",
+    image: "/monuments/monument-ireland.svg",
+    href: "/countries/ireland",
+    accent: "coral",
+  },
+  {
+    name: "All countries",
+    image: "/illustrations/all-countries-landmarks.webp",
+    href: "/#destinations",
+    accent: "orange",
+    directory: true,
   },
 ];
 const clamp = (value: number, min = 0, max = 1) =>
@@ -176,11 +183,13 @@ export function CountryOrbit() {
             const cardContent = (
               <>
                 <span className="country-count">
-                  <small>{country.name === "More" ? "Browse every" : "Student journeys"}</small>
+                  <small>{country.name === "All countries" ? "Browse every" : "Student journeys"}</small>
                 </span>
                 <img
                   src={country.image}
-                  alt={`Stylised landmark representing ${country.name}`}
+                  alt={country.name === "All countries"
+                    ? "Illustrated world atlas with destination pins and travel paths"
+                    : `Stylised landmark representing ${country.name}`}
                 />
                 <span className="country-name">{country.name}</span>
                 <span className="card-arrow">
@@ -194,17 +203,16 @@ export function CountryOrbit() {
               style,
               "aria-label": `Explore study options in ${country.name}`,
             } as const;
-            return country.name === "All countries" ? (
-              <button
+            return (
+              <a
                 key={country.name}
                 {...cardProps}
-                type="button"
-                onClick={openCountryDirectory}
+                href={country.href}
+                onClick={country.directory ? (event) => {
+                  event.preventDefault();
+                  openCountryDirectory();
+                } : undefined}
               >
-                {cardContent}
-              </button>
-            ) : (
-              <a key={country.name} {...cardProps} href={country.href}>
                 {cardContent}
               </a>
             );

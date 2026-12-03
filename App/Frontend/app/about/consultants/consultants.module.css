@@ -43,7 +43,7 @@
 .kicker {
     display: inline-flex;
     padding: 8px 15px;
-    border-radius: 999px;
+    border-radius: 999px; corner-shape: round;
     background: #e8e7ff;
     color: #143369;
     font-size: 13px;
@@ -354,7 +354,7 @@
     place-items: center;
     width: 30px;
     height: 30px;
-    border-radius: 50%;
+    border-radius: 50%; corner-shape: round;
     background: #143369;
     color: white;
     font-size: 12px
@@ -366,7 +366,7 @@
     display: grid;
     place-items: center;
     margin: 10px auto;
-    border-radius: 50%;
+    border-radius: 50%; corner-shape: round;
     background: white;
     color: #0c71c3;
     box-shadow: var(--shadow-md)
@@ -647,8 +647,7 @@ html[data-theme="dark"] .step p {
     inset: 12% -20% 0;
     background: linear-gradient(120deg, transparent, #edf2ff 45%, transparent);
     z-index: -1;
-    border-radius: 50%
-}
+    border-radius: 50%; corner-shape: round;}
 
 .quoteCard {
     border: 1px solid rgb(255 255 255 / .8);

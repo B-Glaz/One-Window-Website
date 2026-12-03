@@ -159,8 +159,11 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
 .site-header { padding-top: env(safe-area-inset-top, 0px); }
 
 /* The call bar never covers the end of the page. */
-html[data-callbar] body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
-main:has([class*="mobileConversionBar"]) { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+/* Only on phones, where the bar exists (styles/search-and-call-bar.css shows it below 768px). */
+@media (max-width: 767px) {
+  html[data-callbar] body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  main:has([class*="mobileConversionBar"]) { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+}
 
 /* ══ 3. Press feedback on everything pressable ════════════════
    `scale` is its own property, so it never fights an element's transform. */

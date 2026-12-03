@@ -18,7 +18,7 @@
   animation: shimmer 1.6s linear infinite;
 }
 
-.skeleton span:last-child { width: 40%; height: 48px; border-radius: var(--radius-chip); }
+.skeleton span:last-child { width: 40%; height: 48px; border-radius: var(--radius-chip); corner-shape: round; }
 
 .shell[data-loaded] .skeleton { opacity: 0; }
 

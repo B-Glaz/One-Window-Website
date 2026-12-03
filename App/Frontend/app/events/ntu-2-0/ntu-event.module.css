@@ -48,7 +48,7 @@
 }
 .when span { display: inline-flex; align-items: center; gap: 7px; }
 .when svg { color: var(--gold); }
-.when i { width: 5px; height: 5px; border-radius: 50%; background: #d23a3a; }
+.when i { width: 5px; height: 5px; border-radius: 50%; corner-shape: round; background: #d23a3a; }
 
 /* A small arched photo beside the essentials, rather than a giant panel */
 .feature { display: grid; grid-template-columns: 170px 1fr; gap: 26px; align-items: center; margin-top: 30px; }
@@ -57,10 +57,10 @@
   height: 220px;
   overflow: hidden;
   padding: 5px 5px 0;
-  border-radius: 999px 999px 14px 14px;
+  border-radius: 999px 999px 14px 14px; corner-shape: round;
   background: linear-gradient(180deg, #e5c472, var(--gold));
 }
-.arch img { display: block; width: 100%; height: 100%; border-radius: 999px 999px 10px 10px; object-fit: cover; object-position: 55% 40%; }
+.arch img { display: block; width: 100%; height: 100%; border-radius: 999px 999px 10px 10px; corner-shape: round; object-fit: cover; object-position: 55% 40%; }
 
 .stats { display: flex; margin: 0; }
 .stats div { padding: 0 18px; border-left: 1px solid var(--gold-line); }
@@ -109,7 +109,7 @@
 }
 
 /* Thank-you page (unchanged) */
-.confirmationPage{display:grid;min-height:82svh;place-items:center;padding:150px 20px 90px;background:radial-gradient(circle at 20% 20%,rgba(130,73,213,.28),transparent 30%),linear-gradient(145deg,#090719,#18103b)}.page :global(.ntu-confirmation-card){width:min(760px,100%);padding:clamp(32px,6vw,62px);border:1px solid rgba(242,203,122,.25);border-radius:var(--radius-frame);background:rgba(255,255,255,.07);box-shadow:var(--shadow-lg);text-align:center;backdrop-filter:blur(20px)}.page :global(.ntu-confirmation-card>svg){color:var(--ntu-gold)}.page :global(.ntu-confirmation-kicker){margin:18px 0 10px;color:#d6afff;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.page :global(.ntu-confirmation-card h1){margin:0;color:#fff;font-size:clamp(39px,6vw,68px);letter-spacing:-.055em;line-height:1}.page :global(.ntu-confirmation-card>p:not(.ntu-confirmation-kicker)){max-width:620px;margin:20px auto 0;color:#cbc7df;font-size:17px;line-height:1.7}.page :global(.ntu-confirmation-steps){display:grid;grid-template-columns:auto 1fr;gap:17px 14px;max-width:570px;margin:34px auto;text-align:left}.page :global(.ntu-confirmation-steps span){display:grid;width:29px;height:29px;place-items:center;border-radius:50%;background:#8055ca;color:#fff;font-size:12px;font-weight:800}.page :global(.ntu-confirmation-steps p){margin:0;color:#cbc7df;line-height:1.55}.page :global(.ntu-confirmation-steps strong){color:#fff}.page :global(.ntu-confirmation-action){display:inline-flex;min-height:50px;align-items:center;justify-content:center;margin-top:30px;padding:13px 21px;border-radius:999px;background:linear-gradient(100deg,#7650ca,#a55cd5);color:#fff;font-weight:800;text-decoration:none}
+.confirmationPage{display:grid;min-height:82svh;place-items:center;padding:150px 20px 90px;background:radial-gradient(circle at 20% 20%,rgba(130,73,213,.28),transparent 30%),linear-gradient(145deg,#090719,#18103b)}.page :global(.ntu-confirmation-card){width:min(760px,100%);padding:clamp(32px,6vw,62px);border:1px solid rgba(242,203,122,.25);border-radius:var(--radius-frame);background:rgba(255,255,255,.07);box-shadow:var(--shadow-lg);text-align:center;backdrop-filter:blur(20px)}.page :global(.ntu-confirmation-card>svg){color:var(--ntu-gold)}.page :global(.ntu-confirmation-kicker){margin:18px 0 10px;color:#d6afff;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.page :global(.ntu-confirmation-card h1){margin:0;color:#fff;font-size:clamp(39px,6vw,68px);letter-spacing:-.055em;line-height:1}.page :global(.ntu-confirmation-card>p:not(.ntu-confirmation-kicker)){max-width:620px;margin:20px auto 0;color:#cbc7df;font-size:17px;line-height:1.7}.page :global(.ntu-confirmation-steps){display:grid;grid-template-columns:auto 1fr;gap:17px 14px;max-width:570px;margin:34px auto;text-align:left}.page :global(.ntu-confirmation-steps span){display:grid;width:29px;height:29px;place-items:center;border-radius:50%; corner-shape: round;background:#8055ca;color:#fff;font-size:12px;font-weight:800}.page :global(.ntu-confirmation-steps p){margin:0;color:#cbc7df;line-height:1.55}.page :global(.ntu-confirmation-steps strong){color:#fff}.page :global(.ntu-confirmation-action){display:inline-flex;min-height:50px;align-items:center;justify-content:center;margin-top:30px;padding:13px 21px;border-radius:999px; corner-shape: round;background:linear-gradient(100deg,#7650ca,#a55cd5);color:#fff;font-weight:800;text-decoration:none}
 
 /* Refinements */
 .partners img:last-child { height: 58px; }

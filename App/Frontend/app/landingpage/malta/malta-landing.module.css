@@ -29,7 +29,7 @@
   content: "";
   width: 340px;
   height: 340px;
-  border-radius: 50%;
+  border-radius: 50%; corner-shape: round;
   background: rgba(255, 205, 138, .24);
   filter: blur(80px);
   pointer-events: none;

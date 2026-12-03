@@ -40,15 +40,20 @@ html[data-nav-hidden] .site-header { transform: translateY(calc(-100% - 16px)); 
   pointer-events: none;
 }
 
-/* Glass cards catch a soft light where the pointer is (mouse only). */
+/* Glass cards: instead of a glow on the surface, light catches only the card's
+   rim where the pointer is, like the edge of a glass pane (mouse only). */
 @media (hover: hover) and (pointer: fine) {
   :where(.glass, .blog-card, .step-card, .testimonial-card) { position: relative; }
   :where(.glass, .blog-card, .step-card, .testimonial-card)::after {
     content: "";
     position: absolute;
     inset: 0;
+    padding: 1.5px;
     border-radius: inherit;
-    background: radial-gradient(240px circle at var(--px, 50%) var(--py, 50%), rgba(255, 255, 255, .22), transparent 70%);
+    background: radial-gradient(180px circle at var(--px, 50%) var(--py, 50%), rgba(190, 230, 255, .95), rgba(190, 230, 255, 0) 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
     opacity: 0;
     transition: opacity var(--dur-3) var(--ease-out-soft);
     pointer-events: none;

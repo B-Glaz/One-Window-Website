@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { List } from "lucide-react";
+import { ChevronRight, List } from "lucide-react";
 import styles from "./section-jump-nav.module.css";
 
 type SectionItem = readonly [label: string, id: string];
@@ -95,15 +95,13 @@ export function SectionJumpNav({
         }}
         type="button"
       >
-        <span
+        <ChevronRight
           aria-hidden="true"
-          className={styles.chevronCascade}
-          data-direction={expanded ? "in" : "out"}
-        >
-          <i />
-          <i />
-          <i />
-        </span>
+          className={styles.chevron}
+          data-expanded={expanded}
+          size={19}
+          strokeWidth={2}
+        />
       </button>
 
       <div className={styles.links} aria-hidden={!expanded} ref={linksRef}>

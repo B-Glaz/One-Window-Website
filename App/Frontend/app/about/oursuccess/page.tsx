@@ -10,7 +10,7 @@ import styles from "./oursuccess.module.css";
 const leaders = [
   ["Anurag Jain", "Executive Director", "/Leadership/Anurag.webp", "center 24%"],
   ["Ankit Jain", "Executive Director", "/Leadership/Ankit.webp", "center 20%"],
-  ["Vanitha Jain", "Student Advisor", "/Leadership/Vanita.webp", "center 22%"],
+  ["Vanita Jain", "Student Advisor", "/Leadership/Vanita.webp", "center 22%"],
 ] as const;
 
 const destinations = [

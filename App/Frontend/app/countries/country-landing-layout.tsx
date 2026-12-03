@@ -290,7 +290,7 @@ export function CountryLandingLayout({ content }: { content: CountryProfile }) {
   const intro = tidyCopy(blocks.slice(0, 2).join(" "));
   const sections = groupScholarshipList(blocks.slice(2));
   const studentCountry = content.name.toUpperCase() === "NETHERLANDS" ? "Netherland" : content.name.toUpperCase() === "UNITED KINGDOM" ? "UK" : content.name.replace(/\b\w/g, (letter) => letter.toUpperCase());
-  const artworkSlug = slug === "netherland" ? "netherlands" : slug;
+  const artworkSlug = slug === "netherland" ? "netherlands" : slug === "europe" ? "france" : slug;
   const countryName = content.name.replace(/^UNITED KINGDOM$/i, "United Kingdom").toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase());
   const sectionItems = sections.map((section, index) => {
     const heading = getBlockHeading(section) || `Explore ${countryName}`;

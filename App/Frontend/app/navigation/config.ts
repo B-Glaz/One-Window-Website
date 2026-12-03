@@ -2,15 +2,13 @@ export type NavLink = [string, string];
 
 export const aboutLinks: NavLink[] = [
   ["Our Story", "/about/ourstory"],
-  ["Our success", "/about/oursuccess"],
+  ["Our Success", "/about/oursuccess"],
   ["Careers", "/careers"],
 ];
 
 export const countryLinks: NavLink[] = [
-  ["Dubai", "/countries/dubai"], ["Canada", "/countries/canada"],
-  ["UK", "/countries/uk"], ["Europe", "/countries/europe"],
-  ["USA", "/countries/usa"], ["Australia", "/countries/australia"],
-  ["Singapore", "/countries/singapore"],
+  ["Europe", "/countries/europe"], ["Ireland", "/countries/ireland"],
+  ["USA", "/countries/usa"], ["UK", "/countries/uk"],
 ];
 
 export const europeCountryLinks: NavLink[] = [

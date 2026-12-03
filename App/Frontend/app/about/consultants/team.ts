@@ -29,7 +29,7 @@ export const teamMembers: TeamMember[] = [
     ],
   },
   {
-    name: "Vanitha Jain",
+    name: "Vanita Jain",
     role: "Student Advisor",
     image: "/Leadership/Vanita.webp",
     position: "center 40%",
@@ -53,7 +53,7 @@ export const teamMembers: TeamMember[] = [
     expertise: "Business Growth Strategy | International Market Development | Strategic Institutional Partnerships | Education Innovation | Academic Programme Development | Career Navigation & Thought Leadership",
   },
   {
-    name: "Rakesh",
+    name: "Rakesh Kollure",
     role: "Manager: Student Admissions Executive",
     image: "/Leadership/Rakesh.webp",
     position: "center 32%",

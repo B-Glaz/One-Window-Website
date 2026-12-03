@@ -442,3 +442,39 @@
 - Added the NTU Coffee Chat as a folder-tab event card on `/events/in-person`; the card displays its NTU identity, Hyderabad location and 11–12 December dates and links to `/events/in-person/ntu02`. The listing continues to use the original shared events-directory blue gradient background and light/dark palette; `/events/virtual` and the NTU landing-page colours were not changed.
 - `/events/in-person/ntu02` reuses the complete `/events/ntu-2-0` landing-page implementation and metadata, so the hero, NTU details, registration form and supporting content stay in one source of truth while the original shared URL remains valid.
 - Browser verification confirmed the card opens the requested route and renders the full registration experience with zero console errors. Focused ESLint passes, and the production build succeeds with both event routes among 121 generated pages; the unrelated `metadataBase` warning remains.
+
+## 2026-12-03 — Featured country sequence
+
+- Reordered the featured Countries navigation list to Europe, Ireland, USA and UK.
+- Replaced the homepage destination carousel sequence with Europe, Ireland, USA, UK, Australia and Singapore. Each tab links directly to its matching local country route and uses the matching monument artwork; the former Dubai, Canada and All countries tabs were removed from this featured carousel only.
+- The complete country directory remains unchanged. Focused ESLint has 0 errors (the existing raw-image warning remains), and the production build succeeds with all 121 routes generated; the unrelated `metadataBase` warning remains.
+
+## 2026-12-03 — Mobile footer spacing
+
+- Added mobile safe-area breathing room below the footer so the fixed call bar cannot cover the copyright/legal line.
+- Stabilised the mobile call bar at a 58px minimum height with 44px touch targets, slightly smaller readable interface text and safe bottom spacing.
+- Centered and increased the mobile footer legal-line readability without changing any footer links or content. Production build succeeds with all 121 routes generated; only the existing `metadataBase` warning and footer raw-image lint warning remain.
+- Increased mobile social-link circles to 42px with 19px icons and wider spacing so the YouTube, Instagram, LinkedIn, X and Facebook controls remain legible and tappable on narrow screens. Targeted ESLint passes with the existing footer image warning; the follow-up production build compiled but the Windows TypeScript worker hit the environment's intermittent `spawn EPERM` limitation.
+- Added a final cascade-layer mobile override with explicit flex sizing and `!important` guards, preventing later global footer rules from shrinking the social controls back down. Targeted footer ESLint remains 0 errors with the existing image warning.
+- Removed the fixed 14px mobile call-bar offset so the bar now sits flush with the viewport edge; only a device safe-area inset is preserved, eliminating the visible white strip below it. Targeted footer ESLint still passes with the existing image warning.
+
+## 2026-12-03 — Europe destination artwork correction
+
+- Replaced the homepage Europe carousel card's generic house illustration with the existing premium Eiffel/Paris landmark cutout, keeping the card layout, destination route and carousel behaviour unchanged.
+- Reordered the homepage carousel to begin with USA, followed by UK, Australia, Singapore, Europe and Ireland, then added an All countries card that opens the complete navigation country directory.
+- Replaced the All countries card experiments with a purpose-built transparent atlas illustration in the carousel's dimensional navy, blue, coral, aqua and warm-gold visual language. The asset lives at `public/illustrations/all-countries-atlas.png`, contains no text or branding, and uses the same image bounds as the other destination artwork so it stays clear of the card UI.
+- Corrected the Europe country page hero artwork in both editable content sources to use the Europe destination photograph (`/countries/hero/europe.jpg`) instead of the legacy generic house illustration.
+- Refined the shared country hero resolver so Europe uses the Eiffel Tower treatment (`/countries/hero/france.jpg`), matching the landmark-led visual style requested while leaving every other country's hero mapping unchanged.
+- Updated the separate generated Europe guide source as well, replacing its remaining generic `monument-europe.svg` reference with the Eiffel landmark artwork so both Europe route variants are consistent.
+- Generated and installed a refined transparent atlas illustration for the All countries card at `public/illustrations/all-countries-atlas.png`, using the site's navy, aqua, coral, peach, lavender and warm-gold dimensional illustration language.
+- Replaced the first globe-style atlas with a flatter editorial folded-map illustration: clear continental shapes, restrained pins and travel routes, and no cartoon globe/cloud treatment.
+
+## 2026-12-03 — Apple-inspired design audit and first polish pass
+
+- Used the user-supplied Apple design notes as an ongoing design checklist and applied the project design-system and liquid-glass skills. The implementation keeps One Window's brand, page content and routes intact; Apple principles inform material restraint and interaction quality rather than copied UI.
+- Removed the dark-mode-only universal transition from `App/Frontend/app/globals.css`. It was applying background, color, border, shadow, opacity, transform and filter transitions to every element only in dark mode, creating asymmetric work on light-to-dark changes. Theme switching now uses a brief opacity crossfade, while route navigation retains its separate aperture reveal; the old theme clip-path is no longer used.
+- Replaced global Lucide icon choreography with a small consistent system: arrows move a couple of pixels on hover/focus, disclosure chevrons rotate only when their control opens, and reduced-motion settings disable animation. The section navigator uses one stateful chevron and now expands/collapses with a shorter, controlled easing curve.
+- Restricted frosted glass to floating navigation and transient controls, reduced its blur and saturation, removed the decorative refraction/sheens, and made content cards and country panels opaque. The destination picker no longer blurs its content.
+- Aligned shared split and thank-you panels to the 32px frame radius token; content panels use the 20px panel tier. Kept the Premium page's intentional arch motif and distinct branded composition.
+- Visually reviewed the local homepage, USA guide and destination picker in Chrome at `http://127.0.0.1:5173/`, `/countries/usa` and `/yourcountry`. Toggled dark-to-light and light-to-dark on the USA guide and confirmed both themes render; the initial dark preference was restored afterward. This was a visual review, not a performance profile or automated test run.
+- Apple HIG references: Materials, Icons, Design Principles and Layout. Follow-up priorities remain measured performance profiling, responsive review across more routes, and documenting source/methodology for homepage trust metrics before presenting them as proof.

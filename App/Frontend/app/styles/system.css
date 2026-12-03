@@ -19,7 +19,7 @@ h3 { font-size: clamp(18px, 1.4vw, 21px); letter-spacing: -.015em; }
   min-height: 48px;
   padding: 0 22px;
   gap: 8px;
-  border-radius: var(--radius-chip);
+  border-radius: var(--radius-chip); corner-shape: round;
   font: 600 15px/1 var(--font-interface);
   letter-spacing: 0;
   transition: transform 220ms var(--ease-out-soft), box-shadow 220ms var(--ease-out-soft), background var(--dur-2);
@@ -87,7 +87,7 @@ main:not(.home-page) h1 {
   width: 58px !important;
   height: 58px !important;
   border: 1px solid rgba(255, 255, 255, .6);
-  border-radius: 50% !important;
+  border-radius: 50% !important; corner-shape: round;
   background: rgba(255, 255, 255, .82) !important;
   color: var(--navy) !important;
   box-shadow: var(--shadow-md) !important;
