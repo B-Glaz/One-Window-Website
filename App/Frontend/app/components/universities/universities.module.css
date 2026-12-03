@@ -88,16 +88,17 @@
 .tile .logo { width: 100%; border: 0; border-radius: calc(var(--radius-panel) / 2); background: color-mix(in srgb, var(--pale) 60%, #fff); }
 .tile > span:last-child { color: var(--navy); font: 600 13.5px/1.35 var(--font-interface); }
 
-/* Night: pure white tiles glared on navy. They become a soft blue-grey porcelain with a
-   light top rim, the logos' own white backgrounds blend away into it (multiply), and the
-   strip's edges fade over a shorter distance so no half-faded tile reads as a white smear. */
+/* Night: dark glass tiles. The logo images carry their own white backgrounds, so the SVG
+   filter #logo-knockout (components/liquid-glass-filter.tsx) turns each into white ink on
+   transparent: the background vanishes and only the crest and lettering remain. */
 :global(html[data-theme="dark"]) .logo {
-  border-color: rgba(190, 225, 255, .18);
-  background: linear-gradient(180deg, #e4ecf6, #d3deec);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 8px 20px -14px rgba(0, 0, 0, .6);
+  border-color: rgba(190, 225, 255, .14);
+  background: linear-gradient(180deg, rgba(190, 225, 255, .09), rgba(190, 225, 255, .03));
+  box-shadow: inset 0 1px 0 rgba(190, 225, 255, .16), 0 8px 20px -14px rgba(0, 0, 0, .6);
 }
-:global(html[data-theme="dark"]) .logo img { mix-blend-mode: multiply; }
+:global(html[data-theme="dark"]) .logo img { filter: url(#logo-knockout); opacity: .86; }
+:global(html[data-theme="dark"]) .logo .wordmark { color: rgba(238, 244, 246, .85) !important; }
 :global(html[data-theme="dark"]) .scroller { mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
 :global(html[data-theme="dark"]) .tile { border-color: var(--dark-border, rgba(146, 211, 255, .22)); background: var(--dark-surface, #0a2142); }
 :global(html[data-theme="dark"]) .tile > span:last-child, :global(html[data-theme="dark"]) .wordmark { color: #eef4f6; }
-:global(html[data-theme="dark"]) :is(.tile, .logo) .wordmark { color: var(--navy); }
+:global(html[data-theme="dark"]) .tile .wordmark { color: rgba(238, 244, 246, .85); }

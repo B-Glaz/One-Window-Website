@@ -16,6 +16,13 @@ export function LiquidGlassFilter() {
           {/* A touch of chromatic lift where the light bends. */}
           <feColorMatrix in="bent" type="saturate" values="1.35" />
         </filter>
+        {/* Night logos: turns a logo printed on white into white ink on transparent.
+            Darker pixels become more opaque; the white background disappears. Used on the
+            university logo strip in dark mode (components/universities/universities.module.css). */}
+        <filter id="logo-knockout" colorInterpolationFilters="sRGB">
+          <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -0.2126 -0.7152 -0.0722 0 1" result="ink" />
+          <feComposite in="ink" in2="SourceAlpha" operator="in" />
+        </filter>
       </defs>
     </svg>
   );
