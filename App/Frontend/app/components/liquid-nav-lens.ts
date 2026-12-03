@@ -53,6 +53,7 @@ export function startLiquidNavLens(): () => void {
     const row = links.getBoundingClientRect();
     const box = target.getBoundingClientRect();
     const to = { x: box.left - row.left, y: box.top - row.top, w: box.width, h: box.height };
+    lens.classList.toggle("is-anchored", target === openTrigger());
     lens.style.top = `${to.y}px`;
     lens.style.height = `${to.h}px`;
 
@@ -65,7 +66,7 @@ export function startLiquidNavLens(): () => void {
       current = target;
       return;
     }
-    if (target === current && !move) return;
+    if (target === current) return;
 
     const from = presentation();
     move?.cancel();

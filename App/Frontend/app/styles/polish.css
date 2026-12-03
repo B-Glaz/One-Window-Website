@@ -343,6 +343,15 @@ html[data-theme="dark"] .site-header .nav-cta { background: rgba(46, 163, 242, .
   opacity: .7;
 }
 .nav-lens.is-shown { opacity: 1; scale: 1; }
+/* Hovering: clear glass, barely there. */
+.nav-lens:not(.is-anchored) { background: rgba(255, 255, 255, .12); }
+.nav-lens:not(.is-anchored)::before { opacity: .45; }
+/* Parked under an open menu: a soft blue tint ties it to the panel. */
+.nav-lens.is-anchored { background: rgba(12, 113, 195, .14); transition: opacity 180ms var(--ease-out-soft), scale 260ms var(--ease-out-soft), background-color 240ms var(--ease-out-soft); }
+html[data-theme="dark"] .nav-lens:not(.is-anchored) { background: rgba(190, 225, 255, .06); }
+html[data-theme="dark"] .nav-lens.is-anchored { background: rgba(46, 163, 242, .26); }
+/* The panel's little connector tab fought the lens; the lens now marks the open item. */
+.site-header .nav-links.has-nav-lens .nav-menu-panel::before { content: none; }
 .site-header .nav-links.has-nav-lens .nav-menu.is-open .nav-menu-trigger { color: var(--navy); }
 html[data-theme="dark"] .nav-lens {
   background: rgba(190, 225, 255, .14);
