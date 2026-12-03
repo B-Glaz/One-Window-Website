@@ -55,11 +55,14 @@
   --space-8: 64px;
 
   /* Corner radius by hierarchy — never one radius for everything */
-  --radius-frame: 32px;
-  --radius-panel: 20px;
-  --radius-control: 12px;
+  --radius-frame: calc(32px * var(--corner-k));
+  --radius-panel: calc(20px * var(--corner-k));
+  --radius-control: calc(12px * var(--corner-k));
   --radius-chip: 999px;
-  --radius: 24px; /* legacy; migrate usages to the scale above */
+  --radius: calc(24px * var(--corner-k)); /* legacy; migrate usages to the scale above */
+  /* Apple continuous corners: a radius r is drawn 1.5287r long with superellipse(1.75)
+     (fit to iOS UIBezierPath, 0.27% error), so it looks the same size but blends in. */
+  --corner-k: 1;
 
   /* Motion */
   --dur-1: 120ms;
@@ -68,6 +71,8 @@
   --dur-4: 700ms;
   --ease-out-soft: cubic-bezier(.22, 1, .36, 1);
   --ease-spring: cubic-bezier(.2, .8, .2, 1);
+  /* A real damped spring (slight 2% overshoot, then settles), sampled for CSS. */
+  --ease-spring-soft: linear(0, 0.045, 0.15, 0.283, 0.422, 0.554, 0.669, 0.766, 0.844, 0.903, 0.947, 0.978, 0.998, 1.011, 1.017, 1.02, 1.02, 1.018, 1.015, 1.013, 1.01, 1.008, 1.005, 1.004, 1.002, 1.001, 1.001, 1);
   --stagger: 40ms;
 }
 
@@ -87,7 +92,7 @@
    Mirrors innerRadius() in app/lib/inner-radius.ts. */
 .nest > * {
   --R: var(--r-parent, var(--radius-panel));
-  --gap: var(--d, 0px);
+  --gap: calc(var(--d, 0px) * var(--corner-k));
   --r-own: var(--radius-control);
   --step: clamp(0px, (var(--gap) - var(--R) + 1px) * 1000, 100000px);
   --r: calc(
@@ -96,4 +101,9 @@
     - min(var(--step), max(0px, var(--R) / 2 - var(--r-own)))
   );
   border-radius: var(--r);
+}
+
+@supports (corner-shape: superellipse(1.75)) {
+  :root { --corner-k: 1.5287; }
+  *, *::before, *::after { corner-shape: superellipse(1.75); }
 }

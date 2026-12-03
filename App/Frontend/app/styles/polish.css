@@ -108,9 +108,14 @@ html[data-theme="dark"] {
 
 /* Glass materialises: blur and position arrive together, short and calm. */
 @media (prefers-reduced-motion: no-preference) {
-  .nav-menu-panel { transition: opacity 200ms var(--ease-out-soft), transform 200ms var(--ease-out-soft), filter 200ms var(--ease-out-soft), visibility 0s linear 200ms !important; }
+  /* Closing: quick and plain, no bounce. */
+  .nav-menu-panel { transition: opacity 160ms var(--ease-out-soft), transform 200ms var(--ease-out-soft), filter 160ms var(--ease-out-soft), visibility 0s linear 200ms !important; }
   .nav-menu-panel[aria-hidden="true"] { filter: blur(6px); }
-  .nav-menu-panel[aria-hidden="false"] { filter: none; transition-delay: 0s !important; }
+  /* Opening: the panel unfolds on a spring; light and blur arrive first, shape settles last. */
+  .nav-menu-panel[aria-hidden="false"] {
+    filter: none;
+    transition: opacity 180ms var(--ease-out-soft), filter 220ms var(--ease-out-soft), transform 560ms var(--ease-spring-soft), visibility 0s !important;
+  }
 }
 
 /* Reduce transparency → solid, quiet surfaces. Increase contrast → solid with a visible edge. */
@@ -325,7 +330,7 @@ html[data-theme="dark"] .site-header .nav-cta { background: rgba(46, 163, 242, .
   opacity: 0;
   scale: .3 1;
   pointer-events: none;
-  transition: opacity 160ms var(--ease-out-soft), scale 320ms var(--ease-spring);
+  transition: opacity 160ms var(--ease-out-soft), scale 520ms var(--ease-spring-soft);
 }
 .nav-lens.is-shown { opacity: 1; scale: 1 1; }
 .site-header .nav-links.has-nav-lens .nav-menu.is-open .nav-menu-trigger { color: var(--blue); }
