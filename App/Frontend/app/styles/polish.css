@@ -319,7 +319,7 @@ html[data-theme="dark"] .site-header .nav-cta { background: rgba(46, 163, 242, .
   z-index: 2;
   width: 0;
   height: 3px;
-  border-radius: var(--radius-chip);
+  border-radius: var(--radius-chip); corner-shape: round;
   background: linear-gradient(90deg, color-mix(in srgb, var(--blue) 75%, #fff), color-mix(in srgb, var(--sky) 70%, #fff));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 1px 6px rgba(46, 163, 242, .3);
   opacity: 0;
@@ -344,42 +344,29 @@ html[data-theme="dark"] .site-header .nav-links.has-nav-lens .nav-menu.is-open .
 /* The panel's little connector tab fought the lens; the lens now marks the open item. */
 .site-header .nav-links.has-nav-lens .nav-menu-panel::before { content: none; }
 
-/* ══ Menu items: a Liquid Glass drop on hover ═════════════════════════
-   The panel is nearly opaque, so a real backdrop blur would see nothing;
-   the glass is drawn instead: a clear blue-tinted body, a bright top rim,
-   a sheen on the upper half and a soft caustic underneath. */
-.nav-menu-panel a:not(.nav-directory-link, .nav-section-start)::before {
-  content: "";
+/* ══ Menu items: one soft highlight that glides between them ══════════
+   Moved by components/liquid-nav-lens.ts (startMenuGlide). */
+.nav-menu-panel.has-glide { isolation: isolate; }
+@media (hover: hover) and (pointer: fine) {
+  .nav-menu-panel.has-glide a:hover { background: transparent; box-shadow: none; color: var(--navy); }
+}
+.nav-item-glide {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   z-index: -1;
-  border-radius: inherit;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 55%),
-    radial-gradient(120% 140% at 50% 120%, rgba(46, 163, 242, .22), rgba(46, 163, 242, 0) 70%),
-    rgba(12, 113, 195, .07);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    inset 0 0 0 1px rgba(12, 113, 195, .14),
-    inset 0 -6px 12px -8px rgba(12, 113, 195, .28),
-    0 8px 18px -12px rgba(12, 51, 105, .4);
+  border-radius: var(--radius-control);
+  background: linear-gradient(180deg, #f3f8ff, #eaf2fd);
+  box-shadow: inset 0 0 0 1px rgba(12, 113, 195, .1), 0 1px 2px rgba(20, 51, 105, .06);
   opacity: 0;
-  scale: .94 .8;
-  transition: opacity 180ms var(--ease-out-soft), scale 380ms var(--ease-spring);
+  pointer-events: none;
+  transition: opacity 160ms var(--ease-out-soft);
 }
-.nav-menu-panel a:not(.nav-directory-link, .nav-section-start) { isolation: isolate; }
-@media (hover: hover) and (pointer: fine) {
-  .nav-menu-panel a:not(.nav-directory-link, .nav-section-start):hover { background: transparent; box-shadow: none; color: var(--blue); }
-  .nav-menu-panel a:not(.nav-directory-link, .nav-section-start):hover::before { opacity: 1; scale: 1 1; }
-}
-.nav-menu-panel a:not(.nav-directory-link, .nav-section-start):active::before { scale: .97 .9; transition-duration: 90ms; }
-html[data-theme="dark"] .nav-menu-panel a:not(.nav-directory-link, .nav-section-start)::before {
-  background:
-    linear-gradient(180deg, rgba(190, 225, 255, .22), rgba(190, 225, 255, 0) 55%),
-    radial-gradient(120% 140% at 50% 120%, rgba(107, 212, 242, .25), rgba(107, 212, 242, 0) 70%),
-    rgba(107, 212, 242, .06);
-  box-shadow: inset 0 1px 0 rgba(190, 225, 255, .45), inset 0 0 0 1px rgba(190, 225, 255, .14), 0 8px 18px -12px rgba(0, 0, 0, .7);
+.nav-item-glide.is-shown { opacity: 1; }
+html[data-theme="dark"] .nav-item-glide {
+  background: rgba(190, 225, 255, .08);
+  box-shadow: inset 0 0 0 1px rgba(190, 225, 255, .12);
 }
 @media (hover: hover) and (pointer: fine) {
-  html[data-theme="dark"] .nav-menu-panel a:not(.nav-directory-link, .nav-section-start):hover { background: transparent; color: var(--aqua); }
+  html[data-theme="dark"] .nav-menu-panel.has-glide a:hover { background: transparent; color: #fff; }
 }

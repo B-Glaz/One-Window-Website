@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { startLiquidNavLens } from "./liquid-nav-lens";
+import { startLiquidNavLens, startMenuGlide } from "./liquid-nav-lens";
 
 const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const awayTitle = "Your future is still in view · One Window";
@@ -125,7 +125,7 @@ export function SiteDetails() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const cleanups = [navOnScroll(), pointerDetails(), awayTabTitle(), startLiquidNavLens()];
+    const cleanups = [navOnScroll(), pointerDetails(), awayTabTitle(), startLiquidNavLens(), startMenuGlide()];
     return () => cleanups.forEach((stop) => stop());
   }, []);
 

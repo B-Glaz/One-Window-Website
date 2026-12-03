@@ -112,3 +112,64 @@ export function startLiquidNavLens(): () => void {
     lens.remove();
   };
 }
+
+/** One highlight per menu panel that glides between items on a spring as the pointer moves. */
+export function startMenuGlide(): () => void {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return () => {};
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const GLIDE = springEasing(0.82, 1.3);
+  const cleanups: Array<() => void> = [];
+
+  document.querySelectorAll<HTMLElement>(".site-header .nav-menu-panel").forEach((panel) => {
+    const glide = document.createElement("span");
+    glide.className = "nav-item-glide";
+    glide.setAttribute("aria-hidden", "true");
+    panel.insertBefore(glide, panel.firstChild);
+    panel.classList.add("has-glide");
+    let current: HTMLElement | null = null;
+
+    const frame = (item: HTMLElement) => {
+      const p = panel.getBoundingClientRect();
+      const b = item.getBoundingClientRect();
+      // The panel may be mid-scale while opening; divide it out.
+      const s = p.width / panel.offsetWidth || 1;
+      return { x: (b.left - p.left) / s, y: (b.top - p.top) / s, w: b.width / s, h: b.height / s };
+    };
+    const apply = (f: { x: number; y: number; w: number; h: number }) =>
+      `translate(${f.x}px, ${f.y}px)`;
+
+    const onOver = (event: PointerEvent) => {
+      const item = (event.target as Element).closest<HTMLElement>("a");
+      if (!item || !panel.contains(item) || item === current) return;
+      const to = frame(item);
+      const from = current && !still ? frame(glide) : null;
+      glide.style.transform = apply(to);
+      glide.style.width = `${to.w}px`;
+      glide.style.height = `${to.h}px`;
+      glide.classList.add("is-shown");
+      if (from) {
+        glide.animate(
+          [
+            { transform: apply(from), width: `${from.w}px`, height: `${from.h}px` },
+            { transform: apply(to), width: `${to.w}px`, height: `${to.h}px` },
+          ],
+          { duration: 380, easing: GLIDE },
+        );
+      }
+      current = item;
+    };
+    const onLeave = () => {
+      glide.classList.remove("is-shown");
+      current = null;
+    };
+    panel.addEventListener("pointerover", onOver);
+    panel.addEventListener("pointerleave", onLeave);
+    cleanups.push(() => {
+      panel.removeEventListener("pointerover", onOver);
+      panel.removeEventListener("pointerleave", onLeave);
+      panel.classList.remove("has-glide");
+      glide.remove();
+    });
+  });
+  return () => cleanups.forEach((cleanup) => cleanup());
+}
