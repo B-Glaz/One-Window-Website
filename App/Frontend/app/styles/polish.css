@@ -191,9 +191,8 @@ html[data-theme="dark"] .consultant-home-copy p { color: #c3d2e6; }
 /* Labels in sentence case, not tracked capitals. */
 .orbit-card small { letter-spacing: .01em; text-transform: none; font-size: 13px; }
 
-/* Carousel dots: small to see, 44px to tap. */
-.orbit-dots button { position: relative; }
-.orbit-dots button::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; translate: -50% -50%; }
+/* Carousel dots: small to see, wide enough to tap (the dot itself is the button's ::after). */
+.orbit-dots button { width: 26px; height: 40px; }
 .site-search-trigger { width: 44px; height: 44px; }
 
 /* ══ 6. Calmer motion ════════════════════════════════════════ */
@@ -418,3 +417,19 @@ html[data-theme="dark"] .nav-item-glide {
 }
 .button-secondary:active { scale: .97; }
 @media (prefers-reduced-motion: reduce) { .button-secondary::after { display: none; } }
+
+/* ══ Home destination carousel ═══════════════════════════════════════
+   The neighbours were faded to 22% and read as washed-out ghosts; they now sit
+   back at ~70%, slightly smaller and softer, so the centre card still leads.
+   The orbit behind them is a fine line that fades out, not a heavy disc. */
+.home-page .orbit-card { opacity: min(1, calc(var(--opacity) * 3.2)); }
+.home-page .orbit-stage::before {
+  border: 0;
+  box-shadow: none;
+  background: none;
+  -webkit-mask: linear-gradient(180deg, #000 0%, #000 30%, transparent 62%);
+  mask: linear-gradient(180deg, #000 0%, #000 30%, transparent 62%);
+  outline: 1px solid rgba(12, 113, 195, .14);
+  outline-offset: -1px;
+  border-radius: 50%;
+}
