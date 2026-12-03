@@ -214,3 +214,89 @@ html[data-theme="dark"] .consultant-home-copy p { color: #c3d2e6; }
    and sheen — the same choice Apple makes for menus that hold text. */
 .nav-menu-panel { background: rgba(255, 255, 255, .97) !important; }
 html[data-theme="dark"] .nav-menu-panel { background: rgba(10, 28, 60, .97) !important; }
+
+/* ══ Header: frosted bar, Liquid Glass buttons ═══════════════
+   The bar itself is quiet frosted glass — an even frost and a hairline edge, nothing
+   catching the eye. The three actions on it (search, theme, Free consultation) are the
+   Liquid Glass: they carry the rim, the sheen and the colour lift, so they read as
+   pressable objects resting on the frost. */
+.site-header .nav-pill {
+  background: rgba(255, 255, 255, .86) !important; /* neutral white frost over light and navy sections alike */
+  -webkit-backdrop-filter: blur(24px) saturate(1.05) !important;
+  backdrop-filter: blur(24px) saturate(1.05) !important;
+  border: 1px solid rgba(20, 51, 105, .08) !important;
+  box-shadow: 0 8px 24px -16px rgba(11, 31, 75, .28) !important;
+}
+.site-header .nav-pill::before, .site-header .nav-pill::after { content: none !important; }
+html[data-theme="dark"] .site-header .nav-pill {
+  background: rgba(8, 26, 56, .74) !important;
+  border-color: rgba(146, 211, 255, .14) !important;
+  box-shadow: 0 10px 28px -16px rgba(0, 0, 0, .7) !important;
+}
+
+/* Liquid Glass buttons. */
+.site-header :is(.site-search-trigger, .theme-toggle, .nav-cta) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 0 !important;
+  -webkit-backdrop-filter: blur(10px) saturate(1.9) brightness(1.06) !important;
+  backdrop-filter: blur(10px) saturate(1.9) brightness(1.06) !important;
+  transition: scale 120ms var(--ease-out-soft), box-shadow 200ms var(--ease-out-soft), background-color 200ms var(--ease-out-soft) !important;
+}
+.site-header :is(.site-search-trigger, .theme-toggle) {
+  background: rgba(255, 255, 255, .38) !important;
+  color: var(--navy);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .95),
+    inset 0 -1px 0 rgba(20, 51, 105, .08),
+    inset 0 0 0 1px rgba(255, 255, 255, .45),
+    inset 0 -8px 14px -10px rgba(20, 51, 105, .18),
+    0 4px 12px -6px rgba(11, 31, 75, .25) !important;
+}
+.site-header .nav-cta {
+  background: rgba(20, 51, 105, .86) !important;
+  color: #fff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .45),
+    inset 0 -1px 0 rgba(0, 0, 0, .18),
+    inset 0 0 0 1px rgba(255, 255, 255, .12),
+    inset 0 -10px 16px -10px rgba(46, 163, 242, .55),
+    0 6px 16px -8px rgba(11, 31, 75, .55) !important;
+}
+/* The sheen: a curved highlight across the top half of each button. */
+.site-header :is(.site-search-trigger, .theme-toggle, .nav-cta)::before {
+  content: "";
+  position: absolute;
+  inset: 1px 1px 50% 1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0));
+  opacity: .75;
+  pointer-events: none;
+}
+.site-header .nav-cta::before { opacity: .32; }
+
+@media (hover: hover) and (pointer: fine) {
+  .site-header :is(.site-search-trigger, .theme-toggle):hover { background: rgba(255, 255, 255, .6) !important; }
+  .site-header .nav-cta:hover { background: rgba(20, 51, 105, .95) !important; }
+}
+.site-header :is(.site-search-trigger, .theme-toggle, .nav-cta):active { scale: .95; }
+
+html[data-theme="dark"] .site-header :is(.site-search-trigger, .theme-toggle) {
+  background: rgba(190, 225, 255, .12) !important;
+  color: #eef4f6;
+  box-shadow:
+    inset 0 1px 0 rgba(190, 225, 255, .4),
+    inset 0 0 0 1px rgba(190, 225, 255, .14),
+    inset 0 -8px 14px -10px rgba(0, 0, 0, .5),
+    0 4px 12px -6px rgba(0, 0, 0, .6) !important;
+}
+html[data-theme="dark"] .site-header :is(.site-search-trigger, .theme-toggle)::before { opacity: .18; }
+html[data-theme="dark"] .site-header .nav-cta { background: rgba(46, 163, 242, .3) !important; }
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-header .nav-pill, .site-header :is(.site-search-trigger, .theme-toggle, .nav-cta) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .site-header .nav-pill { background: #fff !important; }
+  .site-header :is(.site-search-trigger, .theme-toggle, .nav-cta)::before { display: none; }
+}
