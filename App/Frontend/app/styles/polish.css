@@ -551,3 +551,54 @@ html[data-theme="dark"] .orbit-card .country-count::before { opacity: .15; }
   height: auto !important;
   background: linear-gradient(180deg, rgba(11, 37, 80, 0) 50%, rgba(11, 37, 80, .42)) !important;
 }
+
+/* ══ Phones and touch screens: same look, lighter work ═══════════════
+   Every live blur re-reads and re-blurs what is behind it on each frame of a scroll.
+   On phones only the few surfaces that float over moving content keep it (header,
+   menus, search, call bar). Small decorations get a matching solid tint instead, the
+   SVG refraction band is skipped, and moving cards never blur. */
+@media (hover: none), (max-width: 760px) {
+  :is(.nav-pill, .orbit-controls, .site-search, nav[aria-label$="study guide sections"])::before {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    display: none;
+  }
+  .home-page .orbit-controls,
+  .orbit-card .country-count,
+  .testimonial-play,
+  .site-header :is(.site-search-trigger, .theme-toggle) {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .home-page .orbit-controls, .orbit-card .country-count { background: rgba(255, 255, 255, .9) !important; }
+  .site-header :is(.site-search-trigger, .theme-toggle) { background: rgba(255, 255, 255, .7) !important; }
+  .orbit-card .card-arrow { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: var(--navy) !important; }
+  html .home-page .orbit-card { filter: saturate(calc(1 - min(1, var(--far)) * .4)); }
+  html[data-theme="dark"] .home-page .orbit-controls,
+  html[data-theme="dark"] .orbit-card .country-count { background: rgba(16, 40, 82, .92) !important; }
+  html[data-theme="dark"] .site-header :is(.site-search-trigger, .theme-toggle) { background: rgba(190, 225, 255, .12) !important; }
+}
+
+/* Narrow phones (≤ 400px): the header holds logo, search, Free consultation and the menu.
+   The dark-mode switch moves into the menu (components/navigation.tsx) so nothing is cut off. */
+.nav-mobile-theme { display: none; }
+@media (max-width: 400px) {
+  .site-header .nav-actions .theme-toggle { display: none !important; }
+  .nav-mobile-theme {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border-top: 1px solid var(--line);
+    color: var(--navy);
+    font: 600 15px/1.2 var(--font-interface);
+  }
+  .nav-mobile-theme .theme-toggle { display: grid !important; place-items: center; width: 40px; height: 40px; }
+  html[data-theme="dark"] .nav-mobile-theme { color: #eef4f6; border-color: rgba(190, 225, 255, .14); }
+}
+
+/* Phones: the carousel cards themselves stop blurring their backdrop (seven live blurs while sliding). */
+@media (hover: none), (max-width: 760px) {
+  html .home-page .orbit-card { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}

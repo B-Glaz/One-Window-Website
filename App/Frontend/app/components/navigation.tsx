@@ -76,7 +76,7 @@ const mobileSections = [
   ["Events", eventLinks],
 ] as const;
 
-function MobileMenu() {
+function MobileMenu({ showThemeToggle }: { showThemeToggle: boolean }) {
   const [open, setOpen] = useState(false);
   const [section, setSection] = useState<(typeof mobileSections)[number] | null>(null);
   // "All countries" links elsewhere on the site open this menu on its Countries screen (phones only).
@@ -158,6 +158,13 @@ function MobileMenu() {
               <span>Premium Mentorship</span>
               <ChevronRight aria-hidden="true" size={17} />
             </Link>
+            {/* On narrow phones the header has no room for this switch, so it lives here. */}
+            {showThemeToggle ? (
+              <div className="nav-mobile-theme">
+                <span>Dark mode</span>
+                <ThemeToggle />
+              </div>
+            ) : null}
           </div>
           <div className="nav-mobile-screen nav-mobile-nested" aria-hidden={!section}>
             <button className="nav-mobile-back" onClick={() => setSection(null)} ref={back} tabIndex={open && section ? 0 : -1} type="button">
@@ -276,7 +283,7 @@ export function Navigation({ disableThemeToggle = false, counsellingHref = "/#co
           {!disableThemeToggle ? <ThemeToggle /> : null}
           <Link className="nav-cta" href={counsellingHref}>Free consultation</Link>
         </div>
-        <MobileMenu />
+        <MobileMenu showThemeToggle={!disableThemeToggle} />
       </nav>
     </header>
   );
