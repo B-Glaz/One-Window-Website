@@ -3,52 +3,114 @@
    Loaded last, so these rules settle every earlier one.
    ───────────────────────────────────────────────────────────── */
 
-/* ══ 1. Floating surfaces ═════════════════════════════════════
-   Keep translucency on navigation and transient controls. Content cards use
-   solid surfaces for legibility and to avoid repeatedly compositing blurred
-   regions while the page scrolls. */
+/* ══ 1. Liquid Glass ══════════════════════════════════════════
+   Glass belongs to the floating layer only: the header, menus, search,
+   the call bar and the carousel controls. Content cards are solid.
+   Each surface has four parts:
+     • a tint with a strong saturation lift (the colour behind glows through)
+     • a specular rim: bright top edge, softer sides, faint bottom (light catching thick glass)
+     • an inner sheen: a diagonal highlight, as on a curved surface
+     • refraction at the rim (Chromium): the backdrop is bent through #lg-refract
+   Three densities, as in Apple's system:
+     clear   — small controls; little tint, content shows through
+     bar     — the header; denser, because it carries text over any section
+     regular — menus and dialogs; densest, so long text stays easy to read
+   Legibility first: every surface that carries text is dense enough for 4.5:1. */
 
 :root {
-  --lg-clear: rgba(255, 255, 255, .76);
-  --lg-regular: rgba(250, 252, 255, .96);
-  --lg-bar: rgba(250, 252, 255, .9);
-  --lg-blur: blur(10px) saturate(1.2);
-  --lg-edge: rgba(20, 51, 105, .14);
-  --lg-lift: 0 10px 28px -18px rgba(11, 31, 75, .38), 0 2px 5px rgba(11, 31, 75, .06);
+  --lg-clear: rgba(255, 255, 255, .32);
+  --lg-bar: rgba(255, 255, 255, .62);
+  --lg-regular: rgba(255, 255, 255, .9);
+  --lg-blur-strong: blur(30px) saturate(1.8) brightness(1.04); /* menus: what is behind becomes colour, not shapes */
+  --lg-blur: blur(16px) saturate(1.9) brightness(1.05);
+  --lg-rim:
+    inset 0 1px 0 rgba(255, 255, 255, .95),
+    inset 0 -1px 0 rgba(255, 255, 255, .25),
+    inset 1px 0 0 rgba(255, 255, 255, .5),
+    inset -1px 0 0 rgba(255, 255, 255, .3),
+    inset 0 0 24px rgba(255, 255, 255, .25);
+  --lg-lift: 0 12px 32px -14px rgba(11, 31, 75, .32), 0 2px 6px rgba(11, 31, 75, .08);
+  --lg-sheen: linear-gradient(135deg, rgba(255, 255, 255, .6) 0%, rgba(255, 255, 255, .1) 36%, transparent 55%, rgba(255, 255, 255, .14) 100%);
 }
 html[data-theme="dark"] {
-  --lg-clear: rgba(9, 34, 69, .86);
-  --lg-regular: rgba(8, 31, 64, .97);
-  --lg-bar: rgba(7, 28, 59, .93);
-  --lg-edge: rgba(146, 211, 255, .24);
-  --lg-lift: 0 12px 30px -18px rgba(0, 0, 0, .76), 0 2px 5px rgba(0, 0, 0, .24);
+  --lg-clear: rgba(10, 28, 60, .4);
+  --lg-bar: rgba(10, 28, 60, .66);
+  --lg-regular: rgba(10, 28, 60, .9);
+  --lg-rim:
+    inset 0 1px 0 rgba(190, 225, 255, .4),
+    inset 0 -1px 0 rgba(190, 225, 255, .1),
+    inset 1px 0 0 rgba(190, 225, 255, .22),
+    inset -1px 0 0 rgba(190, 225, 255, .12),
+    inset 0 0 24px rgba(120, 180, 255, .1);
+  --lg-lift: 0 14px 36px -14px rgba(0, 0, 0, .7), 0 2px 6px rgba(0, 0, 0, .3);
+  --lg-sheen: linear-gradient(135deg, rgba(190, 225, 255, .24) 0%, rgba(190, 225, 255, .05) 40%, transparent 60%);
 }
 
 :is(.nav-pill, .orbit-controls, .site-search-trigger, nav[aria-label$="study guide sections"]),
 :is(.nav-menu-panel, .nav-mobile-panel, .site-search) {
   isolation: isolate;
-  border: 1px solid var(--lg-edge) !important;
+  border-color: transparent !important;
   -webkit-backdrop-filter: var(--lg-blur) !important;
   backdrop-filter: var(--lg-blur) !important;
-  box-shadow: var(--lg-lift) !important;
+  box-shadow: var(--lg-rim), var(--lg-lift) !important;
 }
 :is(.orbit-controls, .site-search-trigger) { background: var(--lg-clear) !important; }
 :is(.nav-pill, nav[aria-label$="study guide sections"]) { background: var(--lg-bar) !important; }
-:is(.nav-menu-panel, .nav-mobile-panel, .site-search) { background: var(--lg-regular) !important; }
+:is(.nav-menu-panel, .nav-mobile-panel, .site-search) {
+  background: var(--lg-regular) !important;
+  -webkit-backdrop-filter: var(--lg-blur-strong) !important;
+  backdrop-filter: var(--lg-blur-strong) !important;
+}
 :is(.nav-pill, .orbit-controls, .site-search, nav[aria-label$="study guide sections"]) { position: relative; }
 
-/* The phone call bar stays legible over imagery with a restrained blur. */
-.mobile-call-bar {
-  background: rgba(20, 51, 105, .92) !important;
-  -webkit-backdrop-filter: blur(8px) saturate(1.12) !important;
-  backdrop-filter: blur(8px) saturate(1.12) !important;
-  box-shadow: 0 8px 24px -14px rgba(6, 21, 45, .62) !important;
+/* The inner sheen. */
+:is(.nav-pill, .orbit-controls, .nav-menu-panel, .site-search, nav[aria-label$="study guide sections"])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--lg-sheen);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
 }
 
-/* Menus enter with a short opacity/position change; no blur animation. */
+/* Refraction at the rim: the outer 10px band bends the backdrop through #lg-refract
+   (components/liquid-glass-filter.tsx). Browsers that cannot filter a backdrop through
+   SVG drop this declaration and keep the frosted glass. */
+:is(.nav-pill, .orbit-controls, .site-search, nav[aria-label$="study guide sections"])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 10px;
+  border-radius: inherit;
+  -webkit-backdrop-filter: url(#lg-refract) blur(1px);
+  backdrop-filter: url(#lg-refract) blur(1px);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* The phone call bar: navy Liquid Glass, deep enough for white text. */
+.mobile-call-bar {
+  isolation: isolate;
+  background: rgba(20, 51, 105, .78) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.8) !important;
+  backdrop-filter: blur(16px) saturate(1.8) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .38),
+    inset 0 -1px 0 rgba(255, 255, 255, .08),
+    inset 0 0 18px rgba(120, 180, 255, .14),
+    0 16px 40px -16px rgba(6, 21, 45, .6) !important;
+}
+
+/* Glass materialises: blur and position arrive together, short and calm. */
 @media (prefers-reduced-motion: no-preference) {
-  .nav-menu-panel { transition: opacity 180ms var(--ease-out-soft), transform 180ms var(--ease-out-soft), visibility 0s linear 180ms !important; }
-  .nav-menu-panel[aria-hidden="false"] { transition-delay: 0s !important; }
+  .nav-menu-panel { transition: opacity 200ms var(--ease-out-soft), transform 200ms var(--ease-out-soft), filter 200ms var(--ease-out-soft), visibility 0s linear 200ms !important; }
+  .nav-menu-panel[aria-hidden="true"] { filter: blur(6px); }
+  .nav-menu-panel[aria-hidden="false"] { filter: none; transition-delay: 0s !important; }
 }
 
 /* Reduce transparency → solid, quiet surfaces. Increase contrast → solid with a visible edge. */
@@ -56,14 +118,16 @@ html[data-theme="dark"] {
   :is(.nav-pill, .orbit-controls, .site-search-trigger, .nav-menu-panel, .nav-mobile-panel, .site-search, .mobile-call-bar, nav[aria-label$="study guide sections"]) {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
-    background: var(--lg-regular) !important;
+    background: #fff !important;
   }
   .mobile-call-bar { background: var(--navy) !important; }
   html[data-theme="dark"] :is(.nav-pill, .orbit-controls, .site-search-trigger, .nav-menu-panel, .nav-mobile-panel, .site-search, nav[aria-label$="study guide sections"]) { background: #0a2142 !important; }
+  :is(.nav-pill, .orbit-controls, .nav-menu-panel, .site-search, nav[aria-label$="study guide sections"])::after,
+  :is(.nav-pill, .orbit-controls, .site-search, nav[aria-label$="study guide sections"])::before { display: none; }
 }
 @media (prefers-contrast: more) {
   :is(.nav-pill, .orbit-controls, .nav-menu-panel, .nav-mobile-panel, .site-search, nav[aria-label$="study guide sections"]) {
-    background: var(--lg-regular) !important;
+    background: #fff !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     box-shadow: 0 0 0 1.5px var(--navy) !important;
@@ -144,3 +208,9 @@ html[data-theme="dark"] .consultant-home-copy p { color: #c3d2e6; }
   .site-header .nav-cta { padding: 0 14px; font-size: 13px; }
   html[data-callbar] .site-header .nav-cta { display: none; }
 }
+
+/* Menus live inside the header, and a blurred element cannot blur through its parent's glass
+   (the parent becomes the "backdrop root"). So menus are near-opaque, keeping the glass rim
+   and sheen — the same choice Apple makes for menus that hold text. */
+.nav-menu-panel { background: rgba(255, 255, 255, .97) !important; }
+html[data-theme="dark"] .nav-menu-panel { background: rgba(10, 28, 60, .97) !important; }
