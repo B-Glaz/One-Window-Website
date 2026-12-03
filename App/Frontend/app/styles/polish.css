@@ -543,3 +543,11 @@ html[data-theme="dark"] .orbit-card .country-count::before { opacity: .15; }
   .home-page .consultant-home-cards { grid-template-rows: none; }
   .home-page .consultant-home-card { grid-template-rows: none; grid-row: auto; }
 }
+
+/* Video thumbnails: two overlay rules combined into a 42%-tall band whose dark edge
+   drew a hard line across the picture. One soft fade over the whole frame instead. */
+.testimonial-thumbnail::after {
+  inset: 0 !important;
+  height: auto !important;
+  background: linear-gradient(180deg, rgba(11, 37, 80, 0) 50%, rgba(11, 37, 80, .42)) !important;
+}
