@@ -343,3 +343,43 @@ html[data-theme="dark"] .site-header .nav-links.has-nav-lens .nav-menu.is-open .
 
 /* The panel's little connector tab fought the lens; the lens now marks the open item. */
 .site-header .nav-links.has-nav-lens .nav-menu-panel::before { content: none; }
+
+/* ══ Menu items: a Liquid Glass drop on hover ═════════════════════════
+   The panel is nearly opaque, so a real backdrop blur would see nothing;
+   the glass is drawn instead: a clear blue-tinted body, a bright top rim,
+   a sheen on the upper half and a soft caustic underneath. */
+.nav-menu-panel a:not(.nav-directory-link, .nav-section-start)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 55%),
+    radial-gradient(120% 140% at 50% 120%, rgba(46, 163, 242, .22), rgba(46, 163, 242, 0) 70%),
+    rgba(12, 113, 195, .07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 0 0 1px rgba(12, 113, 195, .14),
+    inset 0 -6px 12px -8px rgba(12, 113, 195, .28),
+    0 8px 18px -12px rgba(12, 51, 105, .4);
+  opacity: 0;
+  scale: .94 .8;
+  transition: opacity 180ms var(--ease-out-soft), scale 380ms var(--ease-spring);
+}
+.nav-menu-panel a:not(.nav-directory-link, .nav-section-start) { isolation: isolate; }
+@media (hover: hover) and (pointer: fine) {
+  .nav-menu-panel a:not(.nav-directory-link, .nav-section-start):hover { background: transparent; box-shadow: none; color: var(--blue); }
+  .nav-menu-panel a:not(.nav-directory-link, .nav-section-start):hover::before { opacity: 1; scale: 1 1; }
+}
+.nav-menu-panel a:not(.nav-directory-link, .nav-section-start):active::before { scale: .97 .9; transition-duration: 90ms; }
+html[data-theme="dark"] .nav-menu-panel a:not(.nav-directory-link, .nav-section-start)::before {
+  background:
+    linear-gradient(180deg, rgba(190, 225, 255, .22), rgba(190, 225, 255, 0) 55%),
+    radial-gradient(120% 140% at 50% 120%, rgba(107, 212, 242, .25), rgba(107, 212, 242, 0) 70%),
+    rgba(107, 212, 242, .06);
+  box-shadow: inset 0 1px 0 rgba(190, 225, 255, .45), inset 0 0 0 1px rgba(190, 225, 255, .14), 0 8px 18px -12px rgba(0, 0, 0, .7);
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .nav-menu-panel a:not(.nav-directory-link, .nav-section-start):hover { background: transparent; color: var(--aqua); }
+}
