@@ -2,6 +2,5 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "buildCommand": "npm run build",
-  "outputDirectory": "App/Frontend/.next",
-  "crons": [{ "path": "/api/youtube-websub/renew", "schedule": "0 6 * * *" }]
+  "outputDirectory": "App/Frontend/.next"
 }
