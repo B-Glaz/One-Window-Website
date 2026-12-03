@@ -41,7 +41,7 @@
 
 /* The domed centre lens: a smaller glass bead set into the disc. */
 .lens {
-  inset: 22% !important;
+  inset: 20% !important;
   background:
     radial-gradient(80% 60% at 50% 0%, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 60%),
     radial-gradient(70% 50% at 50% 110%, rgba(46, 163, 242, .35), rgba(46, 163, 242, 0) 70%),
@@ -55,7 +55,9 @@
 
 .center { display: grid; place-content: center; text-align: center; color: #fff; border-radius: 0 !important; }
 .center strong {
-  font: 750 clamp(40px, 4.4vw, 54px)/.9 var(--font-display);
+  font: 750 clamp(30px, 3vw, 40px)/1 var(--font-display);
+  display: block;
+  margin-top: 2px;
   letter-spacing: -.04em;
   text-shadow: 0 1px 0 rgba(255, 255, 255, .25), 0 6px 16px rgba(0, 0, 0, .35);
 }
@@ -66,7 +68,7 @@
   color: transparent;
   text-shadow: none;
 }
-.center small { margin-top: 5px; color: rgba(255, 255, 255, .8); font: 600 12px/1 var(--font-interface); letter-spacing: .14em; text-transform: uppercase; }
+.center small { margin-top: 3px; color: rgba(255, 255, 255, .8); font: 600 12px/1 var(--font-interface); letter-spacing: .14em; text-transform: uppercase; }
 
 /* Specular highlight on the dome, plus a slow band of light that crosses every few seconds. */
 .sheen {

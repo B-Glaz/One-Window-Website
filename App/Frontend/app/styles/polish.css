@@ -422,7 +422,26 @@ html[data-theme="dark"] .nav-item-glide {
    The neighbours were faded to 22% and read as washed-out ghosts; they now sit
    back at ~70%, slightly smaller and softer, so the centre card still leads.
    The orbit behind them is a fine line that fades out, not a heavy disc. */
-.home-page .orbit-card { opacity: min(1, calc(var(--opacity) * 3.2)); }
+/* Centre card: clear. Neighbours: dimmer, a touch of blur and muted colour, and turned
+   slightly in 3D toward the side they travel to, all eased on the shared spring. */
+html .home-page .orbit-card {
+  --far: max(var(--phase), calc(var(--phase) * -1)); /* 0 at the centre, 1 beside it */
+  opacity: min(1, calc(var(--opacity) * 2.6));
+  filter: blur(calc(min(1, var(--far)) * 1.6px)) saturate(calc(1 - min(1, var(--far)) * .4)) brightness(calc(1 + min(1, var(--far)) * .03));
+  transform:
+    translate3d(calc(-50% + var(--phase) * var(--spread)), var(--y), 0)
+    perspective(1000px)
+    rotateY(calc(var(--phase) * -14deg))
+    rotateZ(calc(var(--phase) * 2.5deg))
+    scale(var(--s));
+  transition:
+    transform 640ms var(--ease-spring-soft),
+    opacity 420ms var(--ease-out-soft),
+    filter 420ms var(--ease-out-soft) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html .home-page .orbit-card { transition: opacity 200ms linear !important; }
+}
 .home-page .orbit-stage::before {
   border: 0;
   box-shadow: none;
