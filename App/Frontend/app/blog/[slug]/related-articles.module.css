@@ -13,7 +13,8 @@
   color: var(--ink);
   transition: transform var(--dur-3) var(--ease-spring), box-shadow var(--dur-3) var(--ease-out-soft);
 }
-.list a:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+@media (hover: hover) and (pointer: fine) {
+.list a:hover { transform: translateY(-3px); box-shadow: var(--shadow); } }
 .list strong { color: var(--navy); font: 600 var(--text-lg)/1.3 var(--font-display); }
 .tag { color: var(--blue); font: 600 13px/1 var(--font-interface); }
 .more { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; color: var(--blue); font-weight: 600; }

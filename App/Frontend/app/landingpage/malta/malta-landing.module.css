@@ -255,9 +255,12 @@
     color .45s ease;
 }
 
+@media (hover: hover) and (pointer: fine) {
+
 .maltaPage article:hover {
   border-color: rgba(7, 134, 167, .24);
   box-shadow: var(--shadow-lg);
+}
 }
 
 .mobileConversionBar a:last-child {

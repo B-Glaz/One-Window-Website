@@ -49,10 +49,17 @@
   transition: transform var(--dur-3) var(--ease-spring), box-shadow var(--dur-3);
 }
 
-.event:hover .body,
 .event:focus-visible .body {
   transform: translateY(-3px);
   box-shadow: var(--shadow-lg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+.event:hover .body {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
 }
 
 .arch {
@@ -74,7 +81,10 @@
   transition: transform var(--dur-4) var(--ease-out-soft);
 }
 
+@media (hover: hover) and (pointer: fine) {
+
 .event:hover .arch img { transform: scale(1.05); }
+}
 
 .copy { display: grid; gap: 8px; }
 .logo { width: auto; height: 40px; justify-self: start; mix-blend-mode: multiply; }
@@ -85,7 +95,9 @@
 .meta span { display: inline-flex; align-items: center; gap: 6px; }
 .meta svg { color: #1484cc; }
 .cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; color: #147fc6; font: 700 14px / 1 var(--font-interface); }
+@media (hover: hover) and (pointer: fine) {
 .event:hover .cta svg { transform: translateX(3px); }
+}
 .cta svg { transition: transform var(--dur-3) var(--ease-spring); }
 
 @media (max-width: 560px) {

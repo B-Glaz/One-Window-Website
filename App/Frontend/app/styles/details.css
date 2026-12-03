@@ -95,9 +95,13 @@ html[data-nav-hidden] .site-header { transform: translateY(calc(-100% - 16px)); 
   backdrop-filter: none !important;
 }
 .testimonial-play svg { color: #fff; fill: #fff; }
-.testimonial-card:hover .testimonial-play,
 .testimonial-card:focus-visible .testimonial-play {
   background: #ff0000 !important;
   box-shadow: 0 14px 30px -10px rgba(204, 0, 0, .7), 0 0 0 6px rgba(255, 0, 0, .18) !important;
 }
+@media (hover: hover) and (pointer: fine) {
+.testimonial-card:hover .testimonial-play {
+  background: #ff0000 !important;
+  box-shadow: 0 14px 30px -10px rgba(204, 0, 0, .7), 0 0 0 6px rgba(255, 0, 0, .18) !important;
+} }
 .testimonial-play { width: 58px !important; height: 42px !important; border-radius: 12px !important; }

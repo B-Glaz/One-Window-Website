@@ -31,6 +31,14 @@ export function MobileCallBar() {
     return () => removeEventListener("scroll", update);
   }, [ownBar, pathname]);
 
+  // While the bar shows, the page gets room at the bottom so the bar never covers content.
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-callbar", show && !ownBar);
+    return () => {
+      document.documentElement.removeAttribute("data-callbar");
+    };
+  }, [show, ownBar]);
+
   if (ownBar) return null;
   return (
     <aside className="mobile-call-bar" data-show={show || undefined} aria-label="Talk to a counsellor" aria-hidden={!show}>

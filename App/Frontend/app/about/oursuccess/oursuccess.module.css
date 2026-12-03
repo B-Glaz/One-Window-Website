@@ -196,8 +196,10 @@
 .leadershipSection { padding-top: 28px; }
 .leadership article { overflow: hidden; border: 1px solid #d6e0ed; border-radius: 2px var(--radius-frame) 2px var(--radius-frame); background: #fff; }
 .personPlaceholder { height: 270px; overflow: hidden; background: #dce6f3; }
-.personPlaceholder img { object-position: center 22%; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.personPlaceholder img { object-position: center 22%; transition: transform 240ms cubic-bezier(.2, .7, .2, 1); }
+@media (hover: hover) and (pointer: fine) {
 .leadership article:hover .personPlaceholder img { transform: scale(1.035); }
+}
 .leadership article > div:last-child { padding: 22px 24px 26px; }
 .leadership h3 { margin: 0; color: var(--success-navy); font-size: 18px; font-weight: 600; }
 .leadership p { margin: 6px 0 0; color: #63738a; }

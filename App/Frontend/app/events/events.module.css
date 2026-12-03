@@ -132,13 +132,19 @@
   box-shadow: var(--shadow-md);
 }
 
+@media (hover: hover) and (pointer: fine) {
+
 .primaryButton:hover,
 .secondaryButton:hover {
   transform: translateY(-3px);
 }
+}
+
+@media (hover: hover) and (pointer: fine) {
 
 .primaryButton:hover {
   box-shadow: var(--shadow-lg);
+}
 }
 
 .posterLink {
@@ -153,14 +159,17 @@
   text-decoration: none;
   transform: rotate(1.1deg);
   transition:
-    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 420ms ease;
 }
+
+@media (hover: hover) and (pointer: fine) {
 
 .posterLink:hover {
   box-shadow:
     var(--shadow-lg);
-  transform: rotate(0deg) translateY(-7px);
+  transform: translateY(-2px);
+}
 }
 
 .poster {
@@ -240,10 +249,13 @@
     box-shadow 320ms ease;
 }
 
+@media (hover: hover) and (pointer: fine) {
+
 .topicCard:hover {
   border-color: rgba(43, 141, 221, 0.28);
   box-shadow: var(--shadow-lg);
-  transform: translateY(-5px);
+  transform: translateY(-2px);
+}
 }
 
 .topicCard > span {
@@ -353,8 +365,11 @@
   box-shadow: var(--shadow-md);
 }
 
+@media (hover: hover) and (pointer: fine) {
+
 .secondaryButton:hover {
   box-shadow: var(--shadow-lg);
+}
 }
 
 :global(html[data-theme="dark"]) .page {
@@ -390,11 +405,14 @@
   backdrop-filter: blur(18px);
 }
 
+@media (hover: hover) and (pointer: fine) {
+
 :global(html[data-theme="dark"]) .topicCard:hover {
   border-color: rgba(107, 212, 242, 0.42);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
     0 23px 52px rgba(0, 10, 30, 0.3);
+}
 }
 
 :global(html[data-theme="dark"]) .topicCard h3 {
@@ -480,8 +498,11 @@
     transform: none;
   }
 
+  @media (hover: hover) and (pointer: fine) {
+
   .posterLink:hover {
-    transform: translateY(-5px);
+    transform: translateY(-2px);
+  }
   }
 
   .topicCard {

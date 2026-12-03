@@ -7,7 +7,7 @@
   --usa-aqua: #6bd4f2;
   --usa-soft: #f1f6ff;
   --usa-line: rgba(20, 51, 105, .13);
-  min-height: 100vh;
+  min-height: 100svh;
   overflow: clip;
   color: var(--usa-ink);
   background: #dfe6f3;
@@ -113,10 +113,13 @@
   transition: transform .25s ease, box-shadow .25s ease;
 }
 
+@media (hover: hover) and (pointer: fine) {
+
 .primaryButton:hover,
 .lightButton:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-lg);
+}
 }
 
 .phoneLink {
@@ -274,11 +277,19 @@
   transition: color .2s ease, background .2s ease, transform .2s ease;
 }
 
-.sectionNav a:hover,
 .sectionNav a:focus-visible {
   color: var(--usa-navy);
   background: #edf5ff;
   transform: translateY(-1px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+.sectionNav a:hover {
+  color: var(--usa-navy);
+  background: #edf5ff;
+  transform: translateY(-1px);
+}
 }
 
 .sectionNav a[data-active="true"] {
@@ -343,10 +354,13 @@
   object-fit: cover;
   object-position: center 48%;
   transform: scale(1.02);
-  transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
+  transition: transform 240ms cubic-bezier(.2,.7,.2,1);
 }
 
+@media (hover: hover) and (pointer: fine) {
+
 .overviewLead:hover img { transform: scale(1.055); }
+}
 
 .overviewLeadShade {
   position: absolute;
@@ -380,7 +394,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .overviewLead img { transition: none; }
+  @media (hover: hover) and (pointer: fine) {
   .overviewLead:hover img { transform: scale(1.02); }
+  }
 }
 
 .introGrid .sectionHeading { margin-bottom: 0; }
@@ -556,10 +572,12 @@
 .costTable a svg,
 .officialLink svg,
 .inlineCta svg { transition: transform .42s cubic-bezier(.16, 1, .3, 1); }
+@media (hover: hover) and (pointer: fine) {
 .sourceLinks a:hover svg,
 .costTable a:hover svg,
 .officialLink:hover svg,
-.inlineCta:hover svg { transform: rotate(360deg); }
+.inlineCta:hover svg { transform: none; }
+}
 
 @media (max-width: 700px) {
   .sourceLinks { grid-template-columns: 1fr; }
@@ -580,7 +598,7 @@
   background: var(--usa-navy);
   max-height: 520px;
   overflow: hidden;
-  transition: max-height .62s cubic-bezier(.16, 1, .3, 1), padding .62s cubic-bezier(.16, 1, .3, 1), border-radius .42s cubic-bezier(.16, 1, .3, 1), box-shadow .42s ease;
+  transition: max-height 240ms cubic-bezier(.16, 1, .3, 1), padding 240ms cubic-bezier(.16, 1, .3, 1), border-radius .42s cubic-bezier(.16, 1, .3, 1), box-shadow .42s ease;
 }
 
 .fieldPanel > span { color: #aebfde; font-size: 12px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
@@ -697,21 +715,29 @@
 .faqLayout details summary > span { display: grid; place-items: center; width: 38px; height: 38px; border-radius: var(--radius-control); color: var(--usa-blue); background: #e6f2ff; font-size: 0; }
 .faqLayout details summary > span::before { content: "→"; font-size: 21px; transform: translateX(0); transition: transform .42s cubic-bezier(.16, 1, .3, 1); }
 .faqLayout details[open] summary > span::before { content: "→"; transform: rotate(90deg); }
+@media (hover: hover) and (pointer: fine) {
 .contentDropdown > summary:hover > span::before,
 .scholarshipCard summary:hover > b::before,
-.faqLayout details summary:hover > span::before { transform: rotate(360deg); }
+.faqLayout details summary:hover > span::before { transform: none; }
+}
+@media (hover: hover) and (pointer: fine) {
 .contentDropdown[open] > summary:hover > span::before,
 .scholarshipCard[open] summary:hover > b::before,
-.faqLayout details[open] summary:hover > span::before { transform: rotate(450deg); }
+.faqLayout details[open] summary:hover > span::before { transform: none; }
+}
 :global(html[data-theme="dark"]) .contentDropdown > summary > span,
 :global(html[data-theme="dark"]) .scholarshipCard summary > b,
 :global(html[data-theme="dark"]) .faqLayout details summary > span { color: #dff4ff; background: rgba(54, 139, 208, .3); }
+@media (hover: hover) and (pointer: fine) {
 :global(html[data-theme="dark"]) .contentDropdown > summary:hover,
 :global(html[data-theme="dark"]) .scholarshipCard summary:hover { background: rgba(107, 212, 242, .1); transition: background .2s ease; }
+}
 .contentDropdown[open] > summary > span { transform: none; }
 .scholarshipCard[open] summary > b { transform: none; }
+@media (hover: hover) and (pointer: fine) {
 .contentDropdown > summary:hover,
 .scholarshipCard summary:hover { background: rgba(247, 251, 255, .72); transition: background .2s ease; }
+}
 
 .navySection { color: white; background: var(--usa-navy); }
 .navySection .sectionHeading h2 { color: white; }
@@ -750,7 +776,9 @@
 .scholarshipCard summary::-webkit-details-marker { display: none; }
 .scholarshipCard summary b { flex: 0 0 auto; color: var(--usa-blue); font-size: 27px; font-weight: 400; transition: transform .3s ease; }
 .scholarshipCard[open] summary b { transform: rotate(45deg); }
+@media (hover: hover) and (pointer: fine) {
 .scholarshipCard summary:hover { color: var(--usa-blue); background: #f7fbff; }
+}
 .scholarshipCard summary:focus-visible { outline: 3px solid rgba(12, 113, 195, .26); outline-offset: -3px; }
 .scholarshipBody { padding: 0 26px 26px; animation: scholarship-reveal .3s ease both; }
 .scholarshipBody .scholarshipText { min-height: 0; }
@@ -783,12 +811,16 @@
 .softSection#scholarships .scholarshipCard:last-child { border-bottom: 0; }
 .softSection#scholarships .scholarshipCard summary { min-height: 76px; padding: 22px 4px; font-size: 17px; }
 .softSection#scholarships .scholarshipCard summary > span:first-child { white-space: normal; overflow: visible; text-overflow: clip; }
+@media (hover: hover) and (pointer: fine) {
 .softSection#scholarships .scholarshipCard summary:hover { background: linear-gradient(90deg, #f7fbff, transparent); }
+}
 .softSection#scholarships .scholarshipBody { padding: 0 40px 26px 4px; color: #536279; }
 :global(html[data-theme="dark"]) .softSection#scholarships .contentDropdown { background: #0d2c59; }
 :global(html[data-theme="dark"]) .softSection#scholarships .contentDropdown > summary { border-color: rgba(133, 204, 255, .22); color: #f5f9ff; }
 :global(html[data-theme="dark"]) .softSection#scholarships .scholarshipCard { border-color: rgba(133, 204, 255, .18); }
+@media (hover: hover) and (pointer: fine) {
 :global(html[data-theme="dark"]) .softSection#scholarships .scholarshipCard summary:hover { background: rgba(54, 139, 208, .16); }
+}
 :global(html[data-theme="dark"]) .softSection#scholarships .scholarshipBody { color: #c5d7ec; }
 
 .visaLayout { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(44px, 7vw, 90px); align-items: start; }
@@ -960,8 +992,11 @@
   color: #f1f7ff;
 }
 
+@media (hover: hover) and (pointer: fine) {
+
 :global(html[data-theme="dark"]) .softSection#scholarships .scholarshipCard summary:hover {
   background: linear-gradient(90deg, rgba(107, 212, 242, .12), transparent);
+}
 }
 
 :global(html[data-theme="dark"]) .softSection#scholarships .scholarshipBody {

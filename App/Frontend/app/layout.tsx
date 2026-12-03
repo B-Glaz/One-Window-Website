@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/figtree";
 import "./globals.css";
@@ -13,17 +13,31 @@ import { MobileCallBar } from "./components/mobile-call-bar";
 import { OrganizationJsonLd } from "./components/organization-json-ld";
 import { LinkBehaviorPolicy } from "./components/link-behavior-policy";
 import "./styles/search-and-call-bar.css";
-import "./styles/system.css"; // last: the design system has the final word
+import "./styles/system.css";
+import "./styles/polish.css"; // last: audit fixes and the Liquid Glass layer have the final word
 export const metadata: Metadata = {
   title: "One Window | Study Abroad Guidance",
   description:
     "Expert study abroad guidance, destination discovery and personalised counselling from One Window.",
+  openGraph: {
+    type: "website",
+    siteName: "One Window",
+    images: [{ url: "/editorial/supplied/campus-collaboration.jpg", alt: "Students working together on a university campus" }],
+  },
   icons: {
     icon: "/one-window-orbital-logo.png",
     shortcut: "/one-window-orbital-logo.png",
     apple: "/one-window-orbital-logo.png",
   },
 };
+// Phones: draw edge to edge (safe-area padding then works) and tint the status bar to the page.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#fdfefe",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -34,7 +48,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(()=>{try{const t=localStorage.getItem('ow-theme');document.documentElement.dataset.theme=location.pathname.startsWith('/landingpage/')?'light':t==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}})()`,
+            __html: `(()=>{try{const t=localStorage.getItem('ow-theme');const d=location.pathname.startsWith('/landingpage/')?'light':t==='dark'?'dark':'light';document.documentElement.dataset.theme=d;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d==='dark'?'#06152d':'#fdfefe'}catch{document.documentElement.dataset.theme='light'}})()`,
           }}
         />
       </head>

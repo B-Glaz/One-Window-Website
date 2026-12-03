@@ -625,9 +625,12 @@ html[data-theme="dark"] .step p {
     transition: transform .7s ease, box-shadow .7s ease
 }
 
-.heroPlaceholder:hover {
-    transform: translateY(-7px);
-    box-shadow: var(--shadow-lg)
+@media (hover: hover) and (pointer: fine) {
+
+    .heroPlaceholder:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg)
+    }
 }
 
 .personCard {
@@ -674,8 +677,11 @@ html[data-theme="dark"] .heroCopy p {
         animation: none
     }
 
-    .heroPlaceholder:hover {
-        transform: none
+    @media (hover: hover) and (pointer: fine) {
+
+        .heroPlaceholder:hover {
+            transform: none
+        }
     }
 }
 
@@ -722,7 +728,7 @@ html[data-theme="dark"] .heroCopy p {
     --image-position: 50% 34%
 }
 
-.personCard[data-person="rakesh"] .personPlaceholder img {
+.personCard[data-person="Rakesh Kollure"] .personPlaceholder img {
     --image-position: 50% 32%
 }
 

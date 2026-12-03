@@ -13,7 +13,8 @@
 .primaryAction,.secondaryAction { min-height:52px; display:inline-flex; align-items:center; justify-content:center; gap:10px; border-radius:999px; padding:13px 22px; font-size:14px; font-weight:650; transition:transform .25s ease,box-shadow .25s ease,background .25s ease; }
 .primaryAction { background:var(--premium-navy); color:#fff; box-shadow:var(--shadow-md); }
 .secondaryAction { border:1px solid rgba(13,42,86,.16); background:rgba(255,255,255,.62); color:var(--premium-navy); }
-.primaryAction:hover,.secondaryAction:hover { transform:translateY(-2px); }
+@media (hover: hover) and (pointer: fine) {
+.primaryAction:hover,.secondaryAction:hover { transform:translateY(-2px); } }
 .heroPromises { display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:32px; color:#647084; font-size:12px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; }
 .heroPromises span:not(:last-child)::after { content:"·"; margin-left:22px; color:#ee8d65; }
 .privateSignal { display:flex; flex-wrap:wrap; gap:10px 16px; margin-top:26px; color:#6a7890; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
@@ -183,7 +184,8 @@
 
 @media (prefers-reduced-motion:reduce) {
   .primaryAction,.secondaryAction { transition:none; }
-  .primaryAction:hover,.secondaryAction:hover { transform:none; }
+  @media (hover: hover) and (pointer: fine) {
+  .primaryAction:hover,.secondaryAction:hover { transform:none; } }
 }
 
 :global(html[data-theme="dark"]) .page { --premium-ink:#edf4ff; --premium-muted:#b6c6dc; background:#071b39; }

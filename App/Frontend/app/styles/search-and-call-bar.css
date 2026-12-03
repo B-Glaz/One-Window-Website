@@ -1,4 +1,5 @@
-/* Site search (⌘K) and the phone "Book a call" bar. */
+/* Site search (⌘K) and the phone call bar.
+   The search opens instantly: it is opened from the keyboard, often, so it must never make anyone wait. */
 
 .site-search-trigger {
   display: inline-flex;
@@ -21,7 +22,6 @@
   z-index: 100;
   background: rgba(6, 21, 45, .38);
   backdrop-filter: blur(6px);
-  animation: search-fade var(--dur-2) var(--ease-out-soft);
 }
 
 .site-search {
@@ -37,7 +37,6 @@
   background: #fff;
   box-shadow: 0 30px 80px -30px rgba(6, 21, 45, .55);
   transform: translateX(-50%);
-  animation: search-open var(--dur-3) var(--ease-spring);
 }
 .site-search-field { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); color: var(--muted); }
 .site-search-field input { flex: 1; border: 0; outline: 0; background: transparent; color: var(--ink); font: 400 var(--text-body)/1.4 var(--font-body); }
@@ -64,8 +63,6 @@ html[data-theme="dark"] .site-search-list [cmdk-item] { color: #eef4f6; }
 html[data-theme="dark"] .site-search-list [cmdk-item][data-selected="true"] { background: var(--dark-surface-raised, #103361); }
 html[data-theme="dark"] .site-search-trigger { color: #eef4f6; }
 
-@keyframes search-fade { from { opacity: 0; } }
-@keyframes search-open { from { opacity: 0; transform: translate(-50%, -8px) scale(.98); } }
 
 /* Phone call bar */
 .mobile-call-bar { display: none; }

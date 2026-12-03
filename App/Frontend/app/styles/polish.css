@@ -1,0 +1,146 @@
+/* ─────────────────────────────────────────────────────────────
+   Audit fixes (December 2026) and the Liquid Glass layer.
+   Loaded last, so these rules settle every earlier one.
+   ───────────────────────────────────────────────────────────── */
+
+/* ══ 1. Floating surfaces ═════════════════════════════════════
+   Keep translucency on navigation and transient controls. Content cards use
+   solid surfaces for legibility and to avoid repeatedly compositing blurred
+   regions while the page scrolls. */
+
+:root {
+  --lg-clear: rgba(255, 255, 255, .76);
+  --lg-regular: rgba(250, 252, 255, .96);
+  --lg-bar: rgba(250, 252, 255, .9);
+  --lg-blur: blur(10px) saturate(1.2);
+  --lg-edge: rgba(20, 51, 105, .14);
+  --lg-lift: 0 10px 28px -18px rgba(11, 31, 75, .38), 0 2px 5px rgba(11, 31, 75, .06);
+}
+html[data-theme="dark"] {
+  --lg-clear: rgba(9, 34, 69, .86);
+  --lg-regular: rgba(8, 31, 64, .97);
+  --lg-bar: rgba(7, 28, 59, .93);
+  --lg-edge: rgba(146, 211, 255, .24);
+  --lg-lift: 0 12px 30px -18px rgba(0, 0, 0, .76), 0 2px 5px rgba(0, 0, 0, .24);
+}
+
+:is(.nav-pill, .orbit-controls, .site-search-trigger, nav[aria-label$="study guide sections"]),
+:is(.nav-menu-panel, .nav-mobile-panel, .site-search) {
+  isolation: isolate;
+  border: 1px solid var(--lg-edge) !important;
+  -webkit-backdrop-filter: var(--lg-blur) !important;
+  backdrop-filter: var(--lg-blur) !important;
+  box-shadow: var(--lg-lift) !important;
+}
+:is(.orbit-controls, .site-search-trigger) { background: var(--lg-clear) !important; }
+:is(.nav-pill, nav[aria-label$="study guide sections"]) { background: var(--lg-bar) !important; }
+:is(.nav-menu-panel, .nav-mobile-panel, .site-search) { background: var(--lg-regular) !important; }
+:is(.nav-pill, .orbit-controls, .site-search, nav[aria-label$="study guide sections"]) { position: relative; }
+
+/* The phone call bar stays legible over imagery with a restrained blur. */
+.mobile-call-bar {
+  background: rgba(20, 51, 105, .92) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(1.12) !important;
+  backdrop-filter: blur(8px) saturate(1.12) !important;
+  box-shadow: 0 8px 24px -14px rgba(6, 21, 45, .62) !important;
+}
+
+/* Menus enter with a short opacity/position change; no blur animation. */
+@media (prefers-reduced-motion: no-preference) {
+  .nav-menu-panel { transition: opacity 180ms var(--ease-out-soft), transform 180ms var(--ease-out-soft), visibility 0s linear 180ms !important; }
+  .nav-menu-panel[aria-hidden="false"] { transition-delay: 0s !important; }
+}
+
+/* Reduce transparency → solid, quiet surfaces. Increase contrast → solid with a visible edge. */
+@media (prefers-reduced-transparency: reduce) {
+  :is(.nav-pill, .orbit-controls, .site-search-trigger, .nav-menu-panel, .nav-mobile-panel, .site-search, .mobile-call-bar, nav[aria-label$="study guide sections"]) {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: var(--lg-regular) !important;
+  }
+  .mobile-call-bar { background: var(--navy) !important; }
+  html[data-theme="dark"] :is(.nav-pill, .orbit-controls, .site-search-trigger, .nav-menu-panel, .nav-mobile-panel, .site-search, nav[aria-label$="study guide sections"]) { background: #0a2142 !important; }
+}
+@media (prefers-contrast: more) {
+  :is(.nav-pill, .orbit-controls, .nav-menu-panel, .nav-mobile-panel, .site-search, nav[aria-label$="study guide sections"]) {
+    background: var(--lg-regular) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: 0 0 0 1.5px var(--navy) !important;
+  }
+}
+
+/* Content is not glass: cards and country-guide panels stay solid and readable. */
+:is(.glass, .journal-card, .consultant-home-card, .testimonial-card, .blog-card, .country-count, .country-detail-copy section, .your-country-panel) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+:is(.glass, .journal-card, .consultant-home-card, .testimonial-card, .blog-card, .country-detail-copy section, .your-country-panel):not(.split-panel) { background: #fff; }
+html[data-theme="dark"] :is(.glass, .journal-card, .consultant-home-card, .testimonial-card, .blog-card, .country-detail-copy section, .your-country-panel) { background: var(--dark-surface, #0a2142); }
+:is(.blog-card, .testimonial-card, .consultant-home-card, .journal-card, .country-detail-copy section, .your-country-panel) {
+  border-radius: var(--radius-panel);
+}
+.step-card { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* ══ 2. Phones ═══════════════════════════════════════════════ */
+
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+:where(a, button, summary, [role="button"], label) { touch-action: manipulation; }
+:where(input, textarea, select) { font-size: max(16px, 1em); } /* under 16px, iPhones zoom the page */
+.site-header { padding-top: env(safe-area-inset-top, 0px); }
+
+/* The call bar never covers the end of the page. */
+html[data-callbar] body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+main:has([class*="mobileConversionBar"]) { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+
+/* ══ 3. Press feedback on everything pressable ════════════════
+   `scale` is its own property, so it never fights an element's transform. */
+:where(a, button, summary, [role="button"]) { transition-property: scale, transform, opacity, background-color, border-color, color, box-shadow; }
+:where(.button, .nav-cta, button, summary, .blog-card a, .journal-card, .destination, .story-card, .testimonial-thumbnail, .orbit-card, nav a, footer a, [class*="card"] > a):active {
+  scale: .97;
+  transition-duration: 100ms;
+}
+
+/* ══ 4. Keyboard focus is always visible ══════════════════════ */
+:where(a, button, summary, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--blue) !important;
+  outline-offset: 3px !important;
+}
+html[data-theme="dark"] :where(a, button, summary, [role="button"], [tabindex]):focus-visible { outline-color: var(--sky) !important; }
+.site-search-field:focus-within { box-shadow: inset 0 -2px 0 var(--blue); }
+
+/* ══ 5. Readable sizes, contrast and targets ══════════════════ */
+body { letter-spacing: 0; }
+.nav-links :is(a, button) { font-size: 15px; }
+.site-header .nav-cta { font-size: 14px; }
+.orbit-trust li { font-size: 14px; }
+.nav-mobile-label { font-size: 14px; color: #55657d; }
+html[data-theme="dark"] .nav-mobile-label { color: #b9c8de; }
+.consultant-home-copy p { color: #4a5876; }
+html[data-theme="dark"] .consultant-home-copy p { color: #c3d2e6; }
+
+/* Labels in sentence case, not tracked capitals. */
+.orbit-card small { letter-spacing: .01em; text-transform: none; font-size: 13px; }
+
+/* Carousel dots: small to see, 44px to tap. */
+.orbit-dots button { position: relative; }
+.orbit-dots button::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; translate: -50% -50%; }
+.site-search-trigger { width: 44px; height: 44px; }
+
+/* ══ 6. Calmer motion ════════════════════════════════════════ */
+/* Cards stay flat: no tilt, and the carousel settles faster. */
+.orbit-card { --r: 0deg !important; transition-duration: 420ms, 320ms, 320ms !important; }
+[class*="_seal_"] svg { animation: none !important; }
+
+/* Blog cards: titles and previews keep cards an even height. */
+.blog-card h2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.blog-card .blog-card-body > p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+
+/* Phone header: the logo never shrinks. Controls stay 40px with a 44px hit area, and the
+   header's booking button steps aside while the bottom call bar offers the same action. */
+.site-header .brand { flex-shrink: 0; }
+@media (max-width: 480px) {
+  .site-header :is(.site-search-trigger, .theme-toggle) { width: 40px; height: 40px; }
+  .site-header .nav-cta { padding: 0 14px; font-size: 13px; }
+  html[data-callbar] .site-header .nav-cta { display: none; }
+}

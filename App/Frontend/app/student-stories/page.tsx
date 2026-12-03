@@ -156,7 +156,7 @@ export default function StudentStoriesPage() {
                       key={`${offer.country}-${offer.university}-${offer.program}`}
                     >
                       <span className="story-offer-university">{offer.university}</span>
-                      <span className="story-offer-program">{offer.program}</span>
+                      {offer.program ? <span className="story-offer-program">{offer.program}</span> : null}
                       <span className="story-offer-country">{offer.country}</span>
                     </li>
                   ))}
