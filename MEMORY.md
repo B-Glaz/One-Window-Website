@@ -457,6 +457,8 @@
 - Increased mobile social-link circles to 42px with 19px icons and wider spacing so the YouTube, Instagram, LinkedIn, X and Facebook controls remain legible and tappable on narrow screens. Targeted ESLint passes with the existing footer image warning; the follow-up production build compiled but the Windows TypeScript worker hit the environment's intermittent `spawn EPERM` limitation.
 - Added a final cascade-layer mobile override with explicit flex sizing and `!important` guards, preventing later global footer rules from shrinking the social controls back down. Targeted footer ESLint remains 0 errors with the existing image warning.
 - Removed the fixed 14px mobile call-bar offset so the bar now sits flush with the viewport edge; only a device safe-area inset is preserved, eliminating the visible white strip below it. Targeted footer ESLint still passes with the existing image warning.
+- Tightened the mobile testimonial carousel's bottom padding and kept its “Show more stories” control in normal flow directly after the cards, preventing it from appearing detached at the bottom of the viewport.
+- Removed the duplicate visible university-list text emitted below the homepage world map. The interactive map, hover lens and keyboard country controls remain unchanged; the map component now has no extra text block beneath it. Targeted map ESLint passes.
 
 ## 2026-12-03 — Europe destination artwork correction
 

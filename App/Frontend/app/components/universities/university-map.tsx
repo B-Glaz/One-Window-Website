@@ -356,10 +356,6 @@ export function UniversityMap() {
         ))}
       </div>
 
-      {/* The same information as text, for screen readers. */}
-      <div className={styles.srOnly} aria-live="polite">
-        {active ? `${COUNTRY_NAMES[active]}: ${(byCountry.get(active) ?? []).map((u) => u.name).join(", ")}` : ""}
-      </div>
     </div>
   );
 }

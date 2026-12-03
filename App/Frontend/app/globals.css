@@ -7375,7 +7375,7 @@ html[data-theme="dark"] .country-inline-cta { border-color: rgba(133, 204, 255, 
     grid-template-columns: none;
     gap: 14px;
     margin-inline: calc((100vw - 100%) / -2);
-    padding: 4px max(20px, calc((100vw - 100%) / 2)) 18px;
+    padding: 4px max(20px, calc((100vw - 100%) / 2)) 4px;
     overflow-x: auto;
     overscroll-behavior-inline: contain;
     scroll-padding-inline: 20px;
@@ -7488,7 +7488,9 @@ html[data-theme="dark"] .country-inline-cta { border-color: rgba(133, 204, 255, 
 
   .home-page .testimonial-more {
     justify-content: flex-start;
-    margin-top: 8px;
+    position: static;
+    margin-top: 4px;
+    padding: 0 max(20px, calc((100vw - 100%) / 2));
   }
 
   .home-page .testimonial-more .button {
