@@ -28,14 +28,18 @@ Tests: `tests/youtube-playlist.test.mjs`.
   playlist. It then appears at the next upload or deploy.
 - YouTube's playlist feed lists the 15 most recent videos. Older ones stay visible through their editor entries.
 
-## One-time setup on Vercel (not done yet)
+## Setup on Vercel
 
-1. In Vercel → Project → Settings → Environment Variables (Production), add:
-   - `SITE_URL`: the live site address, for example `https://onewindow.co`
-   - `YOUTUBE_WEBSUB_SECRET`: a long random string (for example the output of `openssl rand -hex 32`)
-   - `CRON_SECRET`: another long random string (Vercel sends it to the cron route automatically)
-2. Deploy. `vercel.json` runs `/api/youtube-websub/renew` once a day. YouTube's subscription lasts about 10 days,
-   so this daily call keeps it renewed. It does not refresh content.
-3. To start right away instead of waiting for the first cron, open the renew route once with the cron secret:
-   `curl -H "Authorization: Bearer <CRON_SECRET>" https://<site>/api/youtube-websub/renew`
-   A `{"hubStatus":202}` response means YouTube accepted the subscription.
+Nothing to configure. Deploy as usual:
+
+1. Commit and push. Vercel deploys.
+2. The daily job in `vercel.json` (06:00 UTC) subscribes the site to the YouTube channel and renews it.
+   Vercel supplies the site address itself (`VERCEL_PROJECT_PRODUCTION_URL`).
+3. To start right away instead of waiting for 06:00, open this once in a browser after the deploy:
+   `https://<your-site>/api/youtube-websub/renew`
+   `"hubStatus":202` means YouTube accepted it. The `callback` shown must be your live address.
+
+Optional extra security (Vercel → Settings → Environment Variables, then redeploy):
+- `YOUTUBE_WEBSUB_SECRET`: a long random string. Pings must then be signed by YouTube.
+- `CRON_SECRET`: a long random string. Only Vercel's daily job can then call the renew link.
+- `SITE_URL`: only if the callback shown in step 3 is not your live domain.

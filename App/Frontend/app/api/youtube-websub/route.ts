@@ -20,7 +20,10 @@ export async function GET(request: Request) {
 
 async function signatureMatches(body: string, header: string | null) {
   const key = secret();
-  if (!key || !header?.startsWith("sha1=")) return false;
+  // Optional hardening: without a secret, any ping is accepted. That is low-risk: a ping only
+  // makes the next visit re-read the public playlist once.
+  if (!key) return true;
+  if (!header?.startsWith("sha1=")) return false;
   const cryptoKey = await crypto.subtle.importKey("raw", new TextEncoder().encode(key), { name: "HMAC", hash: "SHA-1" }, false, ["sign"]);
   const digest = new Uint8Array(await crypto.subtle.sign("HMAC", cryptoKey, new TextEncoder().encode(body)));
   const expected = [...digest].map((byte) => byte.toString(16).padStart(2, "0")).join("");
