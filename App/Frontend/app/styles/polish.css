@@ -433,3 +433,60 @@ html[data-theme="dark"] .nav-item-glide {
   outline-offset: -1px;
   border-radius: 50%;
 }
+
+/* ══ Carousel glass: controls pill, card arrow, "Student journeys" chip ══
+   Same Liquid Glass as the header buttons: clear tinted body, colour lift
+   through the blur, a bright top rim, a darker lower rim, and a sheen. */
+.home-page .orbit-controls,
+.orbit-card :is(.card-arrow, .country-count) {
+  isolation: isolate;
+  overflow: hidden;
+  border: 0 !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.9) brightness(1.06) !important;
+  backdrop-filter: blur(12px) saturate(1.9) brightness(1.06) !important;
+}
+.home-page .orbit-controls,
+.orbit-card .country-count {
+  background: rgba(255, 255, 255, .4) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .95),
+    inset 0 -1px 0 rgba(20, 51, 105, .08),
+    inset 0 0 0 1px rgba(255, 255, 255, .5),
+    inset 0 -10px 16px -12px rgba(20, 51, 105, .2),
+    0 8px 20px -12px rgba(11, 31, 75, .3) !important;
+}
+.orbit-card .card-arrow {
+  background: rgba(20, 51, 105, .84) !important;
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .5),
+    inset 0 -1px 0 rgba(0, 0, 0, .2),
+    inset 0 0 0 1px rgba(255, 255, 255, .14),
+    inset 0 -10px 14px -8px rgba(46, 163, 242, .6),
+    0 6px 14px -6px rgba(11, 31, 75, .5) !important;
+}
+/* The controls pill keeps one sheen and loses the rim-refraction band (it left a smear in the corner). */
+.home-page .orbit-controls::before { content: none !important; }
+.home-page .orbit-controls::after,
+.orbit-card :is(.card-arrow, .country-count)::before {
+  content: "";
+  position: absolute;
+  inset: 1px 1px 52% 1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .75), rgba(255, 255, 255, 0)) !important;
+  mix-blend-mode: normal !important;
+  opacity: .8;
+  pointer-events: none;
+}
+.orbit-card .card-arrow::before { opacity: .45; }
+html[data-theme="dark"] .home-page .orbit-controls,
+html[data-theme="dark"] .orbit-card .country-count {
+  background: rgba(190, 225, 255, .1) !important;
+  box-shadow: inset 0 1px 0 rgba(190, 225, 255, .4), inset 0 0 0 1px rgba(190, 225, 255, .12), 0 8px 20px -12px rgba(0, 0, 0, .7) !important;
+}
+html[data-theme="dark"] .home-page .orbit-controls::after,
+html[data-theme="dark"] .orbit-card .country-count::before { opacity: .15; }
+@media (prefers-reduced-transparency: reduce) {
+  .home-page .orbit-controls, .orbit-card .country-count { background: #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
