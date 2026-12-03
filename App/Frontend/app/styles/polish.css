@@ -313,43 +313,47 @@ html[data-theme="dark"] .site-header .nav-cta { background: rgba(46, 163, 242, .
   box-shadow: none !important;
 }
 .nav-lens {
+  /* A liquid bead of One Window blue under the label: a dot while pointing,
+     an underline while that item's menu is open. */
   position: absolute;
   left: 0;
-  z-index: 0;
+  z-index: 2;
   width: 0;
+  height: 5px;
   border-radius: var(--radius-chip);
-  background: rgba(255, 255, 255, .42);
-  -webkit-backdrop-filter: blur(8px) saturate(1.9) brightness(1.06);
-  backdrop-filter: blur(8px) saturate(1.9) brightness(1.06);
+  background: linear-gradient(90deg, var(--blue), var(--sky) 55%, var(--aqua));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .95),
-    inset 0 -1px 0 rgba(20, 51, 105, .08),
-    inset 0 0 0 1px rgba(255, 255, 255, .5),
-    inset 0 -8px 14px -10px rgba(20, 51, 105, .2),
-    0 6px 16px -10px rgba(11, 31, 75, .35);
+    inset 0 1px 0 rgba(255, 255, 255, .7),
+    0 0 0 1px rgba(12, 113, 195, .12),
+    0 2px 10px rgba(46, 163, 242, .55);
   opacity: 0;
-  scale: .9;
   pointer-events: none;
   transform-origin: center;
-  transition: opacity 180ms var(--ease-out-soft), scale 260ms var(--ease-out-soft);
+  transition: opacity 160ms var(--ease-out-soft), box-shadow 240ms var(--ease-out-soft);
   will-change: transform, width;
 }
+/* Specular glint along the top, so it reads as wet glass, not paint. */
 .nav-lens::before {
   content: "";
   position: absolute;
-  inset: 1px 2px 52% 2px;
+  inset: 1px 3px auto;
+  height: 1.5px;
   border-radius: inherit;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .8), rgba(255, 255, 255, 0));
-  opacity: .7;
+  background: rgba(255, 255, 255, .85);
 }
-.nav-lens.is-shown { opacity: 1; scale: 1; }
-/* Hovering: clear glass, barely there. */
-.nav-lens:not(.is-anchored) { background: rgba(255, 255, 255, .12); }
-.nav-lens:not(.is-anchored)::before { opacity: .45; }
-/* Parked under an open menu: a soft blue tint ties it to the panel. */
-.nav-lens.is-anchored { background: rgba(12, 113, 195, .14); transition: opacity 180ms var(--ease-out-soft), scale 260ms var(--ease-out-soft), background-color 240ms var(--ease-out-soft); }
-html[data-theme="dark"] .nav-lens:not(.is-anchored) { background: rgba(190, 225, 255, .06); }
-html[data-theme="dark"] .nav-lens.is-anchored { background: rgba(46, 163, 242, .26); }
+.nav-lens.is-shown { opacity: 1; }
+.nav-lens.is-anchored {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .7),
+    0 0 0 1px rgba(12, 113, 195, .12),
+    0 3px 16px rgba(46, 163, 242, .75);
+}
+.site-header .nav-links.has-nav-lens .nav-menu.is-open .nav-menu-trigger { color: var(--blue); }
+html[data-theme="dark"] .nav-lens { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 2px 12px rgba(107, 212, 242, .7); }
+html[data-theme="dark"] .site-header .nav-links.has-nav-lens .nav-menu.is-open .nav-menu-trigger { color: var(--aqua); }
+@media (prefers-reduced-transparency: reduce) {
+  .nav-lens { box-shadow: none; }
+}
 /* The panel's little connector tab fought the lens; the lens now marks the open item. */
 .site-header .nav-links.has-nav-lens .nav-menu-panel::before { content: none; }
 .site-header .nav-links.has-nav-lens .nav-menu.is-open .nav-menu-trigger { color: var(--navy); }

@@ -52,10 +52,13 @@ export function startLiquidNavLens(): () => void {
   const goTo = (target: HTMLElement) => {
     const row = links.getBoundingClientRect();
     const box = target.getBoundingClientRect();
-    const to = { x: box.left - row.left, y: box.top - row.top, w: box.width, h: box.height };
-    lens.classList.toggle("is-anchored", target === openTrigger());
+    // A bead under the label: small while pointing, the label's width while its menu is open.
+    const anchored = target === openTrigger();
+    const w = anchored ? Math.max(box.width - 30, 24) : 18;
+    const to = { x: box.left - row.left + (box.width - w) / 2, y: box.bottom - row.top - 5, w };
+    const wasAnchored = lens.classList.contains("is-anchored");
+    lens.classList.toggle("is-anchored", anchored);
     lens.style.top = `${to.y}px`;
-    lens.style.height = `${to.h}px`;
 
     if (!shown || still) {
       move?.cancel();
@@ -66,7 +69,7 @@ export function startLiquidNavLens(): () => void {
       current = target;
       return;
     }
-    if (target === current) return;
+    if (target === current && wasAnchored === anchored) return;
 
     const from = presentation();
     move?.cancel();
@@ -83,8 +86,9 @@ export function startLiquidNavLens(): () => void {
     move.onfinish = () => (move = null);
 
     // The droplet stretches along its path and thins across it, in proportion to the distance.
-    const stretch = Math.min(1 + distance / 420, 1.35);
-    const thin = Math.max(1 - distance / 900, 0.82);
+    // A short bead streaks hard (like mercury); a wide underline barely stretches.
+    const stretch = Math.min(1 + distance / (to.w * 4), to.w < 30 ? 3.2 : 1.25);
+    const thin = to.w < 30 ? 0.55 : 0.8;
     lens.animate(
       [{ scale: "1 1" }, { scale: `${stretch} ${thin}`, offset: 0.32 }, { scale: "1 1" }],
       { duration: TRAVEL_MS, easing: "cubic-bezier(.2,.8,.2,1)", composite: "replace" },
@@ -116,7 +120,9 @@ export function startLiquidNavLens(): () => void {
   };
 
   // Menus open and close outside our events (keyboard, Escape, outside clicks): follow them.
-  const watcher = new MutationObserver(() => {
+  const watcher = new MutationObserver((records) => {
+    // Ignore our own class changes on the lens, or the observer feeds itself (that was the flicker).
+    if (records.every((r) => r.target === lens)) return;
     const open = openTrigger();
     if (open) goTo(open);
     else if (!links.matches(":hover")) rest();
