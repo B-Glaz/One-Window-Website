@@ -1,11 +1,8 @@
-// A single Liquid Glass lens that glides between the header's menu items like a droplet.
-// Physics (after Apple's fluid-interface rules):
-//   • it always starts from where it is on screen right now, so it can be caught mid-flight
-//   • it travels on a spring (slight overshoot, then settles), never a fixed curve
-//   • it stretches along the direction of travel and thins across it, more the further it goes
-//   • a press squashes it; release springs it back
-//   • it parks under an open menu, and fades away when nothing is pointed at or open
-// Mouse and trackpad only; under reduced motion it jumps without animating.
+// A small blue crystal under the label of the header menu that is open.
+// It sits exactly under the label's text, and the menu panel grows out of it.
+// No hover effect: it appears only while a menu is open, and glides on a spring
+// (stretching as it travels) when you switch straight from one menu to another.
+// Under reduced motion it jumps without animating.
 
 /** A damped spring sampled into a CSS linear() easing (damping < 1 overshoots). */
 function springEasing(damping: number, stiffness = 1, samples = 48): string {
@@ -22,13 +19,21 @@ function springEasing(damping: number, stiffness = 1, samples = 48): string {
   return `linear(${points.join(", ")})`;
 }
 
-const SETTLE = springEasing(0.68);
-const SQUISH = springEasing(0.45);
-const TRAVEL_MS = 560;
+const SETTLE = springEasing(0.72);
+const TRAVEL_MS = 520;
+
+/** The box of the label's text only (not the chevron or padding). */
+function textBox(trigger: HTMLElement): DOMRect {
+  const text = [...trigger.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim());
+  if (!text) return trigger.getBoundingClientRect();
+  const range = document.createRange();
+  range.selectNodeContents(text);
+  return range.getBoundingClientRect();
+}
 
 export function startLiquidNavLens(): () => void {
   const links = document.querySelector<HTMLElement>(".site-header .nav-links");
-  if (!links || !matchMedia("(hover: hover) and (pointer: fine)").matches) return () => {};
+  if (!links) return () => {};
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const lens = document.createElement("span");
@@ -37,110 +42,72 @@ export function startLiquidNavLens(): () => void {
   links.insertBefore(lens, links.firstChild);
   links.classList.add("has-nav-lens");
 
-  const targets = () => [...links.querySelectorAll<HTMLElement>(".nav-menu-trigger, :scope > a")];
   let current: HTMLElement | null = null;
-  let move: Animation | null = null;
-  let shown = false;
 
-  /** Where the lens is drawn right now (the presentation value), relative to the links row. */
-  const presentation = () => {
-    const box = lens.getBoundingClientRect();
+  const place = (trigger: HTMLElement) => {
     const row = links.getBoundingClientRect();
-    return { x: box.left - row.left, w: box.width / (parseFloat(getComputedStyle(lens).scale.split(" ")[0]) || 1) };
-  };
+    const text = textBox(trigger);
+    const to = { x: text.left - row.left, y: text.bottom - row.top + 3, w: text.width };
 
-  const goTo = (target: HTMLElement) => {
-    const row = links.getBoundingClientRect();
-    const box = target.getBoundingClientRect();
-    // A bead under the label: small while pointing, the label's width while its menu is open.
-    const anchored = target === openTrigger();
-    const w = anchored ? Math.max(box.width - 30, 24) : 18;
-    const to = { x: box.left - row.left + (box.width - w) / 2, y: box.bottom - row.top - 5, w };
-    const wasAnchored = lens.classList.contains("is-anchored");
-    lens.classList.toggle("is-anchored", anchored);
-    lens.style.top = `${to.y}px`;
-
-    if (!shown || still) {
-      move?.cancel();
-      lens.style.transform = `translateX(${to.x}px)`;
-      lens.style.width = `${to.w}px`;
-      lens.classList.add("is-shown");
-      shown = true;
-      current = target;
-      return;
+    // Tell the panel where the crystal is, so it grows out of it.
+    const panel = trigger.parentElement?.querySelector<HTMLElement>(".nav-menu-panel");
+    if (panel) {
+      // offsetLeft, not the panel's box: the closed panel is scaled, which would skew the maths.
+      const menuLeft = (panel.offsetParent ?? trigger).getBoundingClientRect().left;
+      const origin = text.left + text.width / 2 - (menuLeft + panel.offsetLeft);
+      panel.style.setProperty("--crystal-x", `${Math.round(origin)}px`);
     }
-    if (target === current && wasAnchored === anchored) return;
 
-    const from = presentation();
-    move?.cancel();
+    const box = lens.getBoundingClientRect();
+    const from = { x: box.left - row.left, w: box.width };
+    const travelling = current !== null && current !== trigger && !still;
+
+    lens.style.top = `${to.y}px`;
     lens.style.transform = `translateX(${to.x}px)`;
     lens.style.width = `${to.w}px`;
-    const distance = Math.abs(to.x - from.x);
-    move = lens.animate(
-      [
-        { transform: `translateX(${from.x}px)`, width: `${from.w}px` },
-        { transform: `translateX(${to.x}px)`, width: `${to.w}px` },
-      ],
-      { duration: TRAVEL_MS, easing: SETTLE },
-    );
-    move.onfinish = () => (move = null);
+    lens.classList.add("is-shown");
 
-    // The droplet stretches along its path and thins across it, in proportion to the distance.
-    // A short bead streaks hard (like mercury); a wide underline barely stretches.
-    const stretch = Math.min(1 + distance / (to.w * 4), to.w < 30 ? 3.2 : 1.25);
-    const thin = to.w < 30 ? 0.55 : 0.8;
-    lens.animate(
-      [{ scale: "1 1" }, { scale: `${stretch} ${thin}`, offset: 0.32 }, { scale: "1 1" }],
-      { duration: TRAVEL_MS, easing: "cubic-bezier(.2,.8,.2,1)", composite: "replace" },
-    );
-    current = target;
+    if (travelling) {
+      lens.animate(
+        [
+          { transform: `translateX(${from.x}px)`, width: `${from.w}px` },
+          { transform: `translateX(${to.x}px)`, width: `${to.w}px` },
+        ],
+        { duration: TRAVEL_MS, easing: SETTLE },
+      );
+      const stretch = Math.min(1 + Math.abs(to.x - from.x) / 600, 1.3);
+      lens.animate([{ scale: "1 1" }, { scale: `${stretch} .6`, offset: 0.3 }, { scale: "1 1" }], {
+        duration: TRAVEL_MS,
+        easing: "cubic-bezier(.2,.8,.2,1)",
+      });
+    }
+    current = trigger;
   };
 
-  const openTrigger = () => links.querySelector<HTMLElement>(".nav-menu.is-open .nav-menu-trigger");
-
-  const rest = () => {
-    const open = openTrigger();
-    if (open) return goTo(open);
+  const sync = () => {
+    const open = links.querySelector<HTMLElement>(".nav-menu.is-open .nav-menu-trigger");
+    if (open) {
+      if (open !== current) place(open);
+      return;
+    }
     lens.classList.remove("is-shown");
-    shown = false;
     current = null;
   };
 
-  const onOver = (event: PointerEvent) => {
-    const target = (event.target as Element).closest<HTMLElement>(".nav-menu-trigger, .nav-links > a");
-    if (target && links.contains(target)) goTo(target);
-  };
-  const onFocus = (event: FocusEvent) => {
-    const target = event.target as HTMLElement;
-    if (targets().includes(target)) goTo(target);
-  };
-  const onDown = (event: PointerEvent) => {
-    if (still || !(event.target as Element).closest(".nav-menu-trigger, .nav-links > a")) return;
-    lens.animate([{ scale: "1 1" }, { scale: "0.94 0.86", offset: 0.25 }, { scale: "1 1" }], { duration: 420, easing: SQUISH });
-  };
-
-  // Menus open and close outside our events (keyboard, Escape, outside clicks): follow them.
+  // Menus open and close by click, keyboard, Escape or an outside click: follow the class.
   const watcher = new MutationObserver((records) => {
-    // Ignore our own class changes on the lens, or the observer feeds itself (that was the flicker).
-    if (records.every((r) => r.target === lens)) return;
-    const open = openTrigger();
-    if (open) goTo(open);
-    else if (!links.matches(":hover")) rest();
+    if (records.every((record) => record.target === lens)) return;
+    sync();
   });
-  watcher.observe(links, { subtree: true, attributes: true, attributeFilter: ["class", "aria-expanded"] });
-
-  links.addEventListener("pointerover", onOver);
-  links.addEventListener("pointerleave", rest);
-  links.addEventListener("pointerdown", onDown);
-  links.addEventListener("focusin", onFocus);
-  links.addEventListener("focusout", () => setTimeout(() => !links.contains(document.activeElement) && rest(), 0));
+  watcher.observe(links, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  const onResize = () => {
+    if (current) place(current);
+  };
+  addEventListener("resize", onResize);
 
   return () => {
     watcher.disconnect();
-    links.removeEventListener("pointerover", onOver);
-    links.removeEventListener("pointerleave", rest);
-    links.removeEventListener("pointerdown", onDown);
-    links.removeEventListener("focusin", onFocus);
+    removeEventListener("resize", onResize);
     links.classList.remove("has-nav-lens");
     lens.remove();
   };
