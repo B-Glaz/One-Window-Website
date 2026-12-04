@@ -128,3 +128,14 @@ html[data-theme="dark"] #zcb-banner #zc-manage.zcb-button:hover { background: #7
 @media (prefers-reduced-motion: reduce) {
   #zcb-banner.zcb-bar { animation: none; }
 }
+
+/* Until the visitor accepts, the page behind is locked (see useCookieBarLock in
+   components/zoho-pagesense.tsx): no scrolling, and a soft dim so the card is the focus. */
+html.cookie-bar-open { overflow: hidden !important; }
+html.cookie-bar-open body { overflow: hidden !important; overscroll-behavior: none; }
+html.cookie-bar-open #zcb-banner.zcb-bar {
+  box-shadow:
+    0 0 0 100vmax rgba(6, 23, 47, .38),
+    inset 0 1px 0 rgba(255, 255, 255, .7),
+    0 18px 48px -18px rgba(11, 33, 72, .35) !important;
+}

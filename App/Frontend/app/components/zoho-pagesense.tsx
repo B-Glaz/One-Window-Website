@@ -26,5 +26,59 @@ export function ZohoPageSense() {
     script.src = src;
     document.head.appendChild(script);
   }, []);
+
+  useCookieBarLock();
   return null;
+}
+
+/**
+ * While Zoho's cookie bar (#zcb-banner) is showing, the rest of the site is locked:
+ * no scrolling (CSS, see cookie-banner.css), and everything else is `inert`, so it can't be
+ * clicked, tapped or reached with the keyboard. Zoho hides the bar with display:none when the
+ * visitor accepts; that unlocks the page. Returning visitors who already accepted never see it.
+ */
+function useCookieBarLock() {
+  useEffect(() => {
+    let bar: HTMLElement | null = null;
+    let barWatcher: MutationObserver | null = null;
+    const locked = new Set<Element>();
+
+    const unlock = () => {
+      locked.forEach((element) => element.removeAttribute("inert"));
+      locked.clear();
+      document.documentElement.classList.remove("cookie-bar-open");
+    };
+    const update = () => {
+      const showing = bar !== null && bar.isConnected && getComputedStyle(bar).display !== "none";
+      if (!showing) return unlock();
+      document.documentElement.classList.add("cookie-bar-open");
+      for (const child of document.body.children) {
+        if (child === bar || child.tagName === "SCRIPT" || child.hasAttribute("inert")) continue;
+        child.setAttribute("inert", "");
+        locked.add(child);
+      }
+    };
+    const findBar = () => {
+      const found = document.getElementById("zcb-banner");
+      if (found !== bar) {
+        barWatcher?.disconnect();
+        bar = found;
+        if (bar) {
+          barWatcher = new MutationObserver(update);
+          barWatcher.observe(bar, { attributes: true, attributeFilter: ["style", "class"] });
+        }
+      }
+      update();
+    };
+
+    // Watch only the body's direct children (cheap): that is where Zoho adds the bar.
+    const bodyWatcher = new MutationObserver(findBar);
+    bodyWatcher.observe(document.body, { childList: true });
+    findBar();
+    return () => {
+      bodyWatcher.disconnect();
+      barWatcher?.disconnect();
+      unlock();
+    };
+  }, []);
 }
