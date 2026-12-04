@@ -7,7 +7,7 @@ import { ntuEvent } from "./content";
 import styles from "./ntu-event.module.css";
 
 export const metadata: Metadata = {
-  title: "Coffee Chat with NTU | Hyderabad, 11 & 12 December | One Window",
+  title: "Coffee Chat with NTU | Hyderabad, 11th December | One Window",
   description: "Meet official NTU delegates in Hyderabad on 11 or 12 December. Ask questions about programmes, applications, student life and global education pathways.",
 };
 
@@ -31,12 +31,12 @@ export default function NtuEventPage() {
             </div>
 
             <h1>
-              Coffee Chat <em>with</em> NTU
+              <span>Coffee Chat</span> <em>with</em> <span>NTU</span>
             </h1>
             <p className={styles.tagline}>Your future deserves a better conversation.</p>
 
             <p className={styles.when}>
-              <span><CalendarDays size={16} /> 11 &amp; 12 December</span>
+              <span><CalendarDays size={16} /> 11th December</span>
               <i aria-hidden="true" />
               <span><MapPin size={16} /> Hyderabad · In person</span>
             </p>
@@ -47,15 +47,13 @@ export default function NtuEventPage() {
                 <img src="/events/ntu/campus.webp" alt="Garden-covered towers on the Nanyang Technological University campus in Singapore" />
               </figure>
               <div className={styles.featureCopy}>
-                <dl className={styles.stats}>
-                  {ntuEvent.stats.map((stat) => (
-                    <div key={stat.label}>
-                      <dd>{stat.value}</dd>
-                      <dt>{stat.label}</dt>
-                    </div>
-                  ))}
-                </dl>
-                <p>Meet official NTU delegates for a personal conversation about programmes, applications, student life and careers. Free, with limited seats.</p>
+                <p className={styles.hook}>{ntuEvent.hook.join(" ")}</p>
+                <p>{ntuEvent.about}</p>
+                <p className={styles.takeawayTitle}>You will leave knowing</p>
+                <ul className={styles.takeaways}>
+                  {ntuEvent.takeaways.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+                <p className={styles.free}>Free to attend · Limited seats</p>
                 <a className={styles.phone} href="tel:+919154898944"><Phone size={15} /> +91 91548 98944</a>
               </div>
             </div>
@@ -64,6 +62,23 @@ export default function NtuEventPage() {
           <div className={styles.formCard} id="register">
             <p className={styles.formTitle}>Reserve your seat</p>
             <ZohoContactForm formUrl={NTU_FORM} title="NTU Coffee Chat | Hyderabad" loading="eager" />
+          </div>
+        </div>
+      </section>
+
+      {/* NTU in plain English */}
+      <section className={styles.facts}>
+        <div className="shell">
+          <p className={styles.factsKicker}>New to NTU?</p>
+          <h2>What is NTU, and why does it matter?</h2>
+          <div className={styles.factGrid}>
+            {ntuEvent.facts.map((fact) => (
+              <article key={fact.title}>
+                <strong>{fact.value}</strong>
+                <h3>{fact.title}</h3>
+                <p>{fact.copy}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>

@@ -32,6 +32,7 @@
   letter-spacing: -.015em;
 }
 .hero h1 em { color: var(--ink); font-weight: 500; font-style: italic; }
+.hero h1 > span { color: inherit; font-style: normal; font-weight: inherit; }
 .tagline { margin: 14px 0 0; color: var(--muted-ink); font: italic 400 clamp(19px, 1.7vw, 23px) / 1.4 var(--serif); }
 
 .when {
@@ -67,7 +68,13 @@
 .stats div:first-child { padding-left: 0; border-left: 0; }
 .stats dd { margin: 0; color: var(--ink); font: 600 26px / 1 var(--serif); }
 .stats dt { margin-top: 4px; color: var(--muted-ink); font: 500 13px / 1.2 var(--font-interface); }
-.featureCopy > p { max-width: 420px; margin: 16px 0 12px; color: var(--muted-ink); font-size: 15.5px; line-height: 1.6; }
+.featureCopy > p { max-width: 420px; margin: 18px 0 28px; color: var(--muted-ink); font-size: 15.5px; line-height: 1.6; }
+.featureCopy > .hook { margin: 0; color: var(--ink); font: 600 18px / 1.45 var(--serif); }
+.featureCopy > .takeawayTitle { margin: 0 0 14px; color: var(--ink); font: 600 13px / 1.2 var(--font-interface); letter-spacing: .06em; text-transform: uppercase; }
+.takeaways { display: grid; gap: 10px; margin: 0 0 28px; padding: 0; list-style: none; color: var(--muted-ink); font-size: 15px; line-height: 1.5; }
+.takeaways li { position: relative; padding-left: 18px; }
+.takeaways li::before { content: ""; position: absolute; top: .6em; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+.featureCopy > .free { margin: 0 0 14px; padding-top: 20px; border-top: 1px solid var(--gold-line); color: var(--ink); font: 600 14px / 1.3 var(--font-interface); }
 .phone { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font: 600 14px / 1 var(--font-interface); }
 .phone svg { color: var(--gold); }
 
@@ -92,19 +99,27 @@
 .topicGrid article { padding-top: 16px; border-top: 1px solid var(--gold-line); }
 .topicGrid h3 { margin: 0 0 8px; color: var(--ink); font: 600 18px / 1.3 var(--serif); }
 .topicGrid p { margin: 0; color: var(--muted-ink); font-size: 15px; line-height: 1.6; }
+.facts { padding: clamp(56px, 7vw, 96px) 0; border-top: 1px solid var(--gold-line); }
+.factsKicker { margin: 0 0 8px; color: var(--gold); font: 600 13px / 1 var(--font-interface); letter-spacing: .1em; text-transform: uppercase; }
+.facts h2 { max-width: 720px; margin: 0 0 30px; color: var(--ink); font: 600 clamp(28px, 3vw, 38px) / 1.15 var(--serif); }
+.factGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.factGrid article { padding-top: 16px; border-top: 1px solid var(--gold-line); }
+.factGrid strong { display: block; color: var(--ink); font: 600 28px / 1 var(--serif); }
+.factGrid h3 { margin: 10px 0 6px; color: var(--ink); font: 600 17px / 1.3 var(--serif); }
+.factGrid p { margin: 0; color: var(--muted-ink); font-size: 15px; line-height: 1.6; }
 .sessionsNote { max-width: 760px; margin: 36px 0 0; color: var(--muted-ink); font-size: 15px; line-height: 1.6; }
 
 @media (max-width: 1000px) {
   .heroGrid { grid-template-columns: 1fr; }
   .formCard { width: min(100%, 560px); }
-  .topicGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topicGrid, .factGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
   .feature { grid-template-columns: 120px 1fr; gap: 18px; }
   .arch { height: 160px; }
   .stats div { padding: 0 12px; }
   .stats dd { font-size: 22px; }
-  .topicGrid { grid-template-columns: 1fr; }
+  .topicGrid, .factGrid { grid-template-columns: 1fr; }
   .formCard :global(.zoho-form-shell) { height: 820px; }
 }
 
@@ -117,3 +132,25 @@
 /* Zoho pads its form page in grey; nudge the frame past it so only the form shows. */
 .formCard :global(.zoho-form-shell) { overflow: hidden; }
 .formCard :global(.zoho-form-shell iframe) { width: calc(100% + 36px) !important; height: calc(100% + 18px) !important; margin: -18px 0 0 -18px !important; }
+
+/* Phones: logos, title and date first, then the form, then the session details. */
+@media (max-width: 767px) {
+  .heroGrid { display: flex; flex-direction: column; gap: 0; }
+  .heroCopy { display: contents; }
+  .heroCopy > * { order: 1; }
+  .formCard { order: 2; width: 100%; margin-top: 28px; }
+  .heroCopy > .feature { order: 3; margin-top: 32px; }
+  .partners { justify-content: center; }
+  .hero h1 { text-align: center; font-size: clamp(26px, 8.4vw, 40px); line-height: 1.1; white-space: nowrap; }
+  .hero h1 > span, .hero h1 em { display: inline !important; }
+  .tagline { text-align: center; }
+  .when { justify-content: center; }
+  .heroCopy > .feature { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .featureCopy { display: flex; flex-direction: column; align-items: center; }
+  .featureCopy > p { margin-inline: auto; }
+  .takeaways { justify-items: start; text-align: left; }
+  .featureCopy > .free { align-self: stretch; }
+  .heroCopy > * { align-self: stretch; }
+  .arch { width: 100%; height: auto; aspect-ratio: 1; padding: 5px; border-radius: 20px; }
+  .arch img { border-radius: 15px; }
+}
