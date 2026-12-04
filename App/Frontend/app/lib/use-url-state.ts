@@ -88,8 +88,13 @@ export function useOverlayState(name: string, values: readonly string[] = openOn
 
   const close = useCallback(() => {
     if (readParam(name) === null) return;
-    if ((window.history.state as { owOverlay?: string } | null)?.owOverlay === name) window.history.back();
-    else writeUrl(urlWith(name, null), "replace");
+    if ((window.history.state as { owOverlay?: string } | null)?.owOverlay === name) {
+      // Stepping back must not restore the old scroll position (it would yank the page mid-scroll).
+      const previous = window.history.scrollRestoration;
+      window.history.scrollRestoration = "manual";
+      window.addEventListener("popstate", () => setTimeout(() => (window.history.scrollRestoration = previous), 0), { once: true });
+      window.history.back();
+    } else writeUrl(urlWith(name, null), "replace");
   }, [name]);
 
   /** True when this page pushed the overlay entry: links inside should then navigate with `replace`. */
