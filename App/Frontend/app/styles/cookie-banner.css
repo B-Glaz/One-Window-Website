@@ -139,3 +139,6 @@ html.cookie-bar-open #zcb-banner.zcb-bar {
     inset 0 1px 0 rgba(255, 255, 255, .7),
     0 18px 48px -18px rgba(11, 33, 72, .35) !important;
 }
+
+/* Pages listed in pagesWithoutCookieBar (components/zoho-pagesense.tsx) don't show the bar. */
+html.cookie-bar-hidden #zcb-banner { display: none !important; }

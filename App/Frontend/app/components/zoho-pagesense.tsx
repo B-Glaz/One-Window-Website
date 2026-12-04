@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 /**
@@ -27,9 +28,19 @@ export function ZohoPageSense() {
     document.head.appendChild(script);
   }, []);
 
-  useCookieBarLock();
+  // Pages where the cookie bar is not shown for now (the visitor can use the page freely).
+  const pathname = usePathname() ?? "";
+  const hideBar = pagesWithoutCookieBar.some((path) => pathname === path || pathname.startsWith(`${path}/`));
+  useEffect(() => {
+    document.documentElement.classList.toggle("cookie-bar-hidden", hideBar);
+  }, [hideBar]);
+
+  useCookieBarLock(!hideBar);
   return null;
 }
+
+/** Add a page path here to hide the cookie bar on it (and its sub-pages). */
+const pagesWithoutCookieBar = ["/events/ntu-2-0"];
 
 /**
  * While Zoho's cookie bar (#zcb-banner) is showing, the rest of the site is locked:
@@ -37,8 +48,9 @@ export function ZohoPageSense() {
  * clicked, tapped or reached with the keyboard. Zoho hides the bar with display:none when the
  * visitor accepts; that unlocks the page. Returning visitors who already accepted never see it.
  */
-function useCookieBarLock() {
+function useCookieBarLock(enabled: boolean) {
   useEffect(() => {
+    if (!enabled) return;
     let bar: HTMLElement | null = null;
     let barWatcher: MutationObserver | null = null;
     const locked = new Set<Element>();
@@ -80,5 +92,5 @@ function useCookieBarLock() {
       barWatcher?.disconnect();
       unlock();
     };
-  }, []);
+  }, [enabled]);
 }
