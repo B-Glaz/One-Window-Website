@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useOverlayState } from "../lib/use-url-state";
 import { ArrowRight, X } from "lucide-react";
 import { ZohoContactForm } from "../components/zoho-contact-form";
 
@@ -17,7 +17,10 @@ export function CountryCounselling({
   title = "Book free counselling",
   description = "Tell us where you want to go and our team will help you make the next move with clarity.",
 }: CounsellingProps) {
-  const [modalOpen, setModalOpen] = useState(false);
+  // ?form=open shows the larger form window (no form values ever go in the URL); Back closes it.
+  const modal = useOverlayState("form");
+  const modalOpen = modal.isOpen;
+  const setModalOpen = (next: boolean) => (next ? modal.open() : modal.close());
 
   return (
     <>

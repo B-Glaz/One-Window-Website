@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useQueryState } from "../../lib/use-url-state";
 import { ChevronDown } from "lucide-react";
 import { MediaImage } from "../../components/media-image";
 import styles from "./ourstory.module.css";
@@ -74,8 +74,11 @@ const chapters = [
   },
 ] as const;
 
+const chapterCodes: readonly string[] = chapters.map((chapter) => chapter.number);
+
 export function StoryChapters() {
-  const [openChapter, setOpenChapter] = useState<string>("");
+  // ?chapter=<number> keeps the open chapter on refresh and in shared links.
+  const [openChapter, setOpenChapter] = useQueryState<string>("chapter", "", chapterCodes);
 
   return (
     <div className={styles.chapterList}>

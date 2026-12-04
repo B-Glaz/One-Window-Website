@@ -2,7 +2,8 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Play, X } from "lucide-react";
-import { getYoutubeEmbed, getYoutubeThumbnail } from "../content/media";
+import { getYoutubeEmbed, getYoutubeThumbnail, getYoutubeVideoId } from "../content/media";
+import { useOverlayState } from "../lib/use-url-state";
 import { getTestimonials } from "../lib/content/testimonials";
 
 const testimonials = getTestimonials();
@@ -10,9 +11,13 @@ import { MediaImage } from "./media-image";
 import { PullToLoad } from "./pull-to-load";
 
 const PAGE_SIZE = 3;
+const storyCodes = testimonials.map((item) => getYoutubeVideoId(item.video)).filter(Boolean);
 
 export function StudentTestimonials() {
-  const [selected, setSelected] = useState<(typeof testimonials)[number] | null>(null);
+  // ?story=<video id> opens the video confirmation; Back closes it.
+  const story = useOverlayState("story", storyCodes);
+  const selected = testimonials.find((item) => getYoutubeVideoId(item.video) === story.value) ?? null;
+  const setSelected = (item: (typeof testimonials)[number] | null) => (item ? story.open(getYoutubeVideoId(item.video)) : story.close());
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const sectionRef = useRef<HTMLDivElement>(null);
   const collapsing = useRef(false);

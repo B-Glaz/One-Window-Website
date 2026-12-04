@@ -3,7 +3,8 @@
 import { Command } from "cmdk";
 import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useOverlayState } from "../lib/use-url-state";
 import articles from "../lib/content/generated/search.json" with { type: "json" };
 import {
   aboutLinks,
@@ -46,28 +47,31 @@ export function SearchButton() {
 
 /** ⌘K / Ctrl+K search across countries, services and every article. */
 export function SiteSearch() {
-  const [open, setOpen] = useState(false);
+  // ?search=open keeps the dialog in the URL (never the typed query); Back closes it.
+  const { isOpen: open, open: openSearch, close: closeSearch, closeForNavigation } = useOverlayState("search");
+  const setOpen = (next: boolean) => (next ? openSearch() : closeSearch());
   const router = useRouter();
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setOpen((value) => !value);
+        if (new URLSearchParams(window.location.search).has("search")) closeSearch();
+        else openSearch();
       }
     };
-    const onOpen = () => setOpen(true);
+    const onOpen = () => openSearch();
     window.addEventListener("keydown", onKey);
     window.addEventListener(openSearchEvent, onOpen);
     return () => {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener(openSearchEvent, onOpen);
     };
-  }, []);
+  }, [openSearch, closeSearch]);
 
   const go = (href: string) => {
-    setOpen(false);
-    router.push(href);
+    if (closeForNavigation()) router.replace(href);
+    else router.push(href);
   };
 
   return (

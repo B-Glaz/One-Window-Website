@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useOverlayState } from "../../lib/use-url-state";
 import { MediaImage } from "../../components/media-image";
 import { teamMembers, type TeamMember } from "./team";
 import styles from "./consultants.module.css";
@@ -37,8 +38,14 @@ function ProfileCopy({ member }: { member: TeamMember }) {
   );
 }
 
+const personCode = (name: string) => name.toLowerCase().replaceAll(" ", "-");
+const profileCodes = teamMembers.map((member) => personCode(member.name));
+
 export function TeamCards() {
-  const [openName, setOpenName] = useState<string | null>(null);
+  // ?profile=<name-slug> opens a profile panel; Back closes it.
+  const profile = useOverlayState("profile", profileCodes);
+  const openName = teamMembers.find((member) => personCode(member.name) === profile.value)?.name ?? null;
+  const setOpenName = (name: string | null) => (name ? profile.open(personCode(name)) : profile.close());
   const columns = useColumnCount();
   const panelRef = useRef<HTMLElement | null>(null);
   const openMember = teamMembers.find((member) => member.name === openName) ?? null;
@@ -65,7 +72,7 @@ export function TeamCards() {
               return (
                 <article
                   className={`${styles.personCard}${open ? ` ${styles.personCardOpen}` : ""}`}
-                  data-person={member.name.toLowerCase().replaceAll(" ", "-")}
+                  data-person={personCode(member.name)}
                   key={member.name}
                 >
                   <div className={styles.personPlaceholder} aria-hidden="true">

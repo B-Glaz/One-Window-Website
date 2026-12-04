@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { ArrowLeft, ChevronDown, ChevronRight, Menu as MenuIcon, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useOverlayState } from "../lib/use-url-state";
 import { ThemeToggle } from "./theme-toggle";
 import { SearchButton } from "./site-search";
 import { aboutLinks, allCountryLinks, countryLinks, eventLinks, resourceLinks, serviceLinks, type NavLink } from "../navigation/config";
@@ -17,7 +19,7 @@ function Menu({
   links: NavLink[];
   open: boolean;
   onToggle: () => void;
-  onClose: () => void;
+  onClose: (event: MouseEvent, href: string) => void;
 }) {
   return (
     <div className={`nav-menu${open ? " is-open" : ""}`}>
@@ -39,7 +41,7 @@ function Menu({
             ].filter(Boolean).join(" ") || undefined}
             href={href}
             key={`${text}-${href}`}
-            onClick={onClose}
+            onClick={(event) => onClose(event, href)}
             tabIndex={open ? 0 : -1}
           >
             {text}
@@ -50,14 +52,14 @@ function Menu({
   );
 }
 
-function CountryMenu({ open, onToggle, onClose }: { open: boolean; onToggle: () => void; onClose: () => void }) {
+function CountryMenu({ open, onToggle, onClose }: { open: boolean; onToggle: () => void; onClose: (event: MouseEvent, href: string) => void }) {
   const [showAll, setShowAll] = useState(false);
   useEffect(() => {
     const openDirectory = () => setShowAll(true);
     window.addEventListener("ow:open-country-directory", openDirectory);
     return () => window.removeEventListener("ow:open-country-directory", openDirectory);
   }, []);
-  const renderLinks = (links: NavLink[]) => links.map(([text, href]) => <Link href={href} key={`${text}-${href}`} onClick={onClose}>{text}</Link>);
+  const renderLinks = (links: NavLink[]) => links.map(([text, href]) => <Link href={href} key={`${text}-${href}`} onClick={(event) => onClose(event, href)}>{text}</Link>);
   return <div className={`nav-menu nav-country-menu${open ? " is-open" : ""}`}>
     <button aria-expanded={open} className="nav-menu-trigger" onClick={onToggle} type="button">Countries <ChevronDown aria-hidden="true" size={14} strokeWidth={2.2} /></button>
     <div aria-hidden={!open} className="nav-menu-panel nav-country-panel">
@@ -68,6 +70,8 @@ function CountryMenu({ open, onToggle, onClose }: { open: boolean; onToggle: () 
   </div>;
 }
 
+const sectionCode = (label: string) => label.toLowerCase().replace(/\s+/g, "-");
+
 const mobileSections = [
   ["About us", aboutLinks],
   ["Countries", allCountryLinks],
@@ -77,18 +81,21 @@ const mobileSections = [
 ] as const;
 
 function MobileMenu({ showThemeToggle }: { showThemeToggle: boolean }) {
-  const [open, setOpen] = useState(false);
-  const [section, setSection] = useState<(typeof mobileSections)[number] | null>(null);
+  // ?nav=menu opens the menu; ?nav=<section> opens it on that section. Back closes or steps up.
+  const router = useRouter();
+  const overlay = useOverlayState("nav", ["menu", ...mobileSections.map((item) => sectionCode(item[0]))]);
+  const open = overlay.isOpen;
+  const section = mobileSections.find((item) => sectionCode(item[0]) === overlay.value) ?? null;
+  const setSection = (item: (typeof mobileSections)[number] | null) => overlay.open(item ? sectionCode(item[0]) : "menu");
   // "All countries" links elsewhere on the site open this menu on its Countries screen (phones only).
   useEffect(() => {
     const openCountries = () => {
       if (!matchMedia("(max-width: 1100px)").matches) return;
-      setOpen(true);
-      setSection(mobileSections[1]);
+      overlay.open(sectionCode(mobileSections[1][0]));
     };
     window.addEventListener("ow:open-country-directory", openCountries);
     return () => window.removeEventListener("ow:open-country-directory", openCountries);
-  }, []);
+  }, [overlay.open]);
   const menu = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const back = useRef<HTMLButtonElement>(null);
@@ -97,8 +104,13 @@ function MobileMenu({ showThemeToggle }: { showThemeToggle: boolean }) {
     if (menu.current?.contains(document.activeElement) && document.activeElement !== toggle.current) {
       toggle.current?.focus({ preventScroll: true });
     }
-    setOpen(false);
-    setSection(null);
+    overlay.close();
+  };
+  const follow = (event: MouseEvent, href: string) => {
+    if (overlay.closeForNavigation()) {
+      event.preventDefault();
+      router.replace(href);
+    }
   };
 
   useEffect(() => {
@@ -128,7 +140,7 @@ function MobileMenu({ showThemeToggle }: { showThemeToggle: boolean }) {
         className="nav-mobile-toggle"
         onClick={() => {
           if (open) close();
-          else setOpen(true);
+          else overlay.open("menu");
         }}
         type="button"
         ref={toggle}
@@ -154,7 +166,7 @@ function MobileMenu({ showThemeToggle }: { showThemeToggle: boolean }) {
                 <ChevronRight aria-hidden="true" size={17} />
               </button>
             ))}
-            <Link className="nav-mobile-row nav-mobile-premium" href="/premium" onClick={close} tabIndex={open && !section ? 0 : -1}>
+            <Link className="nav-mobile-row nav-mobile-premium" href="/premium" onClick={(event) => follow(event, "/premium")} tabIndex={open && !section ? 0 : -1}>
               <span>Premium Mentorship</span>
               <ChevronRight aria-hidden="true" size={17} />
             </Link>
@@ -174,7 +186,7 @@ function MobileMenu({ showThemeToggle }: { showThemeToggle: boolean }) {
             <h2>{section?.[0] ?? "Menu"}</h2>
             <div className="nav-mobile-options">
               {section?.[1].map(([text, href]) => (
-                <Link href={href} key={`${text}-${href}`} onClick={close} tabIndex={open && section ? 0 : -1}>
+                <Link href={href} key={`${text}-${href}`} onClick={(event) => follow(event, href)} tabIndex={open && section ? 0 : -1}>
                   <span>{text}</span>
                   <ChevronRight aria-hidden="true" size={16} />
                 </Link>
@@ -190,10 +202,21 @@ function MobileMenu({ showThemeToggle }: { showThemeToggle: boolean }) {
 // ─── Primary Navigation ───
 
 export function Navigation({ disableThemeToggle = false, counsellingHref = "/#consultation" }: { disableThemeToggle?: boolean; counsellingHref?: string } = {}) {
-  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  // ?menu=<name> keeps the open dropdown in the URL; Back closes it.
+  const router = useRouter();
+  const menuState = useOverlayState("menu", ["about", "countries", "services", "resources", "events"]);
+  const openMenu = menuState.value;
+  const { open: openOverlay, close: closeOverlay } = menuState;
+  const toggleMenu = (name: string) => (openMenu === name ? closeOverlay() : openOverlay(name));
+  const closeForLink = (event: MouseEvent, href: string) => {
+    if (menuState.closeForNavigation()) {
+      event.preventDefault();
+      router.replace(href);
+    }
+  };
   const navigation = useRef<HTMLElement>(null);
   useEffect(() => {
-    const close = () => setOpenMenu(null);
+    const close = closeOverlay;
     const onPointerDown = (event: PointerEvent) => {
       if (!navigation.current?.contains(event.target as Node)) close();
     };
@@ -211,12 +234,14 @@ export function Navigation({ disableThemeToggle = false, counsellingHref = "/#co
       document.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("scroll", onScroll);
     };
-  }, []);
+  }, [closeOverlay]);
   useEffect(() => {
-    const openCountryDirectory = () => setOpenMenu("countries");
+    const openCountryDirectory = () => {
+      if (!matchMedia("(max-width: 1100px)").matches) openOverlay("countries");
+    };
     window.addEventListener("ow:open-country-directory", openCountryDirectory);
     return () => window.removeEventListener("ow:open-country-directory", openCountryDirectory);
-  }, []);
+  }, [openOverlay]);
   return (
     <header className="site-header">
       <nav className="shell nav-pill" aria-label="Primary navigation" ref={navigation}>
@@ -249,30 +274,30 @@ export function Navigation({ disableThemeToggle = false, counsellingHref = "/#co
             label="About us"
             links={aboutLinks}
             open={openMenu === "about"}
-            onToggle={() => setOpenMenu((current) => current === "about" ? null : "about")}
-            onClose={() => setOpenMenu(null)}
+            onToggle={() => toggleMenu("about")}
+            onClose={closeForLink}
           />
-          <CountryMenu open={openMenu === "countries"} onToggle={() => setOpenMenu((current) => current === "countries" ? null : "countries")} onClose={() => setOpenMenu(null)} />
+          <CountryMenu open={openMenu === "countries"} onToggle={() => toggleMenu("countries")} onClose={closeForLink} />
           <Menu
             label="Services"
             links={serviceLinks}
             open={openMenu === "services"}
-            onToggle={() => setOpenMenu((current) => current === "services" ? null : "services")}
-            onClose={() => setOpenMenu(null)}
+            onToggle={() => toggleMenu("services")}
+            onClose={closeForLink}
           />
           <Menu
             label="Resources"
             links={resourceLinks}
             open={openMenu === "resources"}
-            onToggle={() => setOpenMenu((current) => current === "resources" ? null : "resources")}
-            onClose={() => setOpenMenu(null)}
+            onToggle={() => toggleMenu("resources")}
+            onClose={closeForLink}
           />
           <Menu
             label="Events"
             links={eventLinks}
             open={openMenu === "events"}
-            onToggle={() => setOpenMenu((current) => current === "events" ? null : "events")}
-            onClose={() => setOpenMenu(null)}
+            onToggle={() => toggleMenu("events")}
+            onClose={closeForLink}
           />
           <Link className="nav-premium" href="/premium">
             Premium Mentorship
