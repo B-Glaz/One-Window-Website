@@ -215,6 +215,12 @@ export function Navigation({ disableThemeToggle = false, counsellingHref = "/#co
     }
   };
   const navigation = useRef<HTMLElement>(null);
+  // Where the page was when the current menu opened (set only when the open menu changes,
+  // not on every re-render, or the scroll distance keeps resetting).
+  const openedAtRef = useRef(0);
+  useEffect(() => {
+    openedAtRef.current = window.scrollY;
+  }, [openMenu]);
   useEffect(() => {
     const close = closeOverlay;
     const onPointerDown = (event: PointerEvent) => {
@@ -224,14 +230,25 @@ export function Navigation({ disableThemeToggle = false, counsellingHref = "/#co
       if (event.key === "Escape") close();
     };
     // Close an open menu as soon as the page scrolls a little from where it was opened.
-    const openedAt = window.scrollY;
     const onScroll = () => {
-      if (openMenu === null || Math.abs(window.scrollY - openedAt) <= 24) return;
-      // Hide at once: fading a large glass panel out while the page scrolls makes the scroll stutter.
+      if (openMenu === null || Math.abs(window.scrollY - openedAtRef.current) <= 24) return;
+      // Hide the panel at once, but leave the URL (a history step) until scrolling stops:
+      // stepping history mid-scroll interrupts the browser's smooth scroll and makes it stutter.
       const header = navigation.current;
-      header?.classList.add("nav-closing-on-scroll");
-      setTimeout(() => header?.classList.remove("nav-closing-on-scroll"), 300);
-      close();
+      if (!header || header.classList.contains("nav-closing-on-scroll")) return;
+      header.classList.add("nav-closing-on-scroll");
+      let idle = 0;
+      const finish = () => {
+        window.removeEventListener("scroll", wait);
+        close();
+        setTimeout(() => header.classList.remove("nav-closing-on-scroll"), 50);
+      };
+      const wait = () => {
+        clearTimeout(idle);
+        idle = window.setTimeout(finish, 180);
+      };
+      window.addEventListener("scroll", wait, { passive: true });
+      wait();
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);

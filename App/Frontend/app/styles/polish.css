@@ -799,4 +799,4 @@ html[data-theme="dark"] .orbit-card .country-count::before { opacity: .15; }
 
 /* A menu closed by scrolling vanishes at once (see navigation.tsx): no fade or blur to repaint mid-scroll. */
 .nav-closing-on-scroll .nav-menu-panel,
-.nav-closing-on-scroll .nav-lens { transition: none !important; animation: none !important; filter: none !important; }
+.nav-closing-on-scroll .nav-lens { transition: none !important; animation: none !important; filter: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
