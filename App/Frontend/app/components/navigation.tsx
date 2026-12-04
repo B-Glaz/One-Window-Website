@@ -223,8 +223,10 @@ export function Navigation({ disableThemeToggle = false, counsellingHref = "/#co
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") close();
     };
+    // Close an open menu as soon as the page scrolls a little from where it was opened.
+    const openedAt = window.scrollY;
     const onScroll = () => {
-      if (window.scrollY > window.innerHeight / 2) close();
+      if (Math.abs(window.scrollY - openedAt) > 24) close();
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -234,7 +236,7 @@ export function Navigation({ disableThemeToggle = false, counsellingHref = "/#co
       document.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [closeOverlay]);
+  }, [closeOverlay, openMenu]);
   useEffect(() => {
     const openCountryDirectory = () => {
       if (!matchMedia("(max-width: 1100px)").matches) openOverlay("countries");
