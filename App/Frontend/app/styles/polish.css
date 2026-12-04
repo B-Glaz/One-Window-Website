@@ -314,7 +314,7 @@ html[data-theme="dark"] .site-header .nav-cta { background: rgba(46, 163, 242, .
    the lens is the bubble, and it travels between them. */
 .site-header .nav-links.has-nav-lens { position: relative; }
 .site-header .nav-links.has-nav-lens .nav-menu-trigger,
-.site-header .nav-links.has-nav-lens > a {
+.site-header .nav-links.has-nav-lens > a:not(.nav-premium) {
   position: relative;
   z-index: 1;
   background: transparent !important;
@@ -800,3 +800,13 @@ html[data-theme="dark"] .orbit-card .country-count::before { opacity: .15; }
 /* A menu closed by scrolling vanishes at once (see navigation.tsx): no fade or blur to repaint mid-scroll. */
 .nav-closing-on-scroll .nav-menu-panel,
 .nav-closing-on-scroll .nav-lens { transition: none !important; animation: none !important; filter: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+
+/* Desktop header: three columns so the menu links sit in the true centre of the bar,
+   whatever the widths of the logo (left) and the action buttons (right). */
+@media (min-width: 1101px) {
+  .site-header .nav-pill { display: grid !important; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
+  .site-header .nav-pill > .brand { justify-self: start; }
+  .site-header .nav-pill > .nav-links { justify-self: center; margin-inline: 0; }
+  .site-header .nav-pill > .nav-actions { justify-self: end; }
+  .site-header .nav-pill > .nav-mobile-menu { position: absolute; }
+}
