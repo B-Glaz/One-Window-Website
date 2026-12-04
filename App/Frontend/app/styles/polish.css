@@ -61,7 +61,7 @@ html[data-theme="dark"] {
   -webkit-backdrop-filter: var(--lg-blur-strong) !important;
   backdrop-filter: var(--lg-blur-strong) !important;
 }
-:is(.nav-pill, .orbit-controls, .site-search, nav[aria-label$="study guide sections"]) { position: relative; }
+:is(.nav-pill, .orbit-controls, nav[aria-label$="study guide sections"]) { position: relative; } /* .site-search is already position: fixed, which also anchors its glass layers */
 
 /* The inner sheen. */
 :is(.nav-pill, .orbit-controls, .nav-menu-panel, .site-search, nav[aria-label$="study guide sections"])::after {
