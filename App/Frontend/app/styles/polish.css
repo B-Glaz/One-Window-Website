@@ -161,7 +161,8 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
 /* The call bar never covers the end of the page. */
 /* Only on phones, where the bar exists (styles/search-and-call-bar.css shows it below 768px). */
 @media (max-width: 767px) {
-  html[data-callbar] body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  /* No body padding: the footer itself is padded for the bar (globals.css, .site-footer on phones),
+     so the page ends on navy instead of a white strip. */
   main:has([class*="mobileConversionBar"]) { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
 }
 
@@ -604,4 +605,189 @@ html[data-theme="dark"] .orbit-card .country-count::before { opacity: .15; }
 /* Phones: the carousel cards themselves stop blurring their backdrop (seven live blurs while sliding). */
 @media (hover: none), (max-width: 760px) {
   html .home-page .orbit-card { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+
+/* Footer social buttons: the old hover filled the circle with flat aqua and the icon disappeared.
+   Now the icon stays put and turns fully white, the ring brightens and the glass lifts a shade. */
+@media (hover: hover) and (pointer: fine) {
+  .footer-socials a:hover {
+    color: #fff;
+    border-color: rgba(231, 242, 255, .7);
+    background: rgba(231, 242, 255, .18);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25);
+    transform: none;
+  }
+  .footer-socials a:first-child:hover { color: #ff3355; }
+}
+
+/* Phones: the footer's text-link rule (.footer-grid a → inline-flex, left-aligned) was also
+   catching the social buttons, so icons sat against the left edge of each circle. */
+@media (max-width: 767px) {
+  .site-footer .footer-grid .footer-socials a {
+    display: grid !important;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+    border-radius: 50%;
+    corner-shape: round;
+  }
+  .site-footer .footer-socials { gap: 12px !important; flex-wrap: wrap; }
+  .site-footer .footer-socials svg { width: 20px !important; height: 20px !important; }
+}
+
+/* Phones only: the footer logo becomes a sharp white wordmark (Logos/one-window-logo-white.png,
+   850×125) spanning 60% of the screen. The brand link is a fixed 200×40 box elsewhere, so it's
+   freed here. Desktop keeps the original logo and size. */
+@media (max-width: 767px) {
+  .site-footer .footer-brand { width: auto; min-width: 0; height: auto; min-height: 0; margin: 4px 0 8px; }
+  .site-footer .footer-brand .brand-logo {
+    content: url("/Logos/one-window-logo-white.png");
+    width: 60vw !important;
+    max-width: 100%;
+    height: auto !important;
+    object-fit: contain;
+  }
+}
+
+
+/* ══ Phones: "show more" becomes an arrow bubble at the end of the swipe row ══
+   components/pull-to-load.tsx. --pull runs 0 → 1 as the finger pulls past the last card:
+   the bubble stretches sideways and thins, then springs back on release. */
+.pull-to-load { display: none; }
+@media (max-width: 767px) {
+  .home-page .testimonial-more { display: none; }
+  /* Flex instead of grid columns, so the bubble keeps its own small width. */
+  .home-page .testimonial-grid { display: flex !important; align-items: stretch; }
+  .home-page .testimonial-grid > .testimonial-card { flex: 0 0 min(82vw, 320px); }
+  .home-page .testimonial-grid .pull-to-load {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    scroll-snap-align: end;
+  }
+  .pull-to-load button {
+    --pull: 0;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    color: #fff;
+    background: var(--navy);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -8px 14px -8px rgba(46, 163, 242, .6), 0 10px 22px -12px rgba(11, 31, 75, .6);
+    transform-origin: right center;
+    scale: calc(1 + var(--pull) * .9) calc(1 - var(--pull) * .28);
+    translate: calc(var(--pull) * -18px) 0;
+    transition: scale 90ms linear, translate 90ms linear, background-color 160ms;
+  }
+  .pull-to-load button svg { scale: calc(1 / (1 + var(--pull) * .9)) calc(1 / (1 - var(--pull) * .28)); transition: rotate 200ms var(--ease-out-soft); }
+  .pull-to-load button.is-armed { background: var(--blue); }
+  .pull-to-load button.is-armed svg { rotate: 90deg; }
+  /* Let go: spring back with a little wobble. */
+  .pull-to-load button.is-releasing { transition: scale 560ms var(--ease-spring-soft), translate 560ms var(--ease-spring-soft), background-color 200ms; }
+  /* Tap: squash, then spring. */
+  .pull-to-load button:active { scale: .86 .94; transition: scale 90ms var(--ease-out-soft); }
+  html[data-theme="dark"] .pull-to-load button { background: #1d4f9a; }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .pull-to-load button { scale: 1; translate: none; }
+}
+
+/* ══ Phones: team cards become a swipe row like the video stories ═════
+   Smaller cards (about two-thirds of the screen), the same snap and edge-to-edge
+   scroll, and the row ends with "Meet the full team" (app/page.tsx). */
+.consultant-home-end { display: none; }
+@media (max-width: 767px) {
+  /* The heading's button moves below the swipe row: the copy block opens up (display: contents)
+     so its pieces can be ordered around the cards. */
+  .home-page .consultant-home-grid { display: flex !important; flex-direction: column; align-items: stretch; gap: 0; }
+  .home-page .consultant-home-copy { display: contents; }
+  .home-page .consultant-home-cards { order: 1; margin-top: 20px; }
+  .home-page .consultant-home-copy .button { order: 2; align-self: center; margin-top: 2px; min-height: 44px; padding: 0 20px; font-size: 14px; }
+  /* With the button tucked under the row, the section needs less air at the bottom. */
+  html .home-page .consultant-home-section.section-pad { padding-bottom: 18px; }
+  .home-page .consultant-home-cards { padding-bottom: 4px; }
+  .home-page .consultant-home-cards {
+    display: flex !important;
+    grid-template-rows: none;
+    gap: 12px;
+    margin-inline: calc((100vw - 100%) / -2);
+    padding: 4px max(20px, calc((100vw - 100%) / 2)) 8px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-padding-inline: 20px;
+    scroll-snap-type: inline mandatory;
+    scrollbar-width: none;
+  }
+  .home-page .consultant-home-cards::-webkit-scrollbar { display: none; }
+  .home-page .consultant-home-card {
+    flex: 0 0 min(64vw, 250px);
+    grid-row: auto;
+    grid-template-rows: auto auto auto 1fr;
+    scroll-snap-align: start;
+    padding: 8px 8px 16px !important;
+  }
+  .home-page .consultant-home-card .consultant-avatar { aspect-ratio: 1 / 1; margin-bottom: 12px !important; border-radius: calc(var(--radius-panel) - 8px) !important; }
+  .home-page .consultant-home-card > :not(.consultant-avatar) { padding-inline: 8px; }
+  .home-page .consultant-home-card h3 { font-size: 17px; }
+  .home-page .consultant-home-card > p:last-child { font-size: 14px; line-height: 1.45; }
+  .home-page .consultant-home-end {
+    flex: 0 0 120px;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 10px;
+    scroll-snap-align: end;
+    color: var(--navy);
+    font: 600 14px/1.3 var(--font-interface);
+    text-align: center;
+    text-decoration: none;
+  }
+  .consultant-home-end-arrow {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    color: #fff;
+    background: var(--navy);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -8px 14px -8px rgba(46, 163, 242, .6), 0 10px 22px -12px rgba(11, 31, 75, .6);
+    transition: scale 120ms var(--ease-out-soft);
+  }
+  .home-page .consultant-home-end:active .consultant-home-end-arrow { scale: .9; }
+  html[data-theme="dark"] .home-page .consultant-home-end { color: #eef4f6; }
+  html[data-theme="dark"] .consultant-home-end-arrow { background: #1d4f9a; }
+}
+
+/* ══ Phones: accreditations, organised ═════════════════════════════════
+   Heading across the top; the description and the 18+ seal share the next row
+   (seal on the right), then a tidy 2×2 of equal marks. Each mark is sized to its
+   artwork's own whitespace so none is cut off or swims in its tile. */
+@media (max-width: 680px) {
+  .home-page .trust-overview {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 16px;
+    row-gap: 12px;
+    padding-bottom: 20px;
+  }
+  .home-page .trust-heading { display: contents; }
+  .home-page .trust-heading h2 { grid-column: 1 / -1; }
+  .home-page .trust-heading p { grid-column: 1; margin: 0; font-size: 14.5px; line-height: 1.55; }
+  .home-page .trust-overview [class*="_seal_"] { grid-column: 2; width: 104px; }
+  .home-page .trust-overview [class*="_seal_"] strong { font-size: 26px; }
+  .home-page .trust-overview [class*="_seal_"] small { font-size: 9px; letter-spacing: .1em; }
+
+  .home-page .accreditation-marks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 20px; }
+  .home-page .accreditation-mark { height: 96px; padding: 0; overflow: hidden; }
+  .home-page .accreditation-mark img { height: auto !important; transform: none !important; }
+  .home-page .accreditation-mark:nth-child(1) img { width: 78px !important; }  /* AIRC: a full-bleed circle */
+  .home-page .accreditation-mark:nth-child(2) img { width: 96px !important; }  /* ICEF: badge with margins */
+  .home-page .accreditation-mark:nth-child(3) img { width: 132px !important; } /* NAFSA: wide, lots of air */
+  .home-page .accreditation-mark:nth-child(4) img { width: 126px !important; } /* USA: a long, thin wordmark */
 }

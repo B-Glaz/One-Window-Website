@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowUpRight, Play, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Play, X } from "lucide-react";
 import { getYoutubeEmbed, getYoutubeThumbnail } from "../content/media";
 import { getTestimonials } from "../lib/content/testimonials";
 
 const testimonials = getTestimonials();
 import { MediaImage } from "./media-image";
+import { PullToLoad } from "./pull-to-load";
 
 const PAGE_SIZE = 3;
 
@@ -137,6 +138,13 @@ export function StudentTestimonials() {
             </button>
           </article>
         ))}
+        {hasMore ? (
+          <PullToLoad
+            label="Load 3 more stories"
+            onLoad={() => setVisibleCount((count) => Math.min(count + PAGE_SIZE, testimonials.length))}
+            icon={<ArrowRight size={20} />}
+          />
+        ) : null}
       </div>
       {hasMore ? (
         <div className="testimonial-more">

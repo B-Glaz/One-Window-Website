@@ -88,6 +88,11 @@ export default async function Home() {
                 <p>{note}</p>
               </article>
             ))}
+            {/* Phones: the row ends with this link (the button beside the heading is hidden there). */}
+            <a className="consultant-home-end" href="/about/ourstory#leadership">
+              <span className="consultant-home-end-arrow" aria-hidden="true"><ArrowRight size={20} /></span>
+              <span>Meet the full team</span>
+            </a>
           </div>
         </div>
       </section>
