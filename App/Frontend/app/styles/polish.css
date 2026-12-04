@@ -791,3 +791,8 @@ html[data-theme="dark"] .orbit-card .country-count::before { opacity: .15; }
   .home-page .accreditation-mark:nth-child(3) img { width: 132px !important; } /* NAFSA: wide, lots of air */
   .home-page .accreditation-mark:nth-child(4) img { width: 126px !important; } /* USA: a long, thin wordmark */
 }
+
+/* The NTU campus photo glides from the events card into the event page. */
+::view-transition-group(ntu-campus) { animation-duration: .6s; animation-timing-function: cubic-bezier(.22, .61, .36, 1); }
+::view-transition-old(ntu-campus), ::view-transition-new(ntu-campus) { height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(ntu-campus) { animation: none; } }

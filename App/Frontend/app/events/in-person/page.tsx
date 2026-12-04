@@ -31,7 +31,7 @@ export default function InPersonEventsPage() {
                 <strong>Coffee Chat <em>with</em> NTU</strong>
                 <span className={styles.tagline}>Your future deserves a better conversation.</span>
                 <span className={styles.meta}>
-                  <span><CalendarDays size={15} /> 11 &amp; 12 December</span>
+                  <span><CalendarDays size={15} /> 11th December 2026</span>
                   <span><MapPin size={15} /> Hyderabad</span>
                 </span>
                 <span className={styles.cta}>View &amp; reserve <ArrowRight size={16} /></span>

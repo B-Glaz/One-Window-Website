@@ -29,7 +29,7 @@ export default function EventsPage() {
               <span className={styles.tag}>Featured in-person event</span>
               <h2>Ask NTU directly. Leave with a clearer next step.</h2>
               <div className={styles.cardMeta}>
-                <span><CalendarDays size={16} /> 11–12 December 2026</span>
+                <span><CalendarDays size={16} /> 11th December 2026</span>
                 <span><MapPin size={16} /> Hyderabad</span>
                 <span><Users size={16} /> Limited seats</span>
               </div>

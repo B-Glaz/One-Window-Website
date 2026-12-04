@@ -60,6 +60,7 @@
   padding: 5px 5px 0;
   border-radius: 999px 999px 14px 14px; corner-shape: round;
   background: linear-gradient(180deg, #e5c472, var(--gold));
+  view-transition-name: ntu-campus;
 }
 .arch img { display: block; width: 100%; height: 100%; border-radius: 999px 999px 10px 10px; corner-shape: round; object-fit: cover; object-position: 55% 40%; }
 

@@ -66,16 +66,19 @@
   display: block;
   height: 190px;
   overflow: hidden;
-  padding: 4px 4px 0;
-  border-radius: 999px 999px 12px 12px; corner-shape: round;
-  background: linear-gradient(180deg, #7dc8ef, #337fc7);
+  padding: 5px 5px 0;
+  border-radius: 999px 999px 14px 14px; corner-shape: round;
+  /* Same gold frame and crop as the event page, and the same transition name,
+     so the photo glides into place when the card opens the page. */
+  background: linear-gradient(180deg, #e5c472, #c99a3b);
+  view-transition-name: ntu-campus;
 }
 
 .arch img {
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 999px 999px 9px 9px; corner-shape: round;
+  border-radius: 999px 999px 10px 10px; corner-shape: round;
   object-fit: cover;
   object-position: 55% 40%;
   transition: transform var(--dur-4) var(--ease-out-soft);
