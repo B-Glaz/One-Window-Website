@@ -226,7 +226,12 @@ export function Navigation({ disableThemeToggle = false, counsellingHref = "/#co
     // Close an open menu as soon as the page scrolls a little from where it was opened.
     const openedAt = window.scrollY;
     const onScroll = () => {
-      if (Math.abs(window.scrollY - openedAt) > 24) close();
+      if (openMenu === null || Math.abs(window.scrollY - openedAt) <= 24) return;
+      // Hide at once: fading a large glass panel out while the page scrolls makes the scroll stutter.
+      const header = navigation.current;
+      header?.classList.add("nav-closing-on-scroll");
+      setTimeout(() => header?.classList.remove("nav-closing-on-scroll"), 300);
+      close();
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
