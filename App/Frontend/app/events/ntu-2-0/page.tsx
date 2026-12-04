@@ -7,7 +7,7 @@ import { ntuEvent } from "./content";
 import styles from "./ntu-event.module.css";
 
 export const metadata: Metadata = {
-  title: "Coffee Chat with NTU | Hyderabad, 11th December | One Window",
+  title: "Coffee Chat with NTU | Hyderabad, 11 December | One Window",
   description: "Meet official NTU delegates in Hyderabad on 11 or 12 December. Ask questions about programmes, applications, student life and global education pathways.",
 };
 
@@ -36,7 +36,7 @@ export default function NtuEventPage() {
             <p className={styles.tagline}>Your future deserves a better conversation.</p>
 
             <p className={styles.when}>
-              <span><CalendarDays size={16} /> 11th December</span>
+              <span><CalendarDays size={16} />Friday, 11 December 2026</span>
               <i aria-hidden="true" />
               <span><MapPin size={16} /> Hyderabad · In person</span>
             </p>
@@ -95,9 +95,6 @@ export default function NtuEventPage() {
               </article>
             ))}
           </div>
-          <p className={styles.sessionsNote}>
-            Two sessions: {ntuEvent.sessions.map((s) => s.label).join(" and ")}, in Hyderabad. Choose yours in the form; the One Window team will confirm your place and share venue details.
-          </p>
         </div>
       </section>
       <Footer />

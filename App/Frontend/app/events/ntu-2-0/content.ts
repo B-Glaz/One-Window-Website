@@ -12,7 +12,7 @@ export const ntuEvent = {
     { value: "174+", label: "Countries" },
   ],
   // Hero copy: why NTU, what the session covers, and what students leave with.
-  hook: ["#12 in the world.", "Top-tier engineering, business and science.", "In Singapore, Asia's education hub."],
+  hook: ["#12 in the world.", "Top-tier Engineering, Business and Science."],
   about:
     "A live, in-person session with official NTU delegates. They walk you through programmes, admissions and life in Singapore, then answer your questions one to one.",
   takeaways: [
