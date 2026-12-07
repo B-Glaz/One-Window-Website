@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CalendarDays, MapPin, Phone } from "lucide-react";
+import { CalendarDays, Clock3, MapPin, Phone } from "lucide-react";
 import { Footer } from "../../components/footer";
 import { Navigation } from "../../components/navigation";
 import { ZohoContactForm } from "../../components/zoho-contact-form";
@@ -37,6 +37,8 @@ export default function NtuEventPage() {
 
             <p className={styles.when}>
               <span><CalendarDays size={16} />Friday, 11 December 2026</span>
+              <i aria-hidden="true" />
+              <span><Clock3 size={16} /> {ntuEvent.time}</span>
               <i aria-hidden="true" />
               <span><MapPin size={16} /> Hyderabad · In person</span>
             </p>

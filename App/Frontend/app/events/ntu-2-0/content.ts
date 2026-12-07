@@ -4,6 +4,7 @@ export const ntuEvent = {
   subtitle: "Coffee Chat with NTU",
   promise: "Ask NTU directly. Leave with a clearer next step.",
   location: "Hyderabad",
+  time: "5:00 pm – 7:00 pm",
   capacity: "Limited seats",
   // From the official NTU Coffee Chat poster (One Window marketing, December 2026).
   stats: [

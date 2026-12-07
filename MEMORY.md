@@ -459,6 +459,10 @@
 - Removed the fixed 14px mobile call-bar offset so the bar now sits flush with the viewport edge; only a device safe-area inset is preserved, eliminating the visible white strip below it. Targeted footer ESLint still passes with the existing image warning.
 - Tightened the mobile testimonial carousel's bottom padding and kept its “Show more stories” control in normal flow directly after the cards, preventing it from appearing detached at the bottom of the viewport.
 - Removed the duplicate visible university-list text emitted below the homepage world map. The interactive map, hover lens and keyboard country controls remain unchanged; the map component now has no extra text block beneath it. Targeted map ESLint passes.
+- Updated Anurag Jain's shared leadership profile with the supplied Founder & Director biography and aligned the Our Success leadership card title. Focused consultant and Our Success ESLint checks pass.
+- Reworked the mobile hero trust chips into a deliberate two-row grid: “18+ years of guidance” spans the top row, while AIRC, ICEF and NAFSA share equal-width cells beneath it.
+- Refined that mobile trust cluster further: the experience chip is now a centered featured pill with a subtle lift, while the three accreditation pills use a tighter 300px-balanced row to avoid a stretched appearance.
+- Added the NTU Coffee Chat time, “5:00 pm – 7:00 pm”, between the date and location on the event detail page, in-person listing and events directory card. Focused event ESLint passes.
 
 ## 2026-12-03 — Europe destination artwork correction
 

@@ -7662,8 +7662,27 @@ html[data-theme="dark"] .orbit-dots button.is-active::after { background: #bfeaf
 /* Calmer hero on phones: fewer particles, compact trust line */
 @media (max-width: 640px) {
   .particle-field i:nth-child(n + 8) { display: none; }
-  .orbit-trust { gap: 6px; }
-  .orbit-trust li { padding: 6px 11px; font-size: var(--fs-xs); }
+  .orbit-trust {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    width: min(100%, 300px);
+  }
+  .orbit-trust li {
+    width: 100%;
+    padding: 6px 8px;
+    text-align: center;
+    font-size: var(--fs-xs);
+  }
+  .orbit-trust li:first-child {
+    grid-column: 1 / -1;
+    width: fit-content;
+    min-width: 190px;
+    justify-self: center;
+    padding-inline: 18px;
+    background: rgba(255, 255, 255, .86);
+    box-shadow: 0 6px 16px -12px rgba(20, 51, 105, .45);
+  }
   .orbit-controls { bottom: 12px; }
 }
 

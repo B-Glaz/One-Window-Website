@@ -11,10 +11,13 @@ export type TeamMember = {
 export const teamMembers: TeamMember[] = [
   {
     name: "Anurag Jain",
-    role: "Director",
+    role: "Founder & Director",
     image: "/Leadership/Anurag.webp",
     position: "center 38%",
-    paragraphs: [],
+    paragraphs: [
+      "Anurag Jain is the Founder & Director of One Window, an education entrepreneur and international education strategist with nearly two decades of experience. His work focuses on global university partnerships, transnational education, institutional internationalisation and AI-driven education solutions.",
+      "He is passionate about making global education more accessible and building meaningful collaborations between Indian and international institutions.",
+    ],
   },
   {
     name: "Ankit Jain",

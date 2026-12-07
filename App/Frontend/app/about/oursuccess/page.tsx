@@ -8,7 +8,7 @@ import { CountryCounselling } from "../../countries/country-counselling";
 import styles from "./oursuccess.module.css";
 
 const leaders = [
-  ["Anurag Jain", "Executive Director", "/Leadership/Anurag.webp", "center 24%"],
+  ["Anurag Jain", "Founder & Director", "/Leadership/Anurag.webp", "center 24%"],
   ["Ankit Jain", "Executive Director", "/Leadership/Ankit.webp", "center 20%"],
   ["Vanita Jain", "Student Advisor", "/Leadership/Vanita.webp", "center 22%"],
 ] as const;

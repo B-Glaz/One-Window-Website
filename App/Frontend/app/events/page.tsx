@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, MapPin, Users } from "lucide-react";
+import { ArrowRight, CalendarDays, Clock3, MapPin, Users } from "lucide-react";
 import { Footer } from "../components/footer";
 import { Navigation } from "../components/navigation";
 import styles from "./events-directory.module.css";
@@ -30,6 +30,7 @@ export default function EventsPage() {
               <h2>Ask NTU directly. Leave with a clearer next step.</h2>
               <div className={styles.cardMeta}>
                 <span><CalendarDays size={16} /> 11 December 2026</span>
+                <span><Clock3 size={16} /> 5:00 pm – 7:00 pm</span>
                 <span><MapPin size={16} /> Hyderabad</span>
                 <span><Users size={16} /> Limited seats</span>
               </div>

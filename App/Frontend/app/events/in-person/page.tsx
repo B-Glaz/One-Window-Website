@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
+import { ArrowRight, CalendarDays, Clock3, MapPin } from "lucide-react";
 import { Footer } from "../../components/footer";
 import { Navigation } from "../../components/navigation";
 import directoryStyles from "../events-directory.module.css";
@@ -32,6 +32,7 @@ export default function InPersonEventsPage() {
                 <span className={styles.tagline}>Your future deserves a better conversation.</span>
                 <span className={styles.meta}>
                   <span><CalendarDays size={15} /> 11th December 2026</span>
+                  <span><Clock3 size={15} /> 5:00 pm – 7:00 pm</span>
                   <span><MapPin size={15} /> Hyderabad</span>
                 </span>
                 <span className={styles.cta}>View &amp; reserve <ArrowRight size={16} /></span>
