@@ -19,16 +19,32 @@ export function MobileCallBar() {
 
   useEffect(() => {
     if (ownBar) return;
+    // Forms are watched by an observer (no layout measuring while the page scrolls),
+    // and the scroll handler only reads scrollY, at most once per frame.
+    const formsInView = new Set<Element>();
+    let frame = 0;
     const update = () => {
-      const formInView = [...document.querySelectorAll(".zoho-form-shell, form")].some((el) => {
-        const box = el.getBoundingClientRect();
-        return box.top < innerHeight && box.bottom > 0;
-      });
-      setShow(scrollY > innerHeight * 0.8 && !formInView);
+      frame = 0;
+      setShow(scrollY > innerHeight * 0.8 && formsInView.size === 0);
     };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const forms = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) formsInView.add(entry.target);
+        else formsInView.delete(entry.target);
+      }
+      update();
+    });
+    document.querySelectorAll(".zoho-form-shell, form").forEach((form) => forms.observe(form));
     update();
-    addEventListener("scroll", update, { passive: true });
-    return () => removeEventListener("scroll", update);
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      forms.disconnect();
+      removeEventListener("scroll", onScroll);
+    };
   }, [ownBar, pathname]);
 
   // While the bar shows, the page gets room at the bottom so the bar never covers content.
