@@ -29,3 +29,10 @@
 @media (prefers-reduced-motion: reduce) {
   .skeleton span { animation: none; }
 }
+
+/* "Free consultation" lands here: leave room for the floating header. */
+.shell { scroll-margin-top: 96px; }
+
+/* Once Zoho reports the form's real height, the frame matches it: no inner scrolling. */
+.shell[data-fitted] { height: var(--form-h) !important; }
+.shell[data-fitted] iframe { height: calc(var(--form-h) + 18px) !important; }

@@ -20,13 +20,16 @@ const BROWSE_ZOOM = 1.5; // gentle zoom while just moving around
 const MAX_ZOOM = 4; // never so close that you lose track of where in the world you are
 const MIN_VIEW_UNITS = 56; // the glass always shows at least ~20° of the map, for context
 const CLUSTER = 6; // map units: closer pins share one dot on the main map
+// Phones: name only this many universities per country (the rest show as dots), and skip logos.
+// Naming all of them at once (120 in the USA) made the auto-tour lag on mobile.
+const TOUCH_NAMED = 8;
 
 type Pin = University & { x: number; y: number };
 const [homeX, homeY] = project(17.385, 78.4867); // Hyderabad, One Window's home
 const HOME = { x: homeX, y: homeY };
 type View = { x: number; y: number; z: number };
 /** A name tag: anchored at the campus (map units), offset in pixels so tags never overlap. */
-type Label = { slug: string; name: string; logo: string; x: number; y: number; dx: number; dy: number; w: number; side: "left" | "right" };
+type Label = { slug: string; name: string; logo: string; x: number; y: number; dx: number; dy: number; w: number; side: "left" | "right"; named?: boolean };
 const { width: W, height: H, outlines, dots: DOTS } = mapData as { width: number; height: number; outlines: Record<string, string>; dots: string };
 
 /** Nearby pins merge into one numbered dot on the main map, so cities never pile up. */
@@ -125,6 +128,9 @@ export function UniversityMap() {
   const [lensOn, setLensOn] = useState(false);
   const [seen, setSeen] = useState(false);
   const [labels, setLabels] = useState<Label[]>([]);
+  const [count, setCount] = useState(0); // universities in the glass (more than are named on phones)
+  const isTouch = useRef(false);
+  const kick = useRef<() => void>(() => {}); // wakes the animation loop after it went to sleep
   const stage = useRef<HTMLDivElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const lastTouch = useRef(0);
@@ -151,9 +157,24 @@ export function UniversityMap() {
   // One animation loop: the glass and its view glide with a soft spring (transform only).
   useEffect(() => {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    isTouch.current = matchMedia("(hover: none)").matches;
     let frame = 0;
     let last = performance.now();
+    let onScreen = true;
+    // The loop sleeps once the glass has settled or the map is off-screen, and wakes on demand.
+    const wake = () => {
+      if (frame || !onScreen) return;
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    };
+    kick.current = wake;
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      if (onScreen) wake();
+    });
+    if (stage.current) io.observe(stage.current);
     const tick = (now: number) => {
+      frame = 0;
       // Quick, frame-rate independent glide: about 90% of the way in a fifth of a second.
       const dt = Math.min(64, now - last);
       last = now;
@@ -173,11 +194,114 @@ export function UniversityMap() {
         el.style.setProperty("--my", `${r - c.y * scale * c.z}px`);
         el.style.setProperty("--mw", `${box.clientWidth * c.z}px`);
       }
-      frame = requestAnimationFrame(tick);
+      const moving = Math.abs(t.x - c.x) + Math.abs(t.y - c.y) + Math.abs(t.z - c.z) * 50 + Math.abs(a.x - g.x) + Math.abs(a.y - g.y) > 0.02;
+      if (moving && onScreen) frame = requestAnimationFrame(tick);
     };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    wake();
+    return () => {
+      cancelAnimationFrame(frame);
+      io.disconnect();
+    };
   }, []);
+
+  /** Tags for the universities in the glass. Phones: a few names, no logos, the rest as dots. */
+  const nameInLens = (list: Pin[], view: View, size: number, scale: number) => {
+    setCount(list.length);
+    if (!isTouch.current) return setLabels(placeLabels(list, view, size, scale));
+    if (list.length <= TOUCH_NAMED) return setLabels(placeLabels(list, view, size, scale).map((l) => ({ ...l, logo: "" })));
+    const step = list.length / TOUCH_NAMED;
+    const chosen = new Set(Array.from({ length: TOUCH_NAMED }, (_, i) => list[Math.floor(i * step)].slug));
+    const named = placeLabels(list.filter((p) => chosen.has(p.slug)), view, size, scale).map((l) => ({ ...l, logo: "", named: true }));
+    const dots = list.filter((p) => !chosen.has(p.slug)).map((p) => ({ slug: p.slug, name: "", logo: "", x: p.x, y: p.y, dx: 0, dy: 0, w: 0, side: "right" as const, named: false }));
+    setLabels([...named, ...dots]);
+  };
+
+  // Phones: drag the glass with a finger. While dragging only the glass moves (no tags are drawn,
+  // so it stays light); on release it names what is under it.
+  const visibleKey = useRef(""); // which universities are named now (skip work when unchanged)
+  const dragging = useRef(false);
+  const fingerX = useRef(0); // finger position on screen, for edge panning
+  const lastFinger = useRef<React.PointerEvent | null>(null);
+  const panFrame = useRef(0);
+  const panSpeed = useRef(0); // eased edge-pan speed (px per frame)
+  const panPos = useRef(0); // exact scroll position, so slow speeds still glide
+  const tagTimer = useRef(0);
+  // While dragging: name what is under the glass once the set changes and the finger pauses a moment.
+  const nameUnderGlass = (point: { x: number; y: number }) => {
+    if (!stage.current || !lens.current) return;
+    const scale = stage.current.getBoundingClientRect().width / W, size = lens.current.offsetWidth;
+    const reach = (size / 2 / (scale * BROWSE_ZOOM)) * 0.82;
+    const inside = pins.filter((p) => Math.hypot(p.x - point.x, p.y - point.y) < reach);
+    const key = inside.map((p) => p.slug).join("|");
+    if (key === visibleKey.current) return;
+    visibleKey.current = key;
+    nameInLens(inside, { ...point, z: BROWSE_ZOOM }, size, scale);
+    const counts = new Map<string, number>();
+    for (const p of inside) counts.set(p.country, (counts.get(p.country) ?? 0) + 1);
+    setActive([...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null);
+  };
+  // While the finger is near the screen edge, slide the wide map that way, carrying the glass along.
+  const edgePan = () => {
+    panFrame.current = 0;
+    const vp = viewport.current;
+    if (!dragging.current || !vp) return;
+    // Speed grows the deeper the finger goes into the edge zone, and eases in and out (no jolt).
+    const box = vp.getBoundingClientRect(), edge = 72, maxSpeed = 9;
+    const depth = fingerX.current < box.left + edge ? -(box.left + edge - fingerX.current) / edge
+      : fingerX.current > box.right - edge ? (fingerX.current - (box.right - edge)) / edge : 0;
+    const goal = Math.sign(depth) * Math.min(1, Math.abs(depth)) ** 2 * maxSpeed;
+    panSpeed.current += (goal - panSpeed.current) * 0.12;
+    if (Math.abs(panSpeed.current) < 0.05 && goal === 0) {
+      panSpeed.current = 0;
+      return;
+    }
+    const before = vp.scrollLeft;
+    panPos.current = (Math.abs(panPos.current - before) > 2 ? before : panPos.current) + panSpeed.current;
+    vp.scrollLeft = panPos.current;
+    if (vp.scrollLeft !== before && lastFinger.current) {
+      const point = fingerPoint(lastFinger.current);
+      lensAt.current = point;
+      target.current = { ...point, z: BROWSE_ZOOM };
+      kick.current();
+      window.clearTimeout(tagTimer.current);
+      tagTimer.current = window.setTimeout(() => nameUnderGlass(lensAt.current), 90);
+    }
+    panFrame.current = requestAnimationFrame(edgePan);
+  };
+  const fingerPoint = (event: React.PointerEvent) => {
+    const box = stage.current!.getBoundingClientRect(), scale = box.width / W;
+    return { x: Math.min(W, Math.max(0, (event.clientX - box.left) / scale)), y: Math.min(H, Math.max(0, (event.clientY - box.top) / scale)) };
+  };
+  const onDragStart = (event: React.PointerEvent) => {
+    if (event.pointerType === "mouse" || !lensOn || !stage.current) return;
+    event.stopPropagation();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragging.current = true;
+    lastTouch.current = Date.now();
+    panPos.current = viewport.current?.scrollLeft ?? 0;
+  };
+  const onDragMove = (event: React.PointerEvent) => {
+    if (!dragging.current) return;
+    lastTouch.current = Date.now();
+    fingerX.current = event.clientX;
+    lastFinger.current = { clientX: event.clientX, clientY: event.clientY } as React.PointerEvent;
+    if (!panFrame.current) panFrame.current = requestAnimationFrame(edgePan);
+    const point = fingerPoint(event);
+    lensAt.current = point;
+    target.current = { ...point, z: BROWSE_ZOOM };
+    kick.current();
+    window.clearTimeout(tagTimer.current);
+    tagTimer.current = window.setTimeout(() => nameUnderGlass(lensAt.current), 90);
+  };
+  const onDragEnd = (event: React.PointerEvent) => {
+    if (!dragging.current || !stage.current || !lens.current) return;
+    dragging.current = false;
+    cancelAnimationFrame(panFrame.current);
+    panFrame.current = 0;
+    lastTouch.current = Date.now();
+    window.clearTimeout(tagTimer.current);
+    nameUnderGlass(fingerPoint(event));
+  };
 
   const showCountry = (country: string) => {
     const list = byCountry.get(country);
@@ -189,7 +313,9 @@ export function UniversityMap() {
     // Keep the whole glass on the map: clamp its position, not what it shows.
     const r = size / 2 / scale;
     lensAt.current = { x: Math.min(W - r, Math.max(r, view.x)), y: Math.min(H - r * 0.6, Math.max(r * 0.6, view.y)) };
-    setLabels(placeLabels(list, view, size, scale));
+    nameInLens(list, view, size, scale);
+    visibleKey.current = "";
+    kick.current();
     setActive(country);
     setLensOn(true);
     // On phones, slide the wide map so this country sits in the middle of the screen.
@@ -216,7 +342,6 @@ export function UniversityMap() {
   }, [seen, countries]);
 
   // Mouse: the glass follows the cursor, and every university inside it is named. No need to aim at a country.
-  const visibleKey = useRef("");
   const onMove = (event: React.PointerEvent) => {
     if (event.pointerType !== "mouse" || !stage.current || !lens.current) return;
     const box = stage.current.getBoundingClientRect(), scale = box.width / W, size = lens.current.offsetWidth;
@@ -224,6 +349,7 @@ export function UniversityMap() {
     const view = { ...point, z: BROWSE_ZOOM };
     lensAt.current = point;
     target.current = view;
+    kick.current();
     setLensOn(true);
 
     // Campuses inside the glass (a little inside its rim, so a name never sits on the edge).
@@ -233,6 +359,7 @@ export function UniversityMap() {
     if (key === visibleKey.current) return; // same universities: keep their tags still
     visibleKey.current = key;
     setLabels(placeLabels(inside, view, size, scale));
+    setCount(inside.length);
     // Highlight the country most of them belong to (for its outline and flight path).
     const counts = new Map<string, number>();
     for (const p of inside) counts.set(p.country, (counts.get(p.country) ?? 0) + 1);
@@ -316,12 +443,27 @@ export function UniversityMap() {
       >
         {layer(false)}
 
-        <div ref={lens} className={styles.lens} data-on={lensOn || undefined} data-country={active ?? undefined} aria-hidden="true">
+        <div
+          ref={lens}
+          className={styles.lens}
+          data-on={lensOn || undefined}
+          data-country={active ?? undefined}
+          aria-hidden="true"
+          onPointerDown={onDragStart}
+          onPointerMove={onDragMove}
+          onPointerUp={onDragEnd}
+          onPointerCancel={onDragEnd}
+          onClick={(e) => e.stopPropagation()}
+        >
           <div className={styles.lensMap} style={{ aspectRatio: `${W} / ${H}` }}>
             {layer(true)}
             {/* Pins and names live inside the moving map, so they stay on their campus while the glass glides. */}
             {labels.length
-              ? labels.map((l, i) => (
+              ? labels.map((l, i) => l.named === false ? (
+                  <span key={l.slug} className={styles.anchor} style={{ left: `${(l.x / W) * 100}%`, top: `${(l.y / H) * 100}%` }}>
+                    <span className={styles.pinDot} />
+                  </span>
+                ) : (
                   <span key={l.slug} className={styles.anchor} style={{ left: `${(l.x / W) * 100}%`, top: `${(l.y / H) * 100}%` }}>
                     <svg className={styles.leader} width="1" height="1" aria-hidden="true">
                       <line x1="0" y1="0" x2={l.side === "right" ? l.dx : l.dx + l.w} y2={l.dy + 12} style={{ animationDelay: `${30 + i * 25}ms` }} />
@@ -340,7 +482,7 @@ export function UniversityMap() {
           </div>
           {active && labels.length ? (
             <span className={styles.lensTitle}>
-              {labels.length} {labels.length === 1 ? "university" : "universities"}
+              {count} {count === 1 ? "university" : "universities"}
             </span>
           ) : null}
         </div>

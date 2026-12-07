@@ -221,3 +221,9 @@
   .label { font-size: 12px; height: 20px; }
   .labelLogo { width: 22px; height: 15px; }
 }
+
+/* Phones: the glass can be dragged with a finger (see onDragStart in university-map.tsx).
+   touch-action: none stops the drag from scrolling the page or the wide map instead. */
+@media (hover: none) {
+  .lens[data-on] { pointer-events: auto; touch-action: none; cursor: grab; }
+}
