@@ -80,3 +80,21 @@ main h3 { font-size: var(--type-title); line-height: 1.25; letter-spacing: -.01e
 main > :is(section.section, section[class*="_section_"], .section) {
   padding-block: clamp(72px, 8.4vw, 120px);
 }
+
+/* ── 5. Even gaps (the "OCD" pass) ───────────────────────────────
+   Header: one 7px ring on every side, so the round buttons and the pill sit concentric
+   inside the round header. The logo's text gets the same optical gap from the curve
+   as it has from the top edge. */
+.site-header .nav-pill { padding: 7px !important; }
+.site-header .nav-pill .brand { margin-inline-start: 12px; }
+
+/* Photos inset in a card (testimonials, journal): the photo's corner follows the card's
+   corner instead of repeating the same big radius (inner = max(outer - gap, outer / 2)). */
+.glass > .testimonial-thumbnail,
+.journal-card > .journal-image,
+.consultant-home-card > .consultant-avatar {
+  border-radius: max(var(--radius-panel) - 29px * var(--corner-k), var(--radius-panel) / 2) !important;
+}
+.consultant-home-card > .consultant-avatar {
+  border-radius: max(var(--radius-panel) - 11px * var(--corner-k), var(--radius-panel) / 2) !important;
+}
