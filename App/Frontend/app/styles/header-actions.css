@@ -103,3 +103,47 @@
 @media (prefers-reduced-motion: reduce) {
   .site-header .nav-actions .nav-call svg { animation: none; }
 }
+
+/* Search and Dark mode: two identical rows. Same height, padding, text style as the page
+   links above, and the same 34px glass circle on the right for each icon. */
+@media (max-width: 760px) {
+  html body .nav-mobile-menu :is(.nav-mobile-search, .nav-mobile-theme) {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 50px;
+    margin: 0;
+    padding: 8px 11px !important;
+    color: var(--navy);
+    font: 650 13px/1.2 var(--font-interface);
+  }
+  html body .nav-mobile-menu .nav-mobile-search { margin-top: 6px; }
+  html body .nav-mobile-menu .nav-mobile-search svg,
+  html body .nav-mobile-menu .nav-mobile-theme .theme-toggle:not(#_) {
+    box-sizing: border-box;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    padding-block: 0;
+    flex: none !important;
+    border: 0.8px solid rgba(20, 51, 105, .12) !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, .82) !important;
+    color: var(--navy);
+    box-shadow: none !important;
+    transition: none !important;
+  }
+  html body .nav-mobile-menu .nav-mobile-search svg { padding: 8px; }
+  html body .nav-mobile-menu .nav-mobile-theme .theme-toggle:not(#_) svg { width: 17px; height: 17px; }
+  html[data-theme="dark"] body .nav-mobile-menu :is(.nav-mobile-search, .nav-mobile-theme) { color: #eef4f6; }
+  html[data-theme="dark"] body .nav-mobile-menu .nav-mobile-search svg,
+  html[data-theme="dark"] body .nav-mobile-menu .nav-mobile-theme .theme-toggle:not(#_) {
+    border-color: rgba(190, 225, 255, .18) !important;
+    background: rgba(190, 225, 255, .12) !important;
+    color: #eef4f6;
+  }
+  html body .nav-mobile-menu .nav-mobile-theme .theme-toggle:not(#_)::before,
+  html body .nav-mobile-menu .nav-mobile-theme .theme-toggle:not(#_)::after { display: none !important; }
+}
