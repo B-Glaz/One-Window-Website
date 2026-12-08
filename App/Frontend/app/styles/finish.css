@@ -106,3 +106,12 @@ main > :is(section.section, section[class*="_section_"], .section) {
   inset: 1px !important;
   background: linear-gradient(180deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 50%) !important;
 }
+
+/* Homepage destination cards: the side cards used to get a 1.6px blur to push them back,
+   which made them look out of focus. Every card is now sharp; the side cards still sit back
+   through size, the 3D turn and slightly muted colour. */
+html .home-page .orbit-card {
+  filter: saturate(calc(1 - min(1, var(--far)) * .4)) brightness(calc(1 + min(1, var(--far)) * .03));
+}
+/* The centre card has no filter at all, so text and artwork render at full resolution. */
+html .home-page .orbit-card[style*="--phase: 0;"] { filter: none; }
