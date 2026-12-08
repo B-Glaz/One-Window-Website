@@ -14,7 +14,7 @@
 html[data-theme="dark"] { --surface-card: #0e2a52; }
 
 :is(
-  .orbit-card, .blog-card, .story-card, .step-card, .glass, .your-country-panel,
+  .orbit-card, .blog-card, .story-card, .glass, .your-country-panel,
   .country-counselling, .country-detail-copy section, .country-detail-stats-grid,
   .careers-form-card, .three-up article, .blog-cta, .blog-article-toc,
   [class*="_personCard_"], [class*="_quoteCard_"], [class*="_topicCard_"], [class*="_qaPanel_"],
@@ -23,6 +23,13 @@ html[data-theme="dark"] { --surface-card: #0e2a52; }
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   background-color: var(--surface-card) !important;
+}
+
+/* Process cards sit on the navy band: solid, one step lighter than the band. */
+.step-card {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-color: #1d3d6f !important;
 }
 
 /* ── 2. Concentric corners ───────────────────────────────────── */
@@ -45,3 +52,31 @@ details > summary > span:not(:only-child) { border-radius: calc(var(--radius-pan
 /* Pills and circles stay true round (a squircle pill looks boxy); everything else is squircle
    through tokens.css. */
 [style*="999px"], :where(.nav-cta, .site-search-trigger, .theme-toggle) { corner-shape: round; }
+
+/* ── 3. Type scale (HIG: readable sizes, weight and size carry hierarchy) ──
+   One scale for the whole site: 13 · 15 · 17 · 21 · 34 · 56 · 72.
+   Body copy 17, text inside cards 15, smallest labels 13. */
+:root {
+  --type-label: 13px;
+  --type-secondary: 15px;
+  --type-body: 17px;
+  --type-title: 21px;
+  --type-heading-sm: 34px;
+  --type-heading: clamp(36px, 4.2vw, 56px);
+  --type-display: clamp(44px, 6vw, 72px);
+}
+main :is(p, li) { font-size: var(--type-body); line-height: 1.55; }
+main :is(article, [class*="card" i], [class*="Card"], [class*="panel" i], aside, figcaption, table, details) :is(p, li) {
+  font-size: var(--type-secondary);
+  line-height: 1.5;
+}
+main small { font-size: var(--type-label); }
+main h1 { font-size: var(--type-display); line-height: 1.02; letter-spacing: -.035em; }
+main h2 { font-size: var(--type-heading); line-height: 1.06; letter-spacing: -.03em; }
+main :is(article, [class*="card" i], [class*="Card"], aside, details) h2 { font-size: var(--type-title); letter-spacing: -.01em; }
+main h3 { font-size: var(--type-title); line-height: 1.25; letter-spacing: -.01em; }
+
+/* ── 4. Section rhythm: one generous gap between bands, 120px desktop, 72px phone ── */
+main > :is(section.section, section[class*="_section_"], .section) {
+  padding-block: clamp(72px, 8.4vw, 120px);
+}
