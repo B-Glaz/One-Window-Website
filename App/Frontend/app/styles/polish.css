@@ -810,3 +810,11 @@ html[data-theme="dark"] .orbit-card .country-count::before { opacity: .15; }
   .site-header .nav-pill > .nav-actions { justify-self: end; }
   .site-header .nav-pill > .nav-mobile-menu { position: absolute; }
 }
+
+/* Header search and theme buttons are true circles, glass layers included. */
+.site-header :is(.site-search-trigger, .theme-toggle),
+.site-header :is(.site-search-trigger, .theme-toggle)::before,
+.site-header :is(.site-search-trigger, .theme-toggle)::after {
+  border-radius: 50% !important;
+  corner-shape: round !important;
+}
