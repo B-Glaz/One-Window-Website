@@ -69,7 +69,7 @@ export function CountryOrbit() {
   useEffect(() => {
     cards.current.forEach((card, index) => {
       if (!card) return;
-      const phase = wrapPhase(active - index, countries.length);
+      const phase = wrapPhase(index - active, countries.length); // next card waits on the right
       const distance = Math.abs(phase);
       const visible = distance <= 1.08;
       card.style.setProperty("--phase", `${phase}`);
@@ -167,7 +167,7 @@ export function CountryOrbit() {
         </div>
         <div className="orbit-stage" role="region" aria-roledescription="carousel" aria-label="Study destinations">
           {countries.map((country, index) => {
-            const phase = wrapPhase(-index, countries.length);
+            const phase = wrapPhase(index, countries.length);
             const distance = Math.abs(phase);
             const visible = distance <= 1.08;
             const opacity = visible ? clamp(1.22 - distance) : 0;
