@@ -34,8 +34,8 @@
 .nav-mobile-search { display: none !important; }
 @media (max-width: 760px) {
   .site-header .nav-actions :is(.site-search-trigger, .theme-toggle, .nav-cta) { display: none !important; }
-  /* Same glass circle as the menu button beside it, with a filled phone in One Window blue,
-     so the pair reads as one set and the call stays the one coloured thing. */
+  /* Same glass circle as the menu button beside it, so the pair reads as one set. Every few
+     seconds the phone gives a short ring-like jiggle to invite a call (off under reduced motion). */
   .site-header .nav-actions .nav-call {
     display: grid;
     place-items: center;
@@ -45,14 +45,18 @@
     border-radius: 50%;
     corner-shape: round;
     background: rgba(255, 255, 255, .82);
-    color: #0c71c3;
+    color: var(--navy);
     transition: scale 160ms ease;
   }
   .site-header .nav-actions .nav-call:active { scale: .94; }
   html[data-theme="dark"] .site-header .nav-actions .nav-call {
     border-color: rgba(190, 225, 255, .18);
     background: rgba(190, 225, 255, .12);
-    color: #6fc3ff;
+    color: #eef4f6;
+  }
+  .site-header .nav-actions .nav-call svg {
+    animation: nav-call-ring 7s ease-in-out 3s infinite;
+    transform-origin: 50% 50%;
   }
   /* A larger logo now that the bar has room. */
   .site-header .brand .logo-mobile { height: 34px !important; width: auto !important; max-width: none !important; }
@@ -69,4 +73,17 @@
     font: 600 15px/1.2 var(--font-interface);
   }
   html[data-theme="dark"] .nav-mobile-theme { color: #eef4f6; }
+}
+
+/* Ring: a quick wiggle in the first ~0.8s of each 7s cycle, still for the rest. */
+@keyframes nav-call-ring {
+  0%, 12%, 100% { rotate: 0deg; }
+  2% { rotate: -14deg; }
+  4% { rotate: 12deg; }
+  6% { rotate: -10deg; }
+  8% { rotate: 8deg; }
+  10% { rotate: -4deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header .nav-actions .nav-call svg { animation: none; }
 }
