@@ -1,0 +1,47 @@
+/*
+ * Finish layer (Apple HIG pass). Loaded last.
+ *
+ * 1. Glass lives only on the floating layer (header, menus, search, section capsule,
+ *    call bar, chips over photos). Content cards are solid so text sits on a calm surface
+ *    and the glass header reads as the one floating thing. (HIG: Liquid Glass › content layer)
+ * 2. Concentric corners: a rounded thing inside a rounded thing uses
+ *    inner = max(outer - gap, outer / 2), the same rule as .nest in tokens.css.
+ *    Gaps are multiplied by --corner-k because squircle radii are drawn 1.53x long.
+ */
+
+/* ── 1. Solid content surfaces ───────────────────────────────── */
+:root { --surface-card: #ffffff; }
+html[data-theme="dark"] { --surface-card: #0e2a52; }
+
+:is(
+  .orbit-card, .blog-card, .story-card, .step-card, .glass, .your-country-panel,
+  .country-counselling, .country-detail-copy section, .country-detail-stats-grid,
+  .careers-form-card, .three-up article, .blog-cta, .blog-article-toc,
+  [class*="_personCard_"], [class*="_quoteCard_"], [class*="_topicCard_"], [class*="_qaPanel_"],
+  [class*="_consultationForm_"], [class*="_enquiryForm_"]
+) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-color: var(--surface-card) !important;
+}
+
+/* ── 2. Concentric corners ───────────────────────────────────── */
+.nest-fix, [class*="_personCard_"] > [class*="_personPlaceholder_"],
+[class*="_enquiryForm_"] > .zoho-form-shell {
+  border-radius: max(var(--radius-frame) - 15px * var(--corner-k), var(--radius-frame) / 2) !important;
+}
+[class*="_consultationForm_"] > .zoho-form-shell {
+  border-radius: max(var(--radius-frame) - 21px * var(--corner-k), var(--radius-frame) / 2) !important;
+}
+.site-header .nav-menu-panel > a,
+.site-header .nav-menu-panel > .nav-country-directory {
+  border-radius: max(var(--radius-control) - 10px * var(--corner-k), var(--radius-control) / 2) !important;
+}
+[class*="_leadership_"] article [class*="_personPlaceholder_"] {
+  border-radius: max(var(--radius-panel) - 15px * var(--corner-k), var(--radius-panel) / 2) !important;
+}
+details > summary > span:not(:only-child) { border-radius: calc(var(--radius-panel) / 2); }
+
+/* Pills and circles stay true round (a squircle pill looks boxy); everything else is squircle
+   through tokens.css. */
+[style*="999px"], :where(.nav-cta, .site-search-trigger, .theme-toggle) { corner-shape: round; }
