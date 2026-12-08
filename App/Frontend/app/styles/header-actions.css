@@ -70,14 +70,21 @@
   /* A larger logo now that the bar has room. */
   .site-header .brand .logo-mobile { height: 34px !important; width: auto !important; max-width: none !important; }
   .site-header .brand { flex: none !important; width: auto !important; min-width: 0; max-width: none !important; }
-  .nav-mobile-search { display: flex !important; }
+  /* Search and Dark mode sit together below one divider line, under the page links. */
+  .nav-mobile-search {
+    display: flex !important;
+    margin-top: 6px;
+    padding-top: 14px !important;
+    border-top: 1px solid var(--line) !important;
+    border-radius: 0 !important;
+  }
   .nav-mobile-theme {
     display: flex !important;
     align-items: center;
     justify-content: space-between;
-    margin-top: 6px;
+    margin-top: 0;
     padding: 10px 12px;
-    border-top: 1px solid var(--line);
+    border-top: 0 !important;
     color: var(--navy);
     font: 600 15px/1.2 var(--font-interface);
   }
