@@ -874,3 +874,24 @@ nav[aria-label$="study guide sections"] > button:nth-of-type(2) {
   color: var(--jump-ink) !important;
 }
 nav[aria-label$="study guide sections"] > div { max-height: 36px; }
+
+/* The capsule rides with the header: it stays pinned under it, tucks away when you scroll
+   down and slides back when you scroll up (same timing as .site-header in details.css). */
+nav[aria-label$="study guide sections"] {
+  position: sticky !important;
+  transition:
+    transform var(--dur-3) var(--ease-out-soft),
+    opacity var(--dur-2) linear,
+    width 260ms cubic-bezier(.2, .8, .2, 1),
+    max-width 260ms cubic-bezier(.2, .8, .2, 1),
+    border-radius 220ms ease-out,
+    box-shadow 220ms ease-out !important;
+}
+html[data-nav-hidden] nav[aria-label$="study guide sections"] {
+  transform: translateY(calc(-100% - 110px));
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-nav-hidden] nav[aria-label$="study guide sections"] { transform: none; opacity: 1; pointer-events: auto; }
+}
