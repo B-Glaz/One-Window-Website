@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "One Window",
-    images: [{ url: "/editorial/supplied/campus-collaboration.avif", alt: "Students working together on a university campus" }],
+    images: [{ url: "/editorial/supplied/campus-collaboration.jpg", alt: "Students working together on a university campus" }],
   },
   icons: {
     icon: "/one-window-orbital-logo.png",

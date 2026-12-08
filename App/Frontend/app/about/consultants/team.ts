@@ -12,7 +12,7 @@ export const teamMembers: TeamMember[] = [
   {
     name: "Anurag Jain",
     role: "Founder & Director",
-    image: "/Leadership/Anurag.avif",
+    image: "/Leadership/Anurag.webp",
     position: "center 38%",
     paragraphs: [
       "Anurag Jain is the Founder & Director of One Window, an education entrepreneur and international education strategist with nearly two decades of experience. His work focuses on global university partnerships, transnational education, institutional internationalisation and AI-driven education solutions.",
@@ -22,7 +22,7 @@ export const teamMembers: TeamMember[] = [
   {
     name: "Ankit Jain",
     role: "Executive Director",
-    image: "/Leadership/Ankit.avif",
+    image: "/Leadership/Ankit.webp",
     position: "center 36%",
     paragraphs: [
       "Ankit Jain is an education professional and business leader with 13 years of experience in the international education industry. At One Window Overseas Education, his work centres around building institutional partnerships, strengthening global relationships and exploring new opportunities that connect educational institutions across India and international markets.",
@@ -34,7 +34,7 @@ export const teamMembers: TeamMember[] = [
   {
     name: "Vanita Jain",
     role: "Student Advisor",
-    image: "/Leadership/Vanita.avif",
+    image: "/Leadership/Vanita.webp",
     position: "center 40%",
     paragraphs: [
       "Vanitha Jain is a Student Advisor at One Window Overseas Education, holding a Master’s degree, with a keen interest in education and student development. She works closely with students and parents, helping them explore international education opportunities, identify suitable academic pathways, and navigate the university admission process.",
@@ -44,7 +44,7 @@ export const teamMembers: TeamMember[] = [
   {
     name: "Pratiksha Misra",
     role: "Growth Partner: EU",
-    image: "/Leadership/Pratiksha.avif",
+    image: "/Leadership/Pratiksha.webp",
     position: "center 34%",
     summary: "Driving strategic growth. Building global partnerships. Shaping the future of education.",
     paragraphs: [
@@ -58,7 +58,7 @@ export const teamMembers: TeamMember[] = [
   {
     name: "Rakesh Kollure",
     role: "Manager: Student Admissions Executive",
-    image: "/Leadership/Rakesh.avif",
+    image: "/Leadership/Rakesh.webp",
     position: "center 32%",
     paragraphs: [
       "Rakesh holds more than 11 years of experience in the field of overseas education, specializing in the admission, application management, coordination with universities, and processing visas in various countries, which include the USA, UK, Canada, Australia, Europe, and other international countries.",
@@ -68,7 +68,7 @@ export const teamMembers: TeamMember[] = [
   {
     name: "Laxmi Kommu",
     role: "Manager: Student Outreach",
-    image: "/Leadership/Laxmi.avif",
+    image: "/Leadership/Laxmi.jpg",
     position: "center 22%",
     summary: "Turning complex decisions into confident next steps.",
     paragraphs: [
@@ -80,7 +80,7 @@ export const teamMembers: TeamMember[] = [
   {
     name: "Sravanthi Gundu",
     role: "Manager: Student Outreach",
-    image: "/Leadership/Sravanthi.avif",
+    image: "/Leadership/Sravanthi.webp",
     position: "center 38%",
     summary: "Helping students present their ambitions with confidence.",
     paragraphs: [

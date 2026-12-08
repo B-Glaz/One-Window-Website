@@ -23,7 +23,7 @@ export default function InPersonEventsPage() {
             <span className={styles.body}>
               <span className={styles.arch} aria-hidden="true">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/events/ntu/campus.avif" alt="" />
+                <img src="/events/ntu/campus.webp" alt="" />
               </span>
               <span className={styles.copy}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}

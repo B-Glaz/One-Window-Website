@@ -46,7 +46,7 @@ export default function NtuEventPage() {
             <div className={styles.feature}>
               <figure className={styles.arch}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/events/ntu/campus.avif" alt="Garden-covered towers on the Nanyang Technological University campus in Singapore" />
+                <img src="/events/ntu/campus.webp" alt="Garden-covered towers on the Nanyang Technological University campus in Singapore" />
               </figure>
               <div className={styles.featureCopy}>
                 <p className={styles.hook}>{ntuEvent.hook.join(" ")}</p>
