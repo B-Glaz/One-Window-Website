@@ -37,3 +37,30 @@ html[data-theme="dark"] main.has-ambient > section:nth-of-type(even) { backgroun
 @media (prefers-reduced-motion: reduce) {
   .ambient-backdrop .particle-field i { animation: none; }
 }
+
+/* The occasional plane (components/ambient-flight.tsx), with a short fading contrail. */
+.ambient-flight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  opacity: 0;
+  color: rgba(20, 51, 105, .42);
+  will-change: transform;
+}
+.ambient-flight svg { position: relative; z-index: 1; display: block; transform: rotate(45deg); }
+/* lucide's Plane points up-right; rotate(45deg) makes it point right, along the flight path. */
+.ambient-flight::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 90px;
+  height: 1.5px;
+  margin-top: -.75px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(20, 51, 105, .22));
+}
+html[data-theme="dark"] .ambient-flight { color: rgba(200, 228, 255, .55); }
+html[data-theme="dark"] .ambient-flight::before { background: linear-gradient(90deg, transparent, rgba(200, 228, 255, .28)); }
+@media (prefers-reduced-motion: reduce) { .ambient-flight { display: none; } }

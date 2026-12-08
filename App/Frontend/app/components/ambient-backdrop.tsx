@@ -1,9 +1,11 @@
 import type { CSSProperties } from "react";
+import { AmbientFlight } from "./ambient-flight";
 
 /**
  * The homepage's atmosphere for other pages: the same soft blue, coral and periwinkle glows
  * and floating light particles, as a fixed layer behind the page content.
  * Put it first inside a <main className="... has-ambient">. Styles: styles/ambient.css.
+ * Now and then a small plane crosses from edge to edge (ambient-flight.tsx).
  * Purely decorative (aria-hidden); particles pause off-screen and respect reduced motion.
  */
 const PARTICLES = 14;
@@ -25,6 +27,7 @@ export function AmbientBackdrop() {
           />
         ))}
       </div>
+      <AmbientFlight />
     </div>
   );
 }
