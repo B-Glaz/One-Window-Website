@@ -346,7 +346,7 @@ export function Navigation({ disableThemeToggle = false, counsellingHref = "/#co
           <Link className="nav-cta" href={counsellingHref}>Free consultation</Link>
           {/* Phones: a call button takes the place of search, theme and Free consultation. */}
           <a className="nav-call" href="tel:+919154898944" aria-label="Call One Window on +91 91548 98944">
-            <Phone aria-hidden="true" size={18} />
+            <Phone aria-hidden="true" size={18} fill="currentColor" strokeWidth={1.4} />
           </a>
         </div>
         <MobileMenu showThemeToggle={!disableThemeToggle} />

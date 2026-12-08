@@ -34,18 +34,29 @@
 .nav-mobile-search { display: none !important; }
 @media (max-width: 760px) {
   .site-header .nav-actions :is(.site-search-trigger, .theme-toggle, .nav-cta) { display: none !important; }
+  /* Same glass circle as the menu button beside it, with a filled phone in One Window blue,
+     so the pair reads as one set and the call stays the one coloured thing. */
   .site-header .nav-actions .nav-call {
     display: grid;
     place-items: center;
-    width: 44px; /* same size as the menu button beside it */
+    width: 44px;
     height: 44px;
+    border: 0.8px solid rgba(20, 51, 105, .12);
     border-radius: 50%;
     corner-shape: round;
-    background: rgba(20, 51, 105, .9);
-    color: #fff;
-    box-shadow: 0 6px 16px rgba(20, 51, 105, .22);
+    background: rgba(255, 255, 255, .82);
+    color: #0c71c3;
+    transition: scale 160ms ease;
   }
-  html[data-theme="dark"] .site-header .nav-actions .nav-call { background: rgba(46, 163, 242, .85); }
+  .site-header .nav-actions .nav-call:active { scale: .94; }
+  html[data-theme="dark"] .site-header .nav-actions .nav-call {
+    border-color: rgba(190, 225, 255, .18);
+    background: rgba(190, 225, 255, .12);
+    color: #6fc3ff;
+  }
+  /* A larger logo now that the bar has room. */
+  .site-header .brand .logo-mobile { height: 34px !important; width: auto !important; max-width: none !important; }
+  .site-header .brand { flex: none !important; width: auto !important; min-width: 0; max-width: none !important; }
   .nav-mobile-search { display: flex !important; }
   .nav-mobile-theme {
     display: flex !important;
