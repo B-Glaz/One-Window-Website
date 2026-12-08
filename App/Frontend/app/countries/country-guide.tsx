@@ -3,6 +3,7 @@
 // Every /countries/<slug> page built from a country guide (content/countries/<slug>.mdoc).
 // Same design language as the USA and UK pages: jump bar, image lead, titled sections,
 // dropdowns, fact tables, buttons to the enquiry form and a closing consultation band.
+import { AmbientBackdrop } from "../components/ambient-backdrop";
 import Markdoc from "@markdoc/markdoc";
 import Link from "next/link";
 import * as React from "react";
@@ -267,7 +268,8 @@ export function CountryGuidePage({ guide }: { guide: CountryGuide }) {
     .filter((it) => it.kind !== "cta" && it.kind !== "facts");
 
   return (
-    <main className={`${landing.page} ${g.page}`}>
+    <main className={`${landing.page} ${g.page} has-ambient`}>
+      <AmbientBackdrop />
       <Navigation counsellingHref={formTarget} />
       <SectionJumpNav activeSection={active} ariaLabel={`${guide.name} study guide sections`} items={nav} />
 

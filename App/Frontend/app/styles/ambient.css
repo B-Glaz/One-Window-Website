@@ -1,0 +1,39 @@
+/*
+ * Homepage atmosphere on inner pages (see components/ambient-backdrop.tsx).
+ * Same glow recipe as the homepage hero (.orbit-sticky), fixed behind the content,
+ * so long pages keep that depth instead of flat blocks of colour.
+ */
+
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(107, 212, 242, .22), transparent 34%),
+    radial-gradient(circle at 10% 62%, rgba(255, 151, 132, .14), transparent 28%),
+    radial-gradient(circle at 90% 30%, rgba(170, 174, 254, .2), transparent 30%),
+    linear-gradient(#ffffff 0%, #f7faff 60%, #eef5ff 100%);
+}
+html[data-theme="dark"] .ambient-backdrop {
+  background:
+    radial-gradient(circle at 50% 38%, rgba(46, 163, 242, .2), transparent 34%),
+    radial-gradient(circle at 10% 62%, rgba(255, 151, 132, .1), transparent 28%),
+    radial-gradient(circle at 90% 30%, rgba(170, 174, 254, .16), transparent 30%),
+    linear-gradient(#081d3d 0%, #0b2c58 60%, #0a2348 100%);
+}
+
+/* Let the atmosphere show through: the page and its full-width bands stop painting
+   flat colour. Cards, tables and panels inside keep their own surfaces. */
+main.has-ambient { position: relative; isolation: isolate; background: transparent !important; }
+main.has-ambient > section {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+/* Alternate bands keep a whisper of tint so sections still read as separate. */
+main.has-ambient > section:nth-of-type(even) { background-color: rgba(255, 255, 255, .35) !important; }
+html[data-theme="dark"] main.has-ambient > section:nth-of-type(even) { background-color: rgba(255, 255, 255, .025) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-backdrop .particle-field i { animation: none; }
+}
