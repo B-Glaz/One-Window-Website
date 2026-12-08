@@ -1,0 +1,29 @@
+/*
+ * Header actions: search, theme and Free consultation share one height, so the two circles
+ * and the pill sit as a matched set (circle diameter = pill height, even gaps between them).
+ * Change --header-action-size to resize all three together.
+ */
+.site-header .nav-actions {
+  --header-action-size: 44px;
+  gap: 10px;
+}
+.site-header .nav-actions :is(.site-search-trigger, .theme-toggle) {
+  width: var(--header-action-size) !important;
+  height: var(--header-action-size) !important;
+  min-width: var(--header-action-size);
+  flex: none !important;
+  border-radius: 50%;
+}
+.site-header .nav-actions :is(.site-search-trigger, .theme-toggle) svg { width: 19px; height: 19px; }
+.site-header .nav-actions .nav-cta {
+  height: var(--header-action-size);
+  padding: 0 20px !important;
+  font-size: 15px !important;
+  font-weight: 500;
+}
+
+@media (max-width: 480px) {
+  .site-header .nav-actions { --header-action-size: 40px; gap: 6px; }
+  .site-header .nav-actions :is(.site-search-trigger, .theme-toggle) svg { width: 17px; height: 17px; }
+  .site-header .nav-actions .nav-cta { padding: 0 14px !important; font-size: 13px !important; }
+}

@@ -17,6 +17,7 @@ import "./styles/system.css";
 import "./styles/polish.css"; // last: audit fixes and the Liquid Glass layer have the final word
 import "./styles/ambient.css"; // homepage atmosphere on inner pages
 import "./styles/cookie-banner.css"; // looks only: restyles the Zoho PageSense cookie bar
+import "./styles/header-actions.css"; // search, theme and Free consultation as one matched set
 import { ZohoPageSense } from "./components/zoho-pagesense";
 import { AnimationBudget } from "./components/animation-budget";
 import { LiquidGlassFilter } from "./components/liquid-glass-filter";
