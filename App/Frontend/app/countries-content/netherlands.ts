@@ -7,7 +7,7 @@ export const netherlands: CountryProfile = {
   hero: {
     title: "Study in the Netherlands",
     description: "Innovation-driven education, global perspectives and practical opportunities for students who want to learn in an international academic environment.",
-    artwork: "/monuments-premium/monument-netherlands.png",
+    artwork: "/monuments-premium/monument-netherlands.avif",
   },
   rawContent: `Why Choose the Netherlands?
 Wide selection of English-taught programmes: Explore international degrees across a broad range of disciplines.

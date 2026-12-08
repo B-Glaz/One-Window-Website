@@ -4,7 +4,7 @@ export const dubai: CountryProfile = {
   name: "Dubai",
   slug: "dubai",
   sourceUrl: "https://www.khda.gov.ae/en/",
-  hero: { eyebrow: "STUDY IN DUBAI", title: "Study in Dubai", description: "A globally connected education destination combining international university options, business and industry exposure, technology and innovation, and a multicultural learning environment.", artwork: "/monuments-premium/monument-dubai.png" },
+  hero: { eyebrow: "STUDY IN DUBAI", title: "Study in Dubai", description: "A globally connected education destination combining international university options, business and industry exposure, technology and innovation, and a multicultural learning environment.", artwork: "/monuments-premium/monument-dubai.avif" },
   rawContent: `A globally connected education hub in the UAE.
 
 Why study in Dubai?

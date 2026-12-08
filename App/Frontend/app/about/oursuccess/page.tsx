@@ -8,18 +8,18 @@ import { CountryCounselling } from "../../countries/country-counselling";
 import styles from "./oursuccess.module.css";
 
 const leaders = [
-  ["Anurag Jain", "Founder & Director", "/Leadership/Anurag.webp", "center 24%"],
-  ["Ankit Jain", "Executive Director", "/Leadership/Ankit.webp", "center 20%"],
-  ["Vanita Jain", "Student Advisor", "/Leadership/Vanita.webp", "center 22%"],
+  ["Anurag Jain", "Founder & Director", "/Leadership/Anurag.avif", "center 24%"],
+  ["Ankit Jain", "Executive Director", "/Leadership/Ankit.avif", "center 20%"],
+  ["Vanita Jain", "Student Advisor", "/Leadership/Vanita.avif", "center 22%"],
 ] as const;
 
 const destinations = [
-  ["Boston University", "/images/universities/boston-university.jpg", "Marsh Plaza and Marsh Chapel at Boston University"],
-  ["Northeastern University", "/images/universities/northeastern-university.jpg", "Krentzman Quadrangle at Northeastern University"],
-  ["Columbia University", "/images/universities/columbia-university.jpg", "Low Memorial Library at Columbia University"],
-  ["Arizona State University", "/images/universities/arizona-state-university.jpg", "Old Main at Arizona State University's Tempe campus"],
-  ["UMass Boston", "/images/universities/umass-boston.jpg", "UMass Boston's waterfront campus from the west"],
-  ["New York University", "/images/universities/new-york-university.jpg", "New York University's Washington Square campus"],
+  ["Boston University", "/images/universities/boston-university.avif", "Marsh Plaza and Marsh Chapel at Boston University"],
+  ["Northeastern University", "/images/universities/northeastern-university.avif", "Krentzman Quadrangle at Northeastern University"],
+  ["Columbia University", "/images/universities/columbia-university.avif", "Low Memorial Library at Columbia University"],
+  ["Arizona State University", "/images/universities/arizona-state-university.avif", "Old Main at Arizona State University's Tempe campus"],
+  ["UMass Boston", "/images/universities/umass-boston.avif", "UMass Boston's waterfront campus from the west"],
+  ["New York University", "/images/universities/new-york-university.avif", "New York University's Washington Square campus"],
 ] as const;
 const outcomes = [
   ["Boston University", "Entrepreneurship and Innovation", "Profile evaluation, university selection and visa guidance."],
@@ -40,7 +40,7 @@ export default function OurSuccessPage() {
           <p>Our students have reached world-class universities and are building successful careers across the globe.</p>
           <span className={styles.orangeRule} />
         </div>
-        <div className={styles.heroPlaceholder}><MediaImage src="/editorial/supplied/campus-students.jpg" alt="International students collaborating on campus" fit="cover" position="center 35%" /></div>
+        <div className={styles.heroPlaceholder}><MediaImage src="/editorial/supplied/campus-students.avif" alt="International students collaborating on campus" fit="cover" position="center 35%" /></div>
       </section>
 
       <section className={styles.stats}>
@@ -51,7 +51,7 @@ export default function OurSuccessPage() {
 
       <section className={`${styles.section} ${styles.difference}`}>
         <div><span className={styles.orangeRule} /><h2>What makes the difference</h2><p>At One Window, students receive personalised, coordinated and expert support, from choosing the right course to settling in abroad.</p><Link href="#consultation">Book free counselling <ArrowRight size={16} /></Link></div>
-        <div className={styles.widePlaceholder}><MediaImage src="/editorial/supplied/student-conversation.jpg" alt="A diverse advising conversation" fit="cover" position="center 40%" /></div>
+        <div className={styles.widePlaceholder}><MediaImage src="/editorial/supplied/student-conversation.avif" alt="A diverse advising conversation" fit="cover" position="center 40%" /></div>
       </section>
 
       <section className={`${styles.section} ${styles.impactSection}`}>
@@ -86,7 +86,7 @@ export default function OurSuccessPage() {
         <StudentTestimonials />
       </section>
 
-      <section className={styles.opportunityBand}><div><h2>A world of opportunities awaits our students.</h2><p>From top universities to global career paths, our students are building a future without limits.</p></div><div className={styles.opportunityPlaceholder}><MediaImage src="/editorial/supplied/study-group.jpg" alt="Students working together in a library" fit="cover" position="center 40%" /></div></section>
+      <section className={styles.opportunityBand}><div><h2>A world of opportunities awaits our students.</h2><p>From top universities to global career paths, our students are building a future without limits.</p></div><div className={styles.opportunityPlaceholder}><MediaImage src="/editorial/supplied/study-group.avif" alt="Students working together in a library" fit="cover" position="center 40%" /></div></section>
 
       <section className={styles.finalCta}><div><h2>Your next chapter starts here.</h2><p>Get free counselling from our experts and start your study abroad journey today.</p></div><Link className="button button-primary" href="#consultation">Book free counselling <ArrowRight size={17} /></Link></section>
       <CountryCounselling country="Study abroad" id="consultation" />

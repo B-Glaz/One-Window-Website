@@ -23,11 +23,11 @@ export default function InPersonEventsPage() {
             <span className={styles.body}>
               <span className={styles.arch} aria-hidden="true">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/events/ntu/campus.webp" alt="" />
+                <img src="/events/ntu/campus.avif" alt="" />
               </span>
               <span className={styles.copy}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className={styles.logo} src="/university-logos/trimmed/nanyang-technological-university-singapore.png" alt="Nanyang Technological University, Singapore" />
+                <img className={styles.logo} src="/university-logos/trimmed/nanyang-technological-university-singapore.avif" alt="Nanyang Technological University, Singapore" />
                 <strong>Coffee Chat <em>with</em> NTU</strong>
                 <span className={styles.tagline}>Your future deserves a better conversation.</span>
                 <span className={styles.meta}>

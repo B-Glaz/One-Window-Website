@@ -43,7 +43,7 @@ const countries = [
   },
   {
     name: "All countries",
-    image: "/illustrations/all-countries-landmarks.webp",
+    image: "/illustrations/all-countries-landmarks.avif",
     href: "/#destinations",
     accent: "orange",
     directory: true,

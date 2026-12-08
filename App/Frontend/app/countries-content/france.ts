@@ -4,7 +4,7 @@ export const france: CountryProfile = {
   name: "France",
   slug: "france",
   sourceUrl: "https://www.campusfrance.org/en",
-  hero: { eyebrow: "STUDY IN FRANCE", title: "Study in France", description: "France combines internationally connected business and engineering education, Grandes Écoles, research traditions, specialist institutions and international career exposure.", artwork: "/monuments-premium/monument-france.png" },
+  hero: { eyebrow: "STUDY IN FRANCE", title: "Study in France", description: "France combines internationally connected business and engineering education, Grandes Écoles, research traditions, specialist institutions and international career exposure.", artwork: "/monuments-premium/monument-france.avif" },
   rawContent: `Academic excellence. Research depth. International ambition.
 
 Why study in France?

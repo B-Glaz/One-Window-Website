@@ -21,7 +21,7 @@ export default function ConsultantsPage() {
             <span><Heart size={20} />Student-first<br />approach</span>
           </div>
         </div>
-        <div className={styles.heroPlaceholder}><MediaImage src="/editorial/supplied/student-conversation.jpg" alt="A diverse team in conversation" fit="cover" position="center 40%" /></div>
+        <div className={styles.heroPlaceholder}><MediaImage src="/editorial/supplied/student-conversation.avif" alt="A diverse team in conversation" fit="cover" position="center 40%" /></div>
       </section>
 
       <section className={styles.peopleSection}>
@@ -33,7 +33,7 @@ export default function ConsultantsPage() {
       </section>
 
       <section className={styles.quoteSection}>
-        <div className={styles.quotePlaceholder}><MediaImage src="/students/riya-portrait.jpg" alt="Riya Sancheti" fit="cover" position="center 18%" /></div>
+        <div className={styles.quotePlaceholder}><MediaImage src="/students/riya-portrait.avif" alt="Riya Sancheti" fit="cover" position="center 18%" /></div>
         <div className={styles.quoteCard}><span className={styles.quoteMark}>“</span><p>Riya balanced university applications with academics, internships and extracurriculars. One Window helped manage her shortlist, profile and deadlines, leading to five offers from eight applications, including two Ivy League admits.</p><strong>Riya Sancheti</strong><small>Columbia University</small></div>
       </section>
 

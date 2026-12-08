@@ -7,7 +7,7 @@ export const switzerland: CountryProfile = {
   hero: {
     title: "Study in Switzerland",
     description: "Scientific research. Precision engineering. International excellence. Switzerland offers a highly international academic environment through research universities, federal institutes of technology, universities of applied sciences and specialist institutions. It is particularly relevant for students interested in scientific research, engineering, finance, hospitality and business.",
-    artwork: "/monuments-premium/monument-switzerland.png",
+    artwork: "/monuments-premium/monument-switzerland.avif",
   },
   rawContent: `Why Choose Switzerland?
 Internationally recognised research and technical institutions: Switzerland offers internationally recognised research and technical institutions.

@@ -4,7 +4,7 @@ export const italy: CountryProfile = {
   name: "Italy",
   slug: "italy",
   sourceUrl: "https://www.universitaly.it/",
-  hero: { eyebrow: "STUDY IN ITALY", title: "Study in Italy", description: "Academic heritage. Creative excellence. Opportunities across disciplines. Italy combines historic university traditions with contemporary education in engineering, architecture, design, economics and management.", artwork: "/monuments-premium/monument-italy.png" },
+  hero: { eyebrow: "STUDY IN ITALY", title: "Study in Italy", description: "Academic heritage. Creative excellence. Opportunities across disciplines. Italy combines historic university traditions with contemporary education in engineering, architecture, design, economics and management.", artwork: "/monuments-premium/monument-italy.avif" },
   rawContent: `Academic heritage. Creative excellence. Opportunities across disciplines.
 
 Why study in Italy?

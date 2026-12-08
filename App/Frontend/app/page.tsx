@@ -47,10 +47,10 @@ export default async function Home() {
               <ExperienceSeal />
             </div>
             <div className="accreditation-marks" aria-label="Accreditation and membership marks">
-              <div className="accreditation-mark"><img src="/OW%20web%20Accredations/AIRC.png" alt="AIRC" /></div>
-              <div className="accreditation-mark"><img src="/OW%20web%20Accredations/ICEF.png" alt="ICEF" /></div>
-              <div className="accreditation-mark"><img src="/OW%20web%20Accredations/NAFSA.png" alt="NAFSA" /></div>
-              <div className="accreditation-mark"><img src="/OW%20web%20Accredations/USA%20Study%20Destination.png" alt="USA Study Destination" /></div>
+              <div className="accreditation-mark"><img src="/OW%20web%20Accredations/AIRC.avif" alt="AIRC" /></div>
+              <div className="accreditation-mark"><img src="/OW%20web%20Accredations/ICEF.avif" alt="ICEF" /></div>
+              <div className="accreditation-mark"><img src="/OW%20web%20Accredations/NAFSA.avif" alt="NAFSA" /></div>
+              <div className="accreditation-mark"><img src="/OW%20web%20Accredations/USA%20Study%20Destination.avif" alt="USA Study Destination" /></div>
             </div>
           </div>
           <div className="university-destinations reveal" aria-label="Our students admitted to">

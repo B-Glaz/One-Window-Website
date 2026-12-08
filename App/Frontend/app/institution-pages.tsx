@@ -29,7 +29,7 @@ export const institutionPages: Record<string, InstitutionPage> = {
     title: "Build a stronger bridge to ambitious students.",
     intro:
       "Empowering futures with seamless student recruitment, bridging aspirations to world-class educational opportunities.",
-    visual: "/monument-usa.webp",
+    visual: "/monument-usa.avif",
     offers: [
       [
         "Bachelor recruitment",
@@ -190,7 +190,7 @@ export const servicePages: Record<string, InstitutionPage> = {
     title: "Make your first degree a launchpad, not a leap.",
     intro:
       "The right bachelor’s choice can shape your confidence, career and world. We help you turn a big ambition into a course, country and application plan you can actually move on.",
-    visual: "/monument-australia.webp",
+    visual: "/monument-australia.avif",
     offers: [
       [
         "Profile-first planning",
@@ -244,9 +244,9 @@ export const servicePages: Record<string, InstitutionPage> = {
       ["Enrol and fly", "Accept your offer, then prepare for visa, accommodation and departure.", "Enrolment, pre-departure support"],
     ],
     testimonials: [
-      ["Ashish Saraf", "Boston University", "With only four months before admission, Ashish received focused profile evaluation, university selection, application and visa guidance.", "/students/ashish-portrait.jpg"],
-      ["Ishaan Purey", "Northeastern University", "After earlier rejections, Ishaan rebuilt his profile with honest guidance, including preparation for his visa interview.", "/students/ishaan-portrait.jpg"],
-      ["Shivam Sibal", "Arizona State University", "Shivam received support across university selection, applications, visa booking and mock interviews before choosing ASU.", "/students/shivam-portrait.jpg"],
+      ["Ashish Saraf", "Boston University", "With only four months before admission, Ashish received focused profile evaluation, university selection, application and visa guidance.", "/students/ashish-portrait.avif"],
+      ["Ishaan Purey", "Northeastern University", "After earlier rejections, Ishaan rebuilt his profile with honest guidance, including preparation for his visa interview.", "/students/ishaan-portrait.avif"],
+      ["Shivam Sibal", "Arizona State University", "Shivam received support across university selection, applications, visa booking and mock interviews before choosing ASU.", "/students/shivam-portrait.avif"],
     ],
     faqs: [
       ["How early should I start planning my bachelor’s degree abroad?", "Starting 12 to 18 months before intake gives you time for profile building, tests, applications, funding and visa preparation."],
@@ -260,7 +260,7 @@ export const servicePages: Record<string, InstitutionPage> = {
     title: "Attract postgraduate talent with intent.",
     intro:
       "Collaborate with One Window to attract top talent for your Master’s programmes through innovative campaigns, AI-informed insights, and strategic outreach.",
-    visual: "/monument-germany.webp",
+    visual: "/monument-germany.avif",
     offers: [
       [
         "Profile-led matching",
@@ -295,7 +295,7 @@ export const servicePages: Record<string, InstitutionPage> = {
     title: "Make international degree pathways easier to enter.",
     intro:
       "Foster global collaboration and student success through aligned curricula, readiness support, and clear transitions between institutions.",
-    visual: "/monuments-premium/monument-france.png",
+    visual: "/monuments-premium/monument-france.avif",
     offers: [
       [
         "Course mapping and articulation",
@@ -346,7 +346,7 @@ export const servicePages: Record<string, InstitutionPage> = {
     title: "Turn a summer into a global advantage.",
     intro:
       "Connect ambitious students with short-term global exposure, academic enrichment, and cultural immersion.",
-    visual: "/monuments-premium/monument-italy.png",
+    visual: "/monuments-premium/monument-italy.avif",
     offers: [
       [
         "Curated academic experiences",

@@ -7,7 +7,7 @@ export const singapore: CountryProfile = {
   hero: {
     title: "Study in Singapore",
     description: "A world-class education. A gateway to opportunities across Asia. Explore internationally recognised universities, industry-focused programmes and career pathways in one of Asia's leading business, technology and innovation hubs.",
-    artwork: "/monuments-premium/monument-singapore.png",
+    artwork: "/monuments-premium/monument-singapore.avif",
   },
   rawContent: `Why Study in Singapore?
 Singapore combines academic excellence, a globally connected economy and a multicultural environment within a compact, modern city. For Indian students, it offers internationally recognised qualifications, English-medium education and access to Asia's business and innovation ecosystem.

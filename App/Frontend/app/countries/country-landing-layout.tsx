@@ -302,7 +302,7 @@ export function CountryLandingLayout({ content }: { content: CountryProfile }) {
     .map(({ heading, id }) => [heading, id] as const);
   const heroTitle = content.hero?.title ?? `Why study in ${countryName}?`;
   const heroDescription = content.hero?.description ?? shortenForHero(intro);
-  const heroArtwork = `/countries/hero/${artworkSlug}.jpg`;
+  const heroArtwork = `/countries/hero/${artworkSlug}.avif`;
   const universitySection = sectionItems.find(({ heading }) => /universit/i.test(heading));
   const renderSection = (index: number) => {
     const section = sections[index];

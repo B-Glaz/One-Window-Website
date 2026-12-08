@@ -8,7 +8,7 @@ export const spain: CountryProfile = {
     eyebrow: "STUDY IN SPAIN",
     title: "Study in Spain",
     description: "International business. Entrepreneurship. Culture and creativity. Spain offers public universities, specialist business schools and programmes in management, technology, engineering and creative disciplines, with English-taught options particularly at postgraduate level.",
-    artwork: "/monuments-premium/monument-spain.png",
+    artwork: "/monuments-premium/monument-spain.avif",
   },
   rawContent: `International business. Entrepreneurship. Culture and creativity.
 

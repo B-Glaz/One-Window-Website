@@ -11,18 +11,18 @@ import styles from "./bachelors.module.css";
 const page = servicePages["bachelors-recruitment"];
 
 const destinationMedia: Record<string, { image: string; href: string; position: string }> = {
-  US: { image: "/destinations/usa.jpg", href: "/countries/usa", position: "center" },
-  GB: { image: "/destinations/uk.jpg", href: "/countries/uk", position: "center" },
-  CA: { image: "/destinations/canada.jpg", href: "/countries/canada", position: "center" },
-  AU: { image: "/destinations/australia.jpg", href: "/countries/australia", position: "center" },
-  SG: { image: "/destinations/singapore.jpg", href: "/countries/singapore", position: "center" },
-  CH: { image: "/destinations/switzerland-italy.jpg", href: "/countries/europe", position: "center" },
+  US: { image: "/destinations/usa.avif", href: "/countries/usa", position: "center" },
+  GB: { image: "/destinations/uk.avif", href: "/countries/uk", position: "center" },
+  CA: { image: "/destinations/canada.avif", href: "/countries/canada", position: "center" },
+  AU: { image: "/destinations/australia.avif", href: "/countries/australia", position: "center" },
+  SG: { image: "/destinations/singapore.avif", href: "/countries/singapore", position: "center" },
+  CH: { image: "/destinations/switzerland-italy.avif", href: "/countries/europe", position: "center" },
 };
 
 const offerMedia = [
-  ["/editorial/supplied/student-conversation.jpg", "center 35%"],
-  ["/editorial/supplied/campus-students.jpg", "center 45%"],
-  ["/editorial/supplied/study-group.jpg", "center 40%"],
+  ["/editorial/supplied/student-conversation.avif", "center 35%"],
+  ["/editorial/supplied/campus-students.avif", "center 45%"],
+  ["/editorial/supplied/study-group.avif", "center 40%"],
 ] as const;
 
 const signals = [
@@ -38,7 +38,7 @@ export function BachelorsView() {
 
       <section className={styles.hero}>
         <div className={styles.heroMedia} aria-hidden="true">
-          <MediaImage src="/editorial/supplied/campus-students.jpg" alt="Students collaborating on campus" fit="cover" position="center 32%" />
+          <MediaImage src="/editorial/supplied/campus-students.avif" alt="Students collaborating on campus" fit="cover" position="center 32%" />
         </div>
         <div className={`shell ${styles.heroInner}`}>
           <h1>{page.title}</h1>

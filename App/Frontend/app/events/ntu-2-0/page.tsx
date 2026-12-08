@@ -24,10 +24,10 @@ export default function NtuEventPage() {
           <div className={styles.heroCopy}>
             <div className={styles.partners} aria-label="One Window with Nanyang Technological University, Singapore">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/Logos/OW%20web%20desktop%20logos%20(200%20x%2040%20px)/OW%20Blue%20Logo%20desktop.png" alt="One Window" />
+              <img src="/Logos/OW%20web%20desktop%20logos%20(200%20x%2040%20px)/OW%20Blue%20Logo%20desktop.avif" alt="One Window" />
               <span aria-hidden="true" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/university-logos/trimmed/nanyang-technological-university-singapore.png" alt="Nanyang Technological University, Singapore" />
+              <img src="/university-logos/trimmed/nanyang-technological-university-singapore.avif" alt="Nanyang Technological University, Singapore" />
             </div>
 
             <h1>
@@ -46,7 +46,7 @@ export default function NtuEventPage() {
             <div className={styles.feature}>
               <figure className={styles.arch}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/events/ntu/campus.webp" alt="Garden-covered towers on the Nanyang Technological University campus in Singapore" />
+                <img src="/events/ntu/campus.avif" alt="Garden-covered towers on the Nanyang Technological University campus in Singapore" />
               </figure>
               <div className={styles.featureCopy}>
                 <p className={styles.hook}>{ntuEvent.hook.join(" ")}</p>

@@ -4,7 +4,7 @@ export const ireland: CountryProfile = {
   name: "Ireland",
   slug: "ireland",
   sourceUrl: "https://www.educationinireland.com/en/",
-  hero: { eyebrow: "STUDY IN IRELAND", title: "Study in Ireland", description: "English-medium education. Technology-driven industries. Global connections. Ireland combines internationally recognised universities with an English-speaking environment and an internationally connected economy across technology, business, life sciences, engineering and professional careers.", artwork: "/monuments-premium/monument-ireland.png" },
+  hero: { eyebrow: "STUDY IN IRELAND", title: "Study in Ireland", description: "English-medium education. Technology-driven industries. Global connections. Ireland combines internationally recognised universities with an English-speaking environment and an internationally connected economy across technology, business, life sciences, engineering and professional careers.", artwork: "/monuments-premium/monument-ireland.avif" },
   rawContent: `English-medium education. Technology-driven industries. Global connections.
 
 Why study in Ireland?

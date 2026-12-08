@@ -4,7 +4,7 @@ export const germany: CountryProfile = {
   name: "Germany",
   slug: "germany",
   sourceUrl: "https://www.daad.de/en/studying-in-germany/",
-  hero: { eyebrow: "STUDY IN GERMANY", title: "Study in Germany", description: "Germany combines engineering excellence, technical education, research and industrial innovation with international academic pathways and selected affordable public-university opportunities.", artwork: "/monument-germany.webp" },
+  hero: { eyebrow: "STUDY IN GERMANY", title: "Study in Germany", description: "Germany combines engineering excellence, technical education, research and industrial innovation with international academic pathways and selected affordable public-university opportunities.", artwork: "/monument-germany.avif" },
   rawContent: `Engineering excellence. Research depth. Industrial innovation.
 
 Why study in Germany?
