@@ -812,6 +812,13 @@ html[data-theme="dark"] .orbit-card .country-count::before { opacity: .15; }
 }
 
 /* Header search and theme buttons are true circles, glass layers included. */
+.site-header :is(.site-search-trigger, .theme-toggle) {
+  flex: none !important;
+  inline-size: 42px !important;
+  block-size: 42px !important;
+  min-inline-size: 42px !important;
+  aspect-ratio: 1;
+}
 .site-header :is(.site-search-trigger, .theme-toggle),
 .site-header :is(.site-search-trigger, .theme-toggle)::before,
 .site-header :is(.site-search-trigger, .theme-toggle)::after {
