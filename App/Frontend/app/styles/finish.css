@@ -98,3 +98,11 @@ main > :is(section.section, section[class*="_section_"], .section) {
 .consultant-home-card > .consultant-avatar {
   border-radius: max(var(--radius-panel) - 11px * var(--corner-k), var(--radius-panel) / 2) !important;
 }
+
+/* Header buttons: the top shine used to be a half-height box with its own rounded ends, so
+   its curve broke away from the button's curve and left a kink where straight meets round.
+   It now covers the whole button (same shape) and fades out by the middle. */
+.site-header :is(.site-search-trigger, .theme-toggle, .nav-cta)::before {
+  inset: 1px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 50%) !important;
+}
