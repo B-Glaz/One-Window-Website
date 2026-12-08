@@ -27,3 +27,35 @@
   .site-header .nav-actions :is(.site-search-trigger, .theme-toggle) svg { width: 17px; height: 17px; }
   .site-header .nav-actions .nav-cta { padding: 0 14px !important; font-size: 13px !important; }
 }
+
+/* Phones: the header shows only logo, call and menu. Search and the dark-mode switch move
+   into the menu (components/navigation.tsx); the call button replaces Free consultation. */
+.nav-call { display: none; }
+.nav-mobile-search { display: none !important; }
+@media (max-width: 760px) {
+  .site-header .nav-actions :is(.site-search-trigger, .theme-toggle, .nav-cta) { display: none !important; }
+  .site-header .nav-actions .nav-call {
+    display: grid;
+    place-items: center;
+    width: 44px; /* same size as the menu button beside it */
+    height: 44px;
+    border-radius: 50%;
+    corner-shape: round;
+    background: rgba(20, 51, 105, .9);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(20, 51, 105, .22);
+  }
+  html[data-theme="dark"] .site-header .nav-actions .nav-call { background: rgba(46, 163, 242, .85); }
+  .nav-mobile-search { display: flex !important; }
+  .nav-mobile-theme {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border-top: 1px solid var(--line);
+    color: var(--navy);
+    font: 600 15px/1.2 var(--font-interface);
+  }
+  html[data-theme="dark"] .nav-mobile-theme { color: #eef4f6; }
+}

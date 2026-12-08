@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ChevronDown, ChevronRight, Menu as MenuIcon, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronRight, Menu as MenuIcon, Phone, Search, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { useOverlayState } from "../lib/use-url-state";
 import { ThemeToggle } from "./theme-toggle";
-import { SearchButton } from "./site-search";
+import { SearchButton, openSearchEvent } from "./site-search";
 import { aboutLinks, allCountryLinks, countryLinks, eventLinks, resourceLinks, serviceLinks, type NavLink } from "../navigation/config";
 function Menu({
   label,
@@ -170,7 +170,20 @@ function MobileMenu({ showThemeToggle }: { showThemeToggle: boolean }) {
               <span>Premium Mentorship</span>
               <ChevronRight aria-hidden="true" size={17} />
             </Link>
-            {/* On narrow phones the header has no room for this switch, so it lives here. */}
+            {/* On phones the header keeps only logo, call and menu: search and the theme switch live here. */}
+            <button
+              className="nav-mobile-row nav-mobile-search"
+              onClick={() => {
+                close();
+                // Closing the menu steps history back; open search once that has settled.
+                window.setTimeout(() => window.dispatchEvent(new Event(openSearchEvent)), 350);
+              }}
+              tabIndex={open && !section ? 0 : -1}
+              type="button"
+            >
+              <span>Search</span>
+              <Search aria-hidden="true" size={17} />
+            </button>
             {showThemeToggle ? (
               <div className="nav-mobile-theme">
                 <span>Dark mode</span>
@@ -331,6 +344,10 @@ export function Navigation({ disableThemeToggle = false, counsellingHref = "/#co
           <SearchButton />
           {!disableThemeToggle ? <ThemeToggle /> : null}
           <Link className="nav-cta" href={counsellingHref}>Free consultation</Link>
+          {/* Phones: a call button takes the place of search, theme and Free consultation. */}
+          <a className="nav-call" href="tel:+919154898944" aria-label="Call One Window on +91 91548 98944">
+            <Phone aria-hidden="true" size={18} />
+          </a>
         </div>
         <MobileMenu showThemeToggle={!disableThemeToggle} />
       </nav>
