@@ -188,6 +188,7 @@ export function CountryOrbit() {
                 <img
                   src={country.image}
                   loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "auto"}
                   alt={country.name === "All countries"
                     ? "Illustrated world atlas with destination pins and travel paths"
                     : `Stylised landmark representing ${country.name}`}

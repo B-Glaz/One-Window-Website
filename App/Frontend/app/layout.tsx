@@ -30,12 +30,12 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "One Window",
-    images: [{ url: "/editorial/supplied/campus-collaboration.jpg", alt: "Students working together on a university campus" }],
+    images: [{ url: "/editorial/supplied/campus-collaboration.avif", alt: "Students working together on a university campus" }],
   },
   icons: {
-    icon: "/one-window-orbital-logo.png",
-    shortcut: "/one-window-orbital-logo.png",
-    apple: "/one-window-orbital-logo.png",
+    icon: "/icon-48.png", // small copies of one-window-orbital-logo.png (477 KB) for tabs and home screens
+    shortcut: "/icon-48.png",
+    apple: "/icon-180.png",
   },
 };
 // Phones: draw edge to edge (safe-area padding then works) and tint the status bar to the page.

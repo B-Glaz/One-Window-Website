@@ -1,7 +1,8 @@
 // After `vinext build`: render every public page once and save it into the static files
 // (App/Frontend/dist/client/<path>.html, plus robots.txt and sitemap.xml). Cloudflare then
 // serves pages straight from its static file store (free, unlimited, cached at the edge);
-// the Worker only runs for what isn't a file: redirects, 404s and /api.
+// redirects go into _redirects and "not found" into 404.html, so the Worker only runs for /api
+// and the CMS editor (wrangler.jsonc run_worker_first).
 // Content already changes only on rebuild (Keystatic files), so nothing becomes stale.
 import { spawn } from "node:child_process";
 import { mkdir, readdir, writeFile } from "node:fs/promises";
@@ -41,24 +42,39 @@ try {
   const sitemap = await (await fetch(base + "/sitemap.xml")).text();
   for (const m of sitemap.matchAll(/<loc>https?:\/\/[^/<]+(\/[^<]*)?<\/loc>/g)) queue.add(m[1] || "/");
 
+  // The two latin text fonts are found late (inside CSS); tell the browser about them up front.
+  const media = await readdir(path.join(out, "_next/static/media"));
+  const fontLinks = media
+    .filter((f) => /^(figtree|bricolage-grotesque)-latin-wght-normal\.[\w-]+\.woff2$/.test(f))
+    .map((f) => `<link rel="preload" href="/_next/static/media/${f}" as="font" type="font/woff2" crossorigin>`)
+    .join("");
+
   let saved = 0;
   const skipped = [];
+  const redirects = [];
   for (const route of queue) {
     const res = await fetch(base + route, { redirect: "manual" });
     const type = res.headers.get("content-type") ?? "";
+    const location = res.headers.get("location");
+    if ([301, 302, 307, 308].includes(res.status) && location?.startsWith("/")) { redirects.push(`${route} ${location} ${res.status}`); continue; }
     if (res.status !== 200 || !type.includes("text/html")) { skipped.push(`${res.status} ${route}`); await res.body?.cancel(); continue; }
     const html = await res.text();
     for (const m of html.matchAll(/href="(\/[^"#?]*)/g)) {
       const href = decodeURI(m[1]).replace(/\/$/, "") || "/";
       if (!/\.[a-z0-9]{2,5}$/i.test(href) && !href.startsWith("/_next") && !href.startsWith("/api") && !href.startsWith("/keystatic")) queue.add(href);
     }
+    const page = html.replace("<head>", `<head>${fontLinks}`);
     const file = path.join(out, route === "/" ? "index.html" : `${route.slice(1)}.html`);
     await mkdir(path.dirname(file), { recursive: true });
-    await writeFile(file, html);
+    await writeFile(file, page);
     saved++;
   }
+  const notFound = await fetch(`${base}/__ow_missing_page__`);
+  if (notFound.status !== 404) throw new Error(`404 page returned ${notFound.status}`);
+  await writeFile(path.join(out, "404.html"), await notFound.text());
+  await writeFile(path.join(out, "_redirects"), redirects.join("\n") + "\n");
   for (const name of ["robots.txt", "sitemap.xml"]) await writeFile(path.join(out, name), await (await fetch(`${base}/${name}`)).text());
-  console.log(`[prerender] ${saved} pages saved as static files; left to the Worker: ${skipped.join(", ") || "none"}`);
+  console.log(`[prerender] ${saved} pages + 404.html; ${redirects.length} redirects in _redirects; not saved: ${skipped.join(", ") || "none"}`);
 } finally {
   stop();
 }

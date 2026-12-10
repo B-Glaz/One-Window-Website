@@ -20,9 +20,12 @@
 /*.pdf
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 # Pages are static files too: keep the Worker's basic security headers on them.
+# The security policy is report-only: browsers only warn (DevTools console) and block nothing.
+# Switch to "Content-Security-Policy" once a few days of live use show no warnings.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://*.pagesense.io https://*.zoho.in https://*.zohocdn.com https://*.zohostatic.com https://*.zohopublic.in; style-src 'self' 'unsafe-inline' https://*.pagesense.io https://*.zohocdn.com https://*.zohostatic.com; img-src 'self' data: blob: https:; font-src 'self' data: https://*.zohocdn.com https://*.zohostatic.com; connect-src 'self' https://*.pagesense.io https://*.zoho.in https://*.zohocdn.com https://*.zohopublic.in; frame-src https://forms.zohopublic.in https://*.zohobookings.in https://www.youtube.com https://www.youtube-nocookie.com https://*.pagesense.io; worker-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://forms.zohopublic.in; object-src 'none'
 # The offline worker must always be re-checked so updates reach visitors.
 /sw.js
   Cache-Control: no-cache

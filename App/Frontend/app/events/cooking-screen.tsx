@@ -2,9 +2,9 @@ import { MediaImage } from "../components/media-image";
 import styles from "./cooking.module.css";
 
 const art = {
-  gathering: "/events/cooking-events.jpg",
-  session: "/events/cooking-virtual.jpg",
-  table: "/events/cooking-inperson.jpg",
+  gathering: "/events/cooking-events.avif",
+  session: "/events/cooking-virtual.avif",
+  table: "/events/cooking-inperson.avif",
 } as const;
 
 type CookingScreenProps = {
