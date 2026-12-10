@@ -52,6 +52,18 @@ export default defineConfig(async ({ command }) => {
   const { cloudflare } = await import("@cloudflare/vite-plugin");
 
   return {
+    // This module exists only inside the Cloudflare Worker runtime. Keeping it
+    // external lets the local Vite/Rolldown pass compile the same bundle that
+    // Cloudflare resolves with its native bindings.
+    build: {
+      rollupOptions: {
+        external: ["cloudflare:workers"],
+      },
+      // Vinext's current Vite/Rolldown path reads this option directly.
+      rolldownOptions: {
+        external: ["cloudflare:workers"],
+      },
+    },
     server: {
       ...(managedLinux
         ? { host: "0.0.0.0", allowedHosts: ["terminal.local"] }

@@ -198,3 +198,14 @@
   .links::-webkit-scrollbar { display: none; }
   .links a { scroll-snap-align: start; }
 }
+
+/* One slim height in both states: the link row is exactly as tall as the buttons (40px).
+   It used to reserve extra room for a scrollbar, which made the collapsed pill look fat.
+   The row still scrolls sideways (trackpad, swipe, keyboard); its scrollbar is just hidden. */
+.links {
+  height: 40px;
+  padding-bottom: 0;
+  scrollbar-width: none;
+}
+.links::-webkit-scrollbar { display: none; }
+.nav { min-height: 0; }

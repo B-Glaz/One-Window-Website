@@ -5,7 +5,10 @@ export async function getDb() {
     DB?: D1Database;
   };
   try {
-    ({ env } = await import("cloudflare:workers"));
+    // Vite/Rolldown must leave this platform-only module untouched; Cloudflare
+    // provides it when the Worker executes.
+    const workersSpecifier = "cloudflare:" + "workers";
+    ({ env } = await import(workersSpecifier));
   } catch {
     throw new Error("Cloudflare D1 is unavailable in this runtime.");
   }
