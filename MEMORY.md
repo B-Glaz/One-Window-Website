@@ -485,3 +485,8 @@
 - Aligned shared split and thank-you panels to the 32px frame radius token; content panels use the 20px panel tier. Kept the Premium page's intentional arch motif and distinct branded composition.
 - Visually reviewed the local homepage, USA guide and destination picker in Chrome at `http://127.0.0.1:5173/`, `/countries/usa` and `/yourcountry`. Toggled dark-to-light and light-to-dark on the USA guide and confirmed both themes render; the initial dark preference was restored afterward. This was a visual review, not a performance profile or automated test run.
 - Apple HIG references: Materials, Icons, Design Principles and Layout. Follow-up priorities remain measured performance profiling, responsive review across more routes, and documenting source/methodology for homepage trust metrics before presenting them as proof.
+
+## 2026-12-10 — Cloudflare build entrypoint
+
+- Made the default `npm run build` use the existing Vinext Worker build, preserving the former Next build as `npm run build:next`. Added `.node-version` for Node 22, matching the package engine. The default production build completed locally.
+- Asset inventory: 543 public files; largest are the map PNG (2.31 MB) and atlas PNG (1.95 MB). These were not recompressed without a visual comparison. Cloudflare D1 still needs a real database ID and account configuration before deployment; no deployment was attempted.
