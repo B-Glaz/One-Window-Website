@@ -7,7 +7,7 @@ import { useEffect } from "react";
  * Zoho PageSense (heatmaps, session insights, A/B tests) for onewindow.co.in.
  *
  * • Runs only on the live domain, so local work and Vercel previews never pollute the data.
- * • The script address comes from NEXT_PUBLIC_PAGESENSE_SRC (set in Vercel), never hard-coded.
+ * • The script address comes from NEXT_PUBLIC_PAGESENSE_SRC (build-time setting; see App/Frontend/.env.example), never hard-coded.
  * • Loads after the page is interactive. Zoho's snippet also hides the whole page until its
  *   script arrives (up to 10 seconds on a slow connection); that part is left out on purpose,
  *   so the site always appears immediately. Trade-off: an A/B test variant may swap in a moment

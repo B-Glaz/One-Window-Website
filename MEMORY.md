@@ -498,3 +498,12 @@
 - Added a build step to copy `App/Frontend/public` into `App/Frontend/dist/client`; Wrangler packaged 681 assets including the logo. `npm run build` and Wrangler dry run succeeded.
 - Deployed Worker `one-window-website` to the Blesson account. Latest verified version: `f7b4981f-6dd0-4d89-807f-e8707ea17026`. The workers.dev homepage returns HTTP 200 with the One Window title; `https://onewindow.co.in/`, `/countries/usa`, `/services/bachelors`, `/premium`, and the logo asset also returned HTTP 200. The live homepage does not contain the old Hello world placeholder.
 - No DNS records were changed. Existing MX and SPF were observed and left intact. The current Worker deployment reported only an `ASSETS` binding; D1-backed features, if used, still require separate binding verification. CSS at-rule and large-chunk warnings remain build warnings.
+
+## 2026-12-10 — Cloudflare follow-up: link clicks, www, PageSense
+
+- **Every internal link click was broken on the live Cloudflare site** ("e is not a function" in vinext's link chunk; NTU Coffee Chat card was one report). Cause: vinext 1.0.0-beta.5 + Rolldown drop/rename the navigation shim's exports that `<Link>` reads by name after a dynamic import. Fix: `App/Frontend/app/components/keep-client-navigation.ts` (imported by navigation.tsx) references the whole `vinext/shims/navigation` module, and `vite.config.ts` sets `minifyInternalExports: false`. Verified on a local `wrangler dev` of the production build: /events → /events/in-person → /events/in-person/ntu02 navigates, no prefetch errors. Remove both when vinext fixes it upstream.
+- Crawl of 92 server-rendered pages on the production build: all 200 except the intended redirect /for-foreign-universities/bachelors-recruitment → /services/bachelors.
+- **www.onewindow.co.in still points at Vercel** (Cloudflare DNS record proxied to Vercel; returns `x-vercel-error: DEPLOYMENT_NOT_FOUND`). Returning visitors' browsers autocomplete to www, so they see Vercel's 404. Needs a DNS change in the Cloudflare dashboard (owner action): point www at the Worker and redirect www → apex.
+- **PageSense is not running live**: the built code reads an empty `NEXT_PUBLIC_PAGESENSE_SRC` (the value lived only in Vercel). Must be set at build time (`App/Frontend/.env.production.local`, git-ignored, or Workers Builds variables). Value not in repo by design.
+- Removed obsolete `vercel.json`. Added a `cloudflare` launch config (wrangler dev on :8787) for testing production builds.
+- Fix is built locally but **not deployed** yet.

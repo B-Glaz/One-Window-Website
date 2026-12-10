@@ -5,6 +5,7 @@ import { ArrowLeft, ChevronDown, ChevronRight, Menu as MenuIcon, Phone, Search, 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { useOverlayState } from "../lib/use-url-state";
+import "./keep-client-navigation";
 import { ThemeToggle } from "./theme-toggle";
 import { SearchButton, openSearchEvent } from "./site-search";
 import { aboutLinks, allCountryLinks, countryLinks, eventLinks, resourceLinks, serviceLinks, type NavLink } from "../navigation/config";
