@@ -4,6 +4,8 @@
   "main": "App/Frontend/dist/server/index.js",
   "compatibility_date": "2026-05-15",
   "compatibility_flags": ["nodejs_compat"],
+  // Request logs and errors in the Cloudflare dashboard (Workers → one-window-website → Logs).
+  "observability": { "enabled": true },
   "assets": {
     "directory": "App/Frontend/dist/client",
     "binding": "ASSETS",
