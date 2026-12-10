@@ -1,0 +1,12 @@
+{
+  "name": "one-window-website",
+  "account_id": "7bc43381332d7913cae04a7f13c072c5",
+  "main": "App/Frontend/dist/server/index.js",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "App/Frontend/dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "none"
+  }
+}

@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { chdir } from "node:process";
 import { readExecutionProfile } from "./execution-profile.mjs";
 const [command, ...args] = process.argv.slice(2);
 if (!["dev", "build"].includes(command))
@@ -18,6 +19,7 @@ if (managedLinux && command === "build") {
 }
 
 // Import in this process so the preview owner retains its PID and signals.
+if (!managedLinux) chdir(fileURLToPath(new URL("../App/Frontend/", import.meta.url)));
 const cli = new URL(
   managedLinux
     ? "../node_modules/vite/bin/vite.js"

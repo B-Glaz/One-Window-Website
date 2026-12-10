@@ -49,6 +49,8 @@ next-env.d.ts
 !/build/sites-worker.ts
 
 /dist/
+/App/Frontend/dist/
+/App/Frontend/.wrangler/deploy/
 /.wrangler/
 # Checkout-local execution profile and tool state; never publish them.
 /.sites-runtime/

@@ -490,3 +490,11 @@
 
 - Made the default `npm run build` use the existing Vinext Worker build, preserving the former Next build as `npm run build:next`. Added `.node-version` for Node 22, matching the package engine. The default production build completed locally.
 - Asset inventory: 543 public files; largest are the map PNG (2.31 MB) and atlas PNG (1.95 MB). These were not recompressed without a visual comparison. Cloudflare D1 still needs a real database ID and account configuration before deployment; no deployment was attempted.
+
+## 2026-12-10 — Cloudflare Worker deployment
+
+- Diagnosed the missing `dist/server/wrangler.json`: the current Vinext build does not generate it. Added root `wrangler.jsonc` pointing at `App/Frontend/dist/server/index.js` and its `dist/client` asset directory, plus `deploy:cloudflare`.
+- Corrected the production build working directory to `App/Frontend`, restoring real routes (`/`, `/countries/usa`, `/premium`, etc.) instead of paths prefixed with `/Frontend`. Adjusted the Sites build plugin to copy hosting metadata from the repository root.
+- Added a build step to copy `App/Frontend/public` into `App/Frontend/dist/client`; Wrangler packaged 681 assets including the logo. `npm run build` and Wrangler dry run succeeded.
+- Deployed Worker `one-window-website` to the Blesson account. Latest verified version: `f7b4981f-6dd0-4d89-807f-e8707ea17026`. The workers.dev homepage returns HTTP 200 with the One Window title; `https://onewindow.co.in/`, `/countries/usa`, `/services/bachelors`, `/premium`, and the logo asset also returned HTTP 200. The live homepage does not contain the old Hello world placeholder.
+- No DNS records were changed. Existing MX and SPF were observed and left intact. The current Worker deployment reported only an `ASSETS` binding; D1-backed features, if used, still require separate binding verification. CSS at-rule and large-chunk warnings remain build warnings.
