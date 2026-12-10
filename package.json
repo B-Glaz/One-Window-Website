@@ -8,7 +8,7 @@
   "scripts": {
     "install:ci": "node scripts/install-ci.mjs",
     "dev": "cd App/Frontend && node ../../scripts/run-framework.mjs dev",
-    "build": "node scripts/build-content.mjs && node scripts/run-framework.mjs build && node scripts/copy-public-assets.mjs",
+    "build": "node scripts/build-content.mjs && node scripts/run-framework.mjs build && node scripts/copy-public-assets.mjs && node scripts/prerender-pages.mjs",
     "build:next": "node scripts/build-content.mjs && node scripts/clean-next-build.mjs && next build App/Frontend",
     "build:vinext": "node scripts/build-content.mjs && node scripts/run-framework.mjs build && node scripts/copy-public-assets.mjs",
     "deploy:cloudflare": "npm run build && wrangler deploy --config wrangler.jsonc",

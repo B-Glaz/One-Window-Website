@@ -7,37 +7,37 @@ import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 const countries = [
   {
     name: "USA",
-    image: "/monuments/monument-usa.svg",
+    image: "/monuments/monument-usa.avif",
     href: "/countries/usa",
     accent: "orange",
   },
   {
     name: "UK",
-    image: "/monuments/monument-uk.svg",
+    image: "/monuments/monument-uk.avif",
     href: "/countries/uk",
     accent: "periwinkle",
   },
   {
     name: "Australia",
-    image: "/monuments/monument-australia.svg",
+    image: "/monuments/monument-australia.avif",
     href: "/countries/australia",
     accent: "aqua",
   },
   {
     name: "Singapore",
-    image: "/monuments/monument-singapore.svg",
+    image: "/monuments/monument-singapore.avif",
     href: "/countries/singapore",
     accent: "periwinkle",
   },
   {
     name: "Europe",
-    image: "/monuments/monument-france.svg",
+    image: "/monuments/monument-france.avif",
     href: "/countries/europe",
     accent: "aqua",
   },
   {
     name: "Ireland",
-    image: "/monuments/monument-ireland.svg",
+    image: "/monuments/monument-ireland.avif",
     href: "/countries/ireland",
     accent: "coral",
   },

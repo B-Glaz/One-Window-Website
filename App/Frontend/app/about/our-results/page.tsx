@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/lib/page-link";
 import { ArrowRight, CheckCircle2, GraduationCap, Trophy, Users } from "lucide-react";
 import { Footer } from "../../components/footer";
 import { MediaImage } from "../../components/media-image";

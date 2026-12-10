@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import Link from "@/app/lib/page-link";
 import { ArrowRight, Globe2 } from "lucide-react";
 import { openCountryDirectory } from "../components/country-directory-link";
 
@@ -19,7 +18,6 @@ const featuredCountries = [
 ];
 
 export function Selcon() {
-  const router = useRouter();
   const [selectedCountry, setSelectedCountry] = useState("");
   const destination = selectedCountry;
   const selectedDestinationName = featuredCountries.find(
@@ -29,7 +27,7 @@ export function Selcon() {
   function continueToCountry() {
     if (destination) {
       if (destination === "countries") openCountryDirectory();
-      else router.push("/countries/" + destination);
+      else location.assign("/countries/" + destination);
     }
   }
 

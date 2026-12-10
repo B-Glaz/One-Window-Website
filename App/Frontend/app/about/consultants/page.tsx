@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/lib/page-link";
 import { ArrowRight, Compass, Heart, Users } from "lucide-react";
 import { Footer } from "../../components/footer";
 import { Navigation } from "../../components/navigation";

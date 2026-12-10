@@ -5,7 +5,8 @@ import "./globals.css";
 import "./styles/icon-motion.css";
 import "./styles/aperture.css";
 import "./styles/details.css";
-import { ApertureTransitions } from "./components/aperture-transitions";
+import { ApertureTransitions, apertureRevealScript } from "./components/aperture-transitions";
+import { OfflineSupport } from "./components/offline-support";
 import { SiteDetails } from "./components/site-details";
 import { EasterEggs } from "./components/easter-eggs";
 import { SiteSearch } from "./components/site-search";
@@ -58,6 +59,7 @@ export default function RootLayout({
             __html: `(()=>{try{const t=localStorage.getItem('ow-theme');const d=location.pathname.startsWith('/landingpage/')?'light':t==='dark'?'dark':'light';document.documentElement.dataset.theme=d;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d==='dark'?'#06152d':'#fdfefe'}catch{document.documentElement.dataset.theme='light'}})()`,
           }}
         />
+        <script dangerouslySetInnerHTML={{ __html: apertureRevealScript }} />
       </head>
       <body>
         <LiquidGlassFilter />
@@ -70,6 +72,7 @@ export default function RootLayout({
         <MobileCallBar />
         <ZohoPageSense />
         <AnimationBudget />
+        <OfflineSupport />
         {children}
       </body>
     </html>

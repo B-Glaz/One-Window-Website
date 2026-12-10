@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/lib/page-link";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Footer } from "./footer";
 import { Navigation } from "./navigation";

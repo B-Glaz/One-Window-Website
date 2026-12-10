@@ -38,3 +38,8 @@ html:is(.aperture-nav, .aperture-theme)::view-transition-group(root) {
 @media (prefers-reduced-motion: reduce) {
   html:is(.aperture-nav, .aperture-theme)::view-transition-new(root) { animation: none; }
 }
+
+/* Pages are separate documents: let the browser carry the aperture across them. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}

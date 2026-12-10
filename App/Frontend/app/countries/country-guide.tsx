@@ -5,7 +5,7 @@
 // dropdowns, fact tables, buttons to the enquiry form and a closing consultation band.
 import { AmbientBackdrop } from "../components/ambient-backdrop";
 import Markdoc from "@markdoc/markdoc";
-import Link from "next/link";
+import Link from "@/app/lib/page-link";
 import * as React from "react";
 import { useEffect, useState } from "react";
 import { ArrowRight, CheckCircle2, Phone } from "lucide-react";

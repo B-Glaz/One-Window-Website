@@ -68,7 +68,7 @@ export const teamMembers: TeamMember[] = [
   {
     name: "Laxmi Kommu",
     role: "Manager: Student Outreach",
-    image: "/Leadership/Laxmi.jpg",
+    image: "/Leadership/Laxmi.avif",
     position: "center 22%",
     summary: "Turning complex decisions into confident next steps.",
     paragraphs: [

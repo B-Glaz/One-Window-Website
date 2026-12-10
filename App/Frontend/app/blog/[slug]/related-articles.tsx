@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/lib/page-link";
 import { ArrowRight } from "lucide-react";
 import type { BlogArticle } from "../../lib/content/blog";
 import styles from "./related-articles.module.css";

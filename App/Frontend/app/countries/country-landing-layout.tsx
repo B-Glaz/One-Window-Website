@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/app/lib/page-link";
 import { ArrowRight } from "lucide-react";
 import type { CountryProfile } from "../countries-content";
 import { Navigation } from "../components/navigation";

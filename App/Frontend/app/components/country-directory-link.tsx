@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/app/lib/page-link";
 import type { ReactNode } from "react";
 
 /** The event the top navigation listens for: open "Countries" with "All countries" expanded. */

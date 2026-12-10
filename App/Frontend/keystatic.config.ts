@@ -30,7 +30,7 @@ export default config({
             name: fields.text({ label: "Name", validation: { isRequired: true } }),
             role: fields.text({ label: "Role" }),
             note: fields.text({ label: "One-line note", multiline: true }),
-            image: fields.text({ label: "Photo path", description: "For example /Leadership/Laxmi.jpg" }),
+            image: fields.text({ label: "Photo path", description: "For example /Leadership/Laxmi.avif" }),
             position: fields.text({ label: "Photo focus", description: "Which part of the photo stays in view, e.g. center 30%", defaultValue: "center 30%" }),
           }),
           { label: "Study abroad team", itemLabel: (item) => item.fields.name.value },

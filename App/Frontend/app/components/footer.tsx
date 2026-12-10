@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/lib/page-link";
 import { Mail, Phone } from "lucide-react";
 import { additionalServiceLinks } from "../navigation/config";
 import { CountryDirectoryLink } from "./country-directory-link";

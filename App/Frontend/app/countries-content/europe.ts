@@ -4,7 +4,7 @@ export const europe: CountryProfile = {
   name: "Europe",
   slug: "europe",
   sourceUrl: "https://education.ec.europa.eu/study-in-europe",
-  hero: { eyebrow: "STUDY IN EUROPE", title: "Explore Europe. Discover opportunities. Shape your future.", description: "From world-renowned universities to innovative academic programmes, Europe offers diverse pathways for students seeking quality education and international exposure. Explore engineering, artificial intelligence, business, finance, sustainability, design and more.", artwork: "/monuments/monument-france.svg" },
+  hero: { eyebrow: "STUDY IN EUROPE", title: "Explore Europe. Discover opportunities. Shape your future.", description: "From world-renowned universities to innovative academic programmes, Europe offers diverse pathways for students seeking quality education and international exposure. Explore engineering, artificial intelligence, business, finance, sustainability, design and more.", artwork: "/monuments/monument-france.avif" },
   rawContent: `Explore Europe. Discover opportunities. Shape your future.
 
 Why study in Europe?

@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/app/lib/page-link";
 import { Footer } from "../../components/footer";
 import { MediaImage } from "../../components/media-image";
 import { Navigation } from "../../components/navigation";

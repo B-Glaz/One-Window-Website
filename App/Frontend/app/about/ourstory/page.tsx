@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/lib/page-link";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { Footer } from "../../components/footer";
 import { MediaImage } from "../../components/media-image";

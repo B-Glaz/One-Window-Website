@@ -11,6 +11,8 @@ import { useCallback, useEffect, useState } from "react";
  */
 
 const urlChangeEvent = "ow:url-state";
+/** Back/Forward within a page, re-sent by aperture-transitions.tsx (see there). */
+export const popStateEvent = "ow:popstate";
 
 function readParam(name: string) {
   return new URLSearchParams(window.location.search).get(name);
@@ -37,11 +39,11 @@ function useUrlParam(name: string) {
   useEffect(() => {
     const sync = () => setValue(readParam(name));
     sync();
-    window.addEventListener("popstate", sync);
+    window.addEventListener(popStateEvent, sync);
     window.addEventListener("hashchange", sync);
     window.addEventListener(urlChangeEvent, sync);
     return () => {
-      window.removeEventListener("popstate", sync);
+      window.removeEventListener(popStateEvent, sync);
       window.removeEventListener("hashchange", sync);
       window.removeEventListener(urlChangeEvent, sync);
     };
@@ -92,7 +94,7 @@ export function useOverlayState(name: string, values: readonly string[] = openOn
       // Stepping back must not restore the old scroll position (it would yank the page mid-scroll).
       const previous = window.history.scrollRestoration;
       window.history.scrollRestoration = "manual";
-      window.addEventListener("popstate", () => setTimeout(() => (window.history.scrollRestoration = previous), 0), { once: true });
+      window.addEventListener(popStateEvent, () => setTimeout(() => (window.history.scrollRestoration = previous), 0), { once: true });
       window.history.back();
     } else writeUrl(urlWith(name, null), "replace");
   }, [name]);

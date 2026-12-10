@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/lib/page-link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Navigation } from "./components/navigation";
 import { Footer } from "./components/footer";

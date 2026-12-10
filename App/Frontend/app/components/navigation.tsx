@@ -1,11 +1,9 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/app/lib/page-link";
 import { ArrowLeft, ChevronDown, ChevronRight, Menu as MenuIcon, Phone, Search, X } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { useOverlayState } from "../lib/use-url-state";
-import "./keep-client-navigation";
 import { ThemeToggle } from "./theme-toggle";
 import { SearchButton, openSearchEvent } from "./site-search";
 import { aboutLinks, allCountryLinks, countryLinks, eventLinks, resourceLinks, serviceLinks, type NavLink } from "../navigation/config";
@@ -83,7 +81,6 @@ const mobileSections = [
 
 function MobileMenu({ showThemeToggle }: { showThemeToggle: boolean }) {
   // ?nav=menu opens the menu; ?nav=<section> opens it on that section. Back closes or steps up.
-  const router = useRouter();
   const overlay = useOverlayState("nav", ["menu", ...mobileSections.map((item) => sectionCode(item[0]))]);
   const open = overlay.isOpen;
   const section = mobileSections.find((item) => sectionCode(item[0]) === overlay.value) ?? null;
@@ -110,7 +107,7 @@ function MobileMenu({ showThemeToggle }: { showThemeToggle: boolean }) {
   const follow = (event: MouseEvent, href: string) => {
     if (overlay.closeForNavigation()) {
       event.preventDefault();
-      router.replace(href);
+      location.replace(href);
     }
   };
 
@@ -217,7 +214,6 @@ function MobileMenu({ showThemeToggle }: { showThemeToggle: boolean }) {
 
 export function Navigation({ disableThemeToggle = false, counsellingHref = "/#consultation" }: { disableThemeToggle?: boolean; counsellingHref?: string } = {}) {
   // ?menu=<name> keeps the open dropdown in the URL; Back closes it.
-  const router = useRouter();
   const menuState = useOverlayState("menu", ["about", "countries", "services", "resources", "events"]);
   const openMenu = menuState.value;
   const { open: openOverlay, close: closeOverlay } = menuState;
@@ -225,7 +221,7 @@ export function Navigation({ disableThemeToggle = false, counsellingHref = "/#co
   const closeForLink = (event: MouseEvent, href: string) => {
     if (menuState.closeForNavigation()) {
       event.preventDefault();
-      router.replace(href);
+      location.replace(href);
     }
   };
   const navigation = useRef<HTMLElement>(null);

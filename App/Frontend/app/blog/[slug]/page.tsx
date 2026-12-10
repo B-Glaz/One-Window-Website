@@ -9,7 +9,7 @@ import {
   Clock3,
 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/app/lib/page-link";
 import { Footer } from "../../components/footer";
 import { Navigation } from "../../components/navigation";
 import { getAllArticles, getArticle, type BlogArticle } from "../../lib/content/blog";

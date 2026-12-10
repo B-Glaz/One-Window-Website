@@ -2,7 +2,6 @@
 
 import { Command } from "cmdk";
 import { Search } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useOverlayState } from "../lib/use-url-state";
 import articles from "../lib/content/generated/search.json" with { type: "json" };
@@ -50,7 +49,6 @@ export function SiteSearch() {
   // ?search=open keeps the dialog in the URL (never the typed query); Back closes it.
   const { isOpen: open, open: openSearch, close: closeSearch, closeForNavigation } = useOverlayState("search");
   const setOpen = (next: boolean) => (next ? openSearch() : closeSearch());
-  const router = useRouter();
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -70,8 +68,8 @@ export function SiteSearch() {
   }, [openSearch, closeSearch]);
 
   const go = (href: string) => {
-    if (closeForNavigation()) router.replace(href);
-    else router.push(href);
+    if (closeForNavigation()) location.replace(href);
+    else location.assign(href);
   };
 
   return (

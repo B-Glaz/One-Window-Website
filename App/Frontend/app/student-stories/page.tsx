@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Navigation } from "../components/navigation";
+import { popStateEvent } from "../lib/use-url-state";
 
 // ─── Types and Configuration ───
 
@@ -85,10 +86,10 @@ export default function StudentStoriesPage() {
       setPage(1);
     };
     window.addEventListener("hashchange", syncFromLocation);
-    window.addEventListener("popstate", syncFromLocation);
+    window.addEventListener(popStateEvent, syncFromLocation);
     return () => {
       window.removeEventListener("hashchange", syncFromLocation);
-      window.removeEventListener("popstate", syncFromLocation);
+      window.removeEventListener(popStateEvent, syncFromLocation);
     };
   }, [students]);
 

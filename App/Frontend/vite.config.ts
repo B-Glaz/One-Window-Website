@@ -64,13 +64,6 @@ export default defineConfig(async ({ command }) => {
       // Vinext's current Vite/Rolldown path reads this option directly.
       rolldownOptions: {
         external: ["cloudflare:workers"],
-        output: {
-          // Keep real export names in shared chunks. Vinext's <Link> lazy-loads its
-          // navigation module and calls `navigateClientSide` by name; when that module
-          // is merged into a shared chunk with shortened export names, every link
-          // click throws "e is not a function" (seen live on Cloudflare, Dec 2026).
-          minifyInternalExports: false,
-        },
       },
     },
     server: {

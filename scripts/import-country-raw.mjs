@@ -4,7 +4,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const countries = {
-  australia: { name: "Australia", image: "/monuments/monument-australia.svg" },
+  australia: { name: "Australia", image: "/monuments/monument-australia.avif" },
   canada: { name: "Canada", image: "/monuments-premium/monument-canada.png" },
   "hong-kong": { name: "Hong Kong", image: "/monuments-premium/monument-hong-kong.png" },
   "new-zealand": { name: "New Zealand", image: "/monuments-premium/monument-new-zealand.png" },

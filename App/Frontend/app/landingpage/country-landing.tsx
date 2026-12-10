@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/app/lib/page-link";
 import {
   ArrowRight,
   BookOpen,

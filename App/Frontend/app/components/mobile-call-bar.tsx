@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, Phone } from "lucide-react";
-import Link from "next/link";
+import Link from "@/app/lib/page-link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 

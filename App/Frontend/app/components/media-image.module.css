@@ -26,3 +26,26 @@
   color: var(--navy);
   font: 500 14px/1.4 var(--font-body);
 }
+
+/* Skeleton frame: while a photo loads, its own frame shows a soft sweep in the frame's shape.
+   Pure CSS on the parent, gone the moment the photo arrives; still under reduced motion. */
+:global(:root) { --media-skeleton: #e9f0fa; }
+:global(:root[data-theme="dark"]) { --media-skeleton: #11294d; }
+
+:has(> .image:not([data-loaded])) {
+  background-image:
+    linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.4) 50%, transparent 65%),
+    linear-gradient(var(--media-skeleton), var(--media-skeleton));
+  background-size: 250% 100%, auto;
+  background-repeat: no-repeat;
+  animation: media-skeleton 1.5s ease-in-out infinite;
+}
+
+@keyframes media-skeleton {
+  from { background-position: 120% 0, 0 0; }
+  to { background-position: -20% 0, 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :has(> .image:not([data-loaded])) { animation: none; }
+}

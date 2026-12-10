@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
-import Link from "next/link";
+import Link from "@/app/lib/page-link";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 import { Navigation } from "./components/navigation";
 import { Footer } from "./components/footer";
@@ -78,7 +78,7 @@ export const institutionPages: Record<string, InstitutionPage> = {
     title: "Turn international ambition into lasting partnerships.",
     intro:
       "We set up and manage your International Relations Office, connecting your university to leading institutions across the US, UK, Australia, Germany, and the EU.",
-    visual: "/monuments/monument-germany.svg",
+    visual: "/monuments/monument-germany.avif",
     offers: [
       [
         "Twinning programmes",
@@ -129,7 +129,7 @@ export const institutionPages: Record<string, InstitutionPage> = {
     title: "Give every learner a clearer next chapter.",
     intro:
       "We partner with progressive institutions to deliver a 360° student-first ecosystem for academic, career, and personal guidance across students, parents, and educators.",
-    visual: "/monuments/monument-uk.svg",
+    visual: "/monuments/monument-uk.avif",
     offers: [
       [
         "Psychometric testing",

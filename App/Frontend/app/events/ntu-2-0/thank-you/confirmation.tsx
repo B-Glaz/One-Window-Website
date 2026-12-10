@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/app/lib/page-link";
 import { CheckCircle2, CircleAlert } from "lucide-react";
 import { useSyncExternalStore } from "react";
 
