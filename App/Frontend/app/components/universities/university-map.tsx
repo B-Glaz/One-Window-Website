@@ -369,7 +369,7 @@ export function UniversityMap() {
   const layer = (magnified: boolean) => (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={styles.dots} src={DOTS} alt="" draggable={false} />
+      <img className={styles.dots} src={DOTS} alt="" draggable={false} loading="lazy" />
       <svg className={styles.svg} viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
         {countries.map((c) => (
           <path key={c} d={outlines[c]} data-country={magnified ? undefined : c} className={styles.country} data-active={active === c || undefined} />
@@ -472,7 +472,7 @@ export function UniversityMap() {
                     <span className={styles.label} style={{ transform: `translate(${l.dx}px, ${l.dy}px)`, maxWidth: l.w, animationDelay: `${40 + i * 25}ms` }}>
                       {l.logo ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={l.logo} alt="" className={styles.labelLogo} decoding="async" />
+                        <img src={l.logo} alt="" className={styles.labelLogo} decoding="async" loading="lazy" />
                       ) : null}
                       <span className={styles.labelText}>{l.name}</span>
                     </span>

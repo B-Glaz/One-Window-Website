@@ -10,7 +10,8 @@ type MediaImageProps = ImgHTMLAttributes<HTMLImageElement> & {
 };
 
 /** An <img> that fades in over a soft placeholder once loaded, and shows a label if it fails. */
-export function MediaImage({ alt, fallbackLabel = "Image coming soon", fit, position, style, className, ...props }: MediaImageProps) {
+/** Loads lazily unless told otherwise: pass loading="eager" (and fetchPriority="high") for a hero above the fold. */
+export function MediaImage({ alt, fallbackLabel = "Image coming soon", fit, position, style, className, loading = "lazy", ...props }: MediaImageProps) {
   const [state, setState] = useState<"loading" | "loaded" | "failed">("loading");
 
   if (!props.src || state === "failed") {
@@ -24,6 +25,7 @@ export function MediaImage({ alt, fallbackLabel = "Image coming soon", fit, posi
         if (img?.complete && img.naturalWidth > 0 && state === "loading") setState("loaded");
       }}
       alt={alt}
+      loading={loading}
       decoding="async"
       className={[styles.image, className].filter(Boolean).join(" ")}
       data-loaded={state === "loaded" || undefined}

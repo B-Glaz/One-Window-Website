@@ -284,24 +284,30 @@ export function Navigation({ disableThemeToggle = false, counsellingHref = "/#co
     <header className="site-header">
       <nav className="shell nav-pill" aria-label="Primary navigation" ref={navigation}>
         <Link className="brand" href="/">
+          {/* Four variants (light/dark x desktop/phone); CSS shows one. loading="lazy" means the
+              hidden ones are never downloaded. */}
           <img
             className="brand-logo brand-logo-light logo-desktop"
+            loading="lazy"
             src="/Logos/OW%20web%20desktop%20logos%20(200%20x%2040%20px)/OW%20Blue%20Logo%20desktop.avif"
             alt="One Window"
           />
           <img
             className="brand-logo brand-logo-dark logo-desktop"
+            loading="lazy"
             src="/Logos/OW%20web%20desktop%20logos%20(200%20x%2040%20px)/OW%20White%20Logo%20desktop.avif"
             alt=""
             aria-hidden="true"
           />
           <img
             className="brand-logo brand-logo-light logo-mobile"
+            loading="lazy"
             src="/Logos/OW%20web%20mobile%20logos%20(160%20x%2040%20px)/OW%20Blue%20Logo%20mobile.avif"
             alt="One Window"
           />
           <img
             className="brand-logo brand-logo-dark logo-mobile"
+            loading="lazy"
             src="/Logos/OW%20web%20mobile%20logos%20(160%20x%2040%20px)/OW%20White%20Logo%20mobile.avif"
             alt=""
             aria-hidden="true"

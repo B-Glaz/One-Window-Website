@@ -40,7 +40,7 @@ export default function OurSuccessPage() {
           <p>Our students have reached world-class universities and are building successful careers across the globe.</p>
           <span className={styles.orangeRule} />
         </div>
-        <div className={styles.heroPlaceholder}><MediaImage src="/editorial/supplied/campus-students.jpg" alt="International students collaborating on campus" fit="cover" position="center 35%" /></div>
+        <div className={styles.heroPlaceholder}><MediaImage loading="eager" fetchPriority="high" src="/editorial/supplied/campus-students.jpg" alt="International students collaborating on campus" fit="cover" position="center 35%" /></div>
       </section>
 
       <section className={styles.stats}>

@@ -422,7 +422,7 @@ export function InstitutionalPage({
             </div>
           </div>
           <div className="institution-hero-art">
-            <img src={page.visual} alt="" />
+            <img src={page.visual} alt="" loading="lazy" />
             <span>
               <Sparkles size={15} /> Built around people, pathways, and
               possibility
@@ -555,7 +555,7 @@ export function InstitutionalPage({
             <div className="institution-testimonial-grid">
               {page.testimonials.map(([name, destination, quote, image]) => (
                 <article className="institution-testimonial-card" key={name}>
-                  {image ? <img src={image} alt="" /> : null}
+                  {image ? <img src={image} alt="" loading="lazy" /> : null}
                   <span>“</span>
                   <p>{quote}</p>
                   <strong>{name}</strong>

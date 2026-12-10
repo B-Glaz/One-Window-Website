@@ -289,7 +289,7 @@ export function CountryGuidePage({ guide }: { guide: CountryGuide }) {
             {guide.image ? (
               <div className={g.leadArt} aria-hidden="true">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={guide.image} alt="" />
+                <img src={guide.image} alt="" loading="lazy" />
               </div>
             ) : null}
           </div>

@@ -38,7 +38,7 @@ export function BachelorsView() {
 
       <section className={styles.hero}>
         <div className={styles.heroMedia} aria-hidden="true">
-          <MediaImage src="/editorial/supplied/campus-students.jpg" alt="Students collaborating on campus" fit="cover" position="center 32%" />
+          <MediaImage loading="eager" fetchPriority="high" src="/editorial/supplied/campus-students.jpg" alt="Students collaborating on campus" fit="cover" position="center 32%" />
         </div>
         <div className={`shell ${styles.heroInner}`}>
           <h1>{page.title}</h1>
