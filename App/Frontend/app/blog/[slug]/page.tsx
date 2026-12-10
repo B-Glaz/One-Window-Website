@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { JsonLd, breadcrumbs } from "@/app/lib/structured-data";
 import type { Article, WithContext } from "schema-dts";
 import {
   ArrowDown,
@@ -15,6 +16,7 @@ import { Navigation } from "../../components/navigation";
 import { getAllArticles, getArticle, type BlogArticle } from "../../lib/content/blog";
 import { RichTextView } from "../../components/rich-text";
 import { RelatedArticles, relatedTo } from "./related-articles";
+import { siteUrl } from "../../lib/site";
 
 const sopGuideSlug =
   "how-to-write-an-sop-in-2026-why-generic-and-ai-written-statements-fail-2";
@@ -85,7 +87,7 @@ export async function generateMetadata({
   const article = await getArticle(slug);
   if (!article) return {};
 
-  const url = `https://www.onewindow.co.in/blog/${slug}`;
+  const url = `${siteUrl}/blog/${slug}`;
   return {
     title: `${article.title} | One Window`,
     description: article.intro,
@@ -123,7 +125,7 @@ export default async function BlogArticlePage({
     ? article.sections.filter((section) => section.heading !== article.title)
     : article.sections;
   const minutes = readingTime(article);
-  const articleUrl = `https://www.onewindow.co.in/blog/${slug}`;
+  const articleUrl = `${siteUrl}/blog/${slug}`;
   const structuredData: WithContext<Article> = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -139,10 +141,7 @@ export default async function BlogArticlePage({
     <main className="blog-page">
       <Navigation />
       <article className={`blog-article${isDynamicGuide ? " blog-article--sop blog-article--dynamic" : ""}${isFulbrightGuide ? " blog-article--scholarship" : ""}${article.imageUrl ? " blog-article--has-cover" : ""} blog-article--${variant}`}>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
+        <JsonLd data={[{ ...structuredData, "@context": undefined }, breadcrumbs(["Blog", "/blog"], [article.title, `/blog/${slug}`])]} />
         <div className="shell blog-article-shell">
           <Link className="blog-back-link" href="/blog">
             <ArrowLeft size={16} /> All guides

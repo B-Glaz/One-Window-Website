@@ -37,7 +37,7 @@ export function ReferencePage({
             {items.map(([heading, text], index) => (
               <article className="institution-card" key={heading}>
                 <strong>{String(index + 1).padStart(2, "0")}</strong>
-                <h3>{heading}</h3>
+                <h2>{heading}</h2>
                 <p>{text}</p>
               </article>
             ))}

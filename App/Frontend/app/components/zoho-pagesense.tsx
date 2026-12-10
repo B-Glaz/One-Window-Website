@@ -18,14 +18,11 @@ const liveHosts = new Set(["onewindow.co.in", "www.onewindow.co.in"]);
 export function ZohoPageSense() {
   useEffect(() => {
     const src = process.env.NEXT_PUBLIC_PAGESENSE_SRC;
-    if (!src || !liveHosts.has(location.hostname) || document.getElementById("pagesense-script")) return;
-    const conf = window as Window & { _ps_conf?: { version: string } };
-    conf._ps_conf = { ...conf._ps_conf, version: "1.0" };
-    const script = document.createElement("script");
-    script.id = "pagesense-script";
-    script.async = true;
-    script.src = src;
-    document.head.appendChild(script);
+    if (!src || !liveHosts.has(location.hostname)) return;
+    // A page opened in the background (speculation rules) is not a visit until it is shown.
+    if ((document as Document & { prerendering?: boolean }).prerendering) {
+      document.addEventListener("prerenderingchange", () => loadPageSense(src), { once: true });
+    } else loadPageSense(src);
   }, []);
 
   // Pages where the cookie bar is not shown for now (the visitor can use the page freely).
@@ -37,6 +34,17 @@ export function ZohoPageSense() {
 
   useCookieBarLock(!hideBar);
   return null;
+}
+
+function loadPageSense(src: string) {
+  if (document.getElementById("pagesense-script")) return;
+  const conf = window as Window & { _ps_conf?: { version: string } };
+  conf._ps_conf = { ...conf._ps_conf, version: "1.0" };
+  const script = document.createElement("script");
+  script.id = "pagesense-script";
+  script.async = true;
+  script.src = src;
+  document.head.appendChild(script);
 }
 
 /** Add a page path here to hide the cookie bar on it (and its sub-pages). */

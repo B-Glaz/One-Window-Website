@@ -16,7 +16,15 @@ const pointKey = "ow:aperture";
  * (cross-document view transition, enabled in aperture.css) from the point clicked on the
  * previous page. Back/Forward and typed URLs arrive without it. Static string, no input.
  */
-export const apertureRevealScript = `addEventListener("pagereveal",function(e){var t=e.viewTransition;if(!t)return;var p=sessionStorage.getItem("${pointKey}");sessionStorage.removeItem("${pointKey}");if(!p){t.skipTransition();return}var r=document.documentElement,a=p.split(",");r.style.setProperty("--ax",a[0]+"px");r.style.setProperty("--ay",a[1]+"px");r.classList.add("aperture-nav");t.finished.finally(function(){r.classList.remove("aperture-nav")})})`;
+export const apertureRevealScript = `addEventListener("pagereveal",function(e){var t=e.viewTransition;if(!t)return;t.ready.catch(function(){});t.finished.catch(function(){});t.updateCallbackDone.catch(function(){});var p=sessionStorage.getItem("${pointKey}");sessionStorage.removeItem("${pointKey}");if(!p){t.skipTransition();return}var r=document.documentElement,a=p.split(",");r.style.setProperty("--ax",a[0]+"px");r.style.setProperty("--ay",a[1]+"px");r.classList.add("aperture-nav");t.finished.finally(function(){r.classList.remove("aperture-nav")})})`;
+
+/**
+ * Speculation rules: when a visitor holds the pointer on a link (~200 ms) or presses it, Chrome
+ * and Edge start opening that page in the background, so the click lands instantly. Pages are
+ * static files, so this costs nothing on Cloudflare. Thank-you pages, /api, the CMS and links
+ * with a query string are never prepared. Other browsers ignore it.
+ */
+export const speculationRules = "{\"prerender\": [{\"where\": {\"and\": [{\"href_matches\": \"/*\"}, {\"not\": {\"href_matches\": [\"/api/*\", \"/keystatic*\", \"/*thank-you*\", \"/*\\\\?*\"]}}, {\"not\": {\"selector_matches\": \"[download], [target], [rel~=nofollow]\"}}]}, \"eagerness\": \"moderate\"}]}";
 
 if (typeof window !== "undefined") {
   // Pages are separate documents, so Back/Forward inside one page only ever changes our own

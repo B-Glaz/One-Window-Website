@@ -14,6 +14,15 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
   ]),
   {
+    // Pages are served as static files and navigate as plain documents (see app/lib/page-link.tsx),
+    // and images are pre-optimised at build (scripts/optimize-images.mjs), so these two
+    // next/image and client-router rules don't apply to this site.
+    rules: {
+      "@next/next/no-img-element": "off",
+      "@next/next/no-location-assign-relative-destination": "off",
+    },
+  },
+  {
     files: ["components/ui/**/*.{ts,tsx}", "hooks/use-mobile.ts"],
     rules: {
       // These files are vendored verbatim from shadcn@4.17.0. Keep the

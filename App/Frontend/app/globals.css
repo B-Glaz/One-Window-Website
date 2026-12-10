@@ -2633,7 +2633,7 @@ html[data-theme="dark"] .institution-hero-art {
 html[data-theme="dark"] h1,
 html[data-theme="dark"] h2,
 html[data-theme="dark"] h3,
-html[data-theme="dark"] .institution-card h3,
+html[data-theme="dark"] .institution-card :is(h2, h3),
 html[data-theme="dark"] .institution-initiative-grid h3 {
   color: var(--dark-heading);
 }
@@ -3565,7 +3565,7 @@ html[data-theme="dark"] .careers-page .careers-form-copy h1 { color:#f4f8ff; }
   letter-spacing: .08em;
 }
 
-.institution-card h3 {
+.institution-card :is(h2, h3) {
   margin: 26px 0 8px;
   color: var(--navy);
   font-size: 21px;
@@ -3904,7 +3904,7 @@ html[data-theme="dark"] .careers-page .careers-form-copy h1 { color:#f4f8ff; }
     padding: 22px;
   }
 
-  .institution-card h3 {
+  .institution-card :is(h2, h3) {
     margin-top: 18px;
   }
 
@@ -4908,7 +4908,7 @@ html[data-theme="dark"] .blog-cta {
 html[data-theme="dark"] h1,
 html[data-theme="dark"] h2,
 html[data-theme="dark"] h3,
-html[data-theme="dark"] .institution-card h3,
+html[data-theme="dark"] .institution-card :is(h2, h3),
 html[data-theme="dark"] .institution-initiative-grid h3,
 html[data-theme="dark"] .blog-card h2,
 html[data-theme="dark"] .blog-article h1,

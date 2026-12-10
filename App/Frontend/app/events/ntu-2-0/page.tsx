@@ -5,6 +5,8 @@ import { Navigation } from "../../components/navigation";
 import { ZohoContactForm } from "../../components/zoho-contact-form";
 import { ntuEvent } from "./content";
 import styles from "./ntu-event.module.css";
+import { JsonLd, breadcrumbs } from "../../lib/structured-data";
+import { siteUrl } from "../../lib/site";
 
 export const metadata: Metadata = {
   title: "Coffee Chat with NTU | Hyderabad, 11 December | One Window",
@@ -16,6 +18,24 @@ const NTU_FORM = "https://forms.zohopublic.in/onewindow/form/NTUCoffeeChatHydera
 export default function NtuEventPage() {
   return (
     <main className={styles.page}>
+      <JsonLd
+        data={[
+          breadcrumbs(["Events", "/events"], [ntuEvent.subtitle, "/events/ntu-2-0"]),
+          // One entry per session on the page; times are India time (5–7 pm). Venue is shared on confirmation.
+          ...ntuEvent.sessions.map((session) => ({
+            "@type": "Event",
+            name: `${ntuEvent.subtitle} · ${session.label}`,
+            description: ntuEvent.about,
+            startDate: `${session.value}T17:00:00+05:30`,
+            endDate: `${session.value}T19:00:00+05:30`,
+            eventStatus: "https://schema.org/EventScheduled",
+            eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+            location: { "@type": "Place", name: "Hyderabad", address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressRegion: "Telangana", addressCountry: "IN" } },
+            organizer: { "@type": "Organization", name: "One Window", url: siteUrl },
+            url: `${siteUrl}/events/ntu-2-0`,
+          })),
+        ]}
+      />
       <Navigation counsellingHref="#register" />
 
       {/* Top: the invitation on the left, the registration form on the right. */}

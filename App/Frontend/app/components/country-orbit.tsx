@@ -188,7 +188,10 @@ export function CountryOrbit() {
                 <img
                   src={country.image}
                   loading={index === 0 ? "eager" : "lazy"}
-                  fetchPriority={index === 0 ? "high" : "auto"}
+                  // The centre card is what visitors see first; the side cards wait their turn so they
+                  // don't share a slow phone connection with it.
+                  fetchPriority={index === 0 ? "high" : "low"}
+                  decoding={index === 0 ? "sync" : "async"}
                   alt={country.name === "All countries"
                     ? "Illustrated world atlas with destination pins and travel paths"
                     : `Stylised landmark representing ${country.name}`}

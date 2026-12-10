@@ -5,8 +5,9 @@ import "./globals.css";
 import "./styles/icon-motion.css";
 import "./styles/aperture.css";
 import "./styles/details.css";
-import { ApertureTransitions, apertureRevealScript } from "./components/aperture-transitions";
+import { ApertureTransitions, apertureRevealScript, speculationRules } from "./components/aperture-transitions";
 import { OfflineSupport } from "./components/offline-support";
+import { siteUrl } from "./lib/site";
 import { SiteDetails } from "./components/site-details";
 import { EasterEggs } from "./components/easter-eggs";
 import { SiteSearch } from "./components/site-search";
@@ -24,14 +25,17 @@ import { ZohoPageSense } from "./components/zoho-pagesense";
 import { AnimationBudget } from "./components/animation-budget";
 import { LiquidGlassFilter } from "./components/liquid-glass-filter";
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl), // full addresses for link previews (otherwise localhost)
   title: "One Window | Study Abroad Guidance",
   description:
     "Expert study abroad guidance, destination discovery and personalised counselling from One Window.",
   openGraph: {
     type: "website",
     siteName: "One Window",
-    images: [{ url: "/editorial/supplied/campus-collaboration.avif", alt: "Students working together on a university campus" }],
+    // Link previews (WhatsApp, LinkedIn, Facebook) need JPG/PNG: 1200x630 crop of campus-collaboration.
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Students working together on a university campus" }],
   },
+  manifest: "/manifest.webmanifest",
   icons: {
     icon: "/icon-48.png", // small copies of one-window-orbital-logo.png (477 KB) for tabs and home screens
     shortcut: "/icon-48.png",
@@ -60,6 +64,7 @@ export default function RootLayout({
           }}
         />
         <script dangerouslySetInnerHTML={{ __html: apertureRevealScript }} />
+        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: speculationRules }} />
       </head>
       <body>
         <LiquidGlassFilter />

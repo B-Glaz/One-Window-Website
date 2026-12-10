@@ -74,6 +74,7 @@ export function SectionJumpNav({
     >
       <button
         aria-expanded={expanded}
+        aria-label="Go to section"
         className={styles.trigger}
         onClick={() => (expanded ? scheduleCollapse() : open())}
         type="button"

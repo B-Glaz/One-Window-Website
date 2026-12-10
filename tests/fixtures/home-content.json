@@ -101,39 +101,39 @@
     "universityDestinations": [
         [
             "UCLA",
-            "/university-logos/ucla.png"
+            "/university-logos/ucla.avif"
         ],
         [
             "Carnegie Mellon University",
-            "/university-logos/carnegie-mellon.png"
+            "/university-logos/carnegie-mellon-university.avif"
         ],
         [
             "ESADE Business School",
-            "/university-logos/esade.png"
+            "/university-logos/esade.avif"
         ],
         [
             "HEC Paris",
-            "/university-logos/hec-paris.png"
+            "/university-logos/hec-paris.avif"
         ],
         [
             "SDA Bocconi",
-            "/university-logos/sda-bocconi.png"
+            "/university-logos/sda-bocconi.avif"
         ],
         [
             "Penn",
-            "/university-logos/penn.png"
+            "/university-logos/penn.avif"
         ],
         [
             "Imperial College London",
-            "/university-logos/imperial.png"
+            "/university-logos/imperial.avif"
         ],
         [
             "Indian School of Business",
-            "/university-logos/isb.png"
+            "/university-logos/isb.avif"
         ],
         [
             "University of St. Gallen",
-            "/university-logos/st-gallen.png"
+            "/university-logos/st-gallen.avif"
         ]
     ]
 }

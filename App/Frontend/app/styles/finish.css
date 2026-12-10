@@ -115,3 +115,39 @@ html .home-page .orbit-card {
 }
 /* The centre card has no filter at all, so text and artwork render at full resolution. */
 html .home-page .orbit-card[style*="--phase: 0;"] { filter: none; }
+
+/* 8. Readable small text (WCAG AA 4.5:1), light theme. Same hue as before, only deep enough to
+      read; found by the sitewide Lighthouse audit. Large headings and text on the navy cards
+      already pass and are untouched. Disabled controls keep their faint look on purpose. */
+html:not([data-theme="dark"]) {
+  & [class*="_quoteCard_"] small { color: #5f769f; }
+  & #our-story > p, & [class*="_leadershipIntro_"] p { color: #cc3f0d; }
+  & [class*="_chapterNumber_"] { color: #577297; }
+  & .careers-culture-index { color: #577394; }
+  & .careers-culture-label { color: #1374bb; }
+  & [class*="_eligibilityGrid_"] article > span { color: #e22300; }
+  & [class*="_sourceNote_"] a { color: #0c6dbc; }
+  & .institution-card > strong { color: #0c79c2; }
+  & [class*="_profileCardTop_"] span { color: #697588; }
+  & [class*="_journeyStep_"] p { color: #667286; }
+  & :is([class*="_signals_"] article, [class*="_journey_"] li) > strong, & [class*="_momentumList_"] li > span { color: #c0540b; }
+  & .stories-pagination .stories-page-move:not(:disabled) { color: #2c75cd; }
+}
+/* On the navy band the link needs to be lighter, not darker. */
+[class*="_parentQuestions_"] a[class*="_inlineAction_"] { color: #4597e8; }
+
+/* 9. Readable text in dark mode (WCAG AA 4.5:1), found by a dark-mode audit of every page.
+      The brand blue (#0c71c3) is a light-theme text colour: on navy it falls to about 3:1, so
+      links, tags and small labels use the same lighter blue as the rest of the dark theme. */
+html[data-theme="dark"] {
+  & :is(.nav-cta, .button-primary) { background: #1b74c2; }
+  & :is(
+      [class*="_tag_"], [class*="_more_"], .blog-back-link, .country-counselling-modal-button,
+      .premium-teaser-inner a, [class*="_personToggle_"], [class*="_inlineLink_"],
+      [class*="_destinationCard_"] > span, [class*="_storyCard_"] > small, [class*="_offerCard_"] > strong,
+      [class*="_programmeCard_"] li > small, [class*="_journey_"] li > small, .mba-process strong, .mba-format-table strong,
+      [class*="_difference_"] a, .careers-culture-hero a, [class*="_inlineAction_"]
+    ) { color: #7cb8f2; }
+  & .blog-article-toc > strong, & [class*="_stats_"] article > strong { color: #f4f8ff; }
+  & [class*="_stats_"] article > span, & [class*="_quoteCard_"] small { color: #a9b8cc; }
+}

@@ -188,7 +188,9 @@
   .primaryAction:hover,.secondaryAction:hover { transform:none; } }
 }
 
-:global(html[data-theme="dark"]) .page { --premium-ink:#edf4ff; --premium-muted:#b6c6dc; background:#071b39; }
+:global(html[data-theme="dark"]) .page { --premium-ink:#edf4ff; --premium-muted:#b6c6dc; --premium-blue:#7cb8f2; background:#071b39; }
+/* Small labels on the navy cards: the light-theme grey is too faint here. */
+:global(html[data-theme="dark"]) .profileCardTop span { color:#a9b8cc; }
 :global(html[data-theme="dark"]) .hero { background:linear-gradient(112deg,#071a37 0 52%,#0b2d59 100%); }
 :global(html[data-theme="dark"]) .secondaryAction { border-color:rgba(255,255,255,.2); background:rgba(255,255,255,.1); color:#f4f8ff; }
 :global(html[data-theme="dark"]) .heroPromises { color:#9fb3cf; }

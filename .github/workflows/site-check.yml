@@ -1,0 +1,36 @@
+# Runs the same check as `npm run check` on every pull request and every push to main:
+# type check, lint, build (with image and page-size limits), tests, every link and file,
+# every page in a real browser, and Lighthouse. A red cross means: do not deploy this.
+# Nothing here deploys, and no secrets are used.
+name: Site check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+
+# A newer push replaces a check still running for the same branch (saves Actions minutes).
+concurrency:
+  group: site-check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+        env:
+          CI: "true"

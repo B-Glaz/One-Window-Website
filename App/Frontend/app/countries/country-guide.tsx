@@ -16,6 +16,7 @@ import { ZohoContactForm } from "../components/zoho-contact-form";
 import { allCountryLinks, countryLinks } from "../navigation/config";
 import { CountryUniversities } from "../components/universities/country-universities";
 import { findUniversity, getUniversitiesIn } from "../lib/content/universities";
+import { JsonLd, breadcrumbs, faqPage } from "../lib/structured-data";
 import type { CountryGuide, Fact, GuideItem, GuideSection, Part, RichText } from "../lib/content/countries";
 import landing from "../landingpage/country-landing.module.css";
 import g from "./country-guide.module.css";
@@ -29,6 +30,23 @@ const isNextStep = (s: GuideSection) => /next step/i.test(s.title);
 const isReferences = (s: GuideSection) => /references|resources|sources/i.test(s.title);
 const isNumbered = (parts: Part[]) => parts.length > 1 && parts.every((p) => /^\d+[.)]\s/.test(p.title));
 const stripNumber = (title: string) => title.replace(/^\d+[.)]\s*/, "");
+
+/** Plain text of guide items, for search-result data (FAQ answers). */
+const itemText = (items: GuideItem[]): string =>
+  items
+    .map((it) => {
+      switch (it.kind) {
+        case "text": case "emphasis": return it.content.text;
+        case "list": return it.items.map((r) => r.text).join("; ");
+        case "facts": case "cards": return it.items.map((f) => `${f.label}: ${f.value.text}`).join("; ");
+        case "part": case "group": return `${it.title}. ${itemText(it.items)}`;
+        case "table": return it.rows.map((r) => r.map((c) => c.text).join(", ")).join("; ");
+        default: return "";
+      }
+    })
+    .filter(Boolean)
+    .join(" ")
+    .trim();
 const sentenceCase = (title: string) => (title === title.toUpperCase() ? title.charAt(0) + title.slice(1).toLowerCase() : title);
 
 /** Short labels for the jump bar, like the USA page ("Cost", "Visa", "Careers"). */
@@ -269,6 +287,16 @@ export function CountryGuidePage({ guide }: { guide: CountryGuide }) {
 
   return (
     <main className={`${landing.page} ${g.page} has-ambient`}>
+      <JsonLd
+        data={[
+          breadcrumbs([`Study in ${guide.name}`, `/countries/${guide.slug}`]),
+          faqPage(
+            guide.sections.filter(isFaq).flatMap((s) =>
+              s.items.filter((it): it is Part => it.kind === "part").map((q) => ({ question: stripNumber(q.title), answer: itemText(q.items) })),
+            ),
+          ),
+        ].filter((x): x is NonNullable<typeof x> => x !== null)}
+      />
       <AmbientBackdrop />
       <Navigation counsellingHref={formTarget} />
       <SectionJumpNav activeSection={active} ariaLabel={`${guide.name} study guide sections`} items={nav} />
