@@ -45,7 +45,7 @@ if (!dbReady) step("Lead API tests", null, "the D1 database is not set up, so fo
 
 // Every page, and every same-site link, image, script and style it references.
 const pages = [];
-const walk = async (dir) => { for (const e of await readdir(dir, { withFileTypes: true })) { const f = path.join(dir, e.name); if (e.isDirectory()) { if (e.name !== "_next") await walk(f); } else if (e.name.endsWith(".html") && e.name !== "404.html") pages.push(f); } };
+const walk = async (dir) => { for (const e of await readdir(dir, { withFileTypes: true })) { const f = path.join(dir, e.name); if (e.isDirectory()) { if (e.name !== "_next") await walk(f); } else if (e.name.endsWith(".html") && !["404.html", "offline.html"].includes(e.name)) pages.push(f); } };
 await walk(client);
 const refs = new Map();
 for (const file of pages) {
