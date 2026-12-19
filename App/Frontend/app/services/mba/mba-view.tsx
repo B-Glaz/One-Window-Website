@@ -5,6 +5,7 @@ import { MediaImage } from "../../components/media-image";
 import { Navigation } from "../../components/navigation";
 import { CountryCounselling } from "../../countries/country-counselling";
 import styles from "../bachelors/bachelors.module.css";
+import "./mba.css"; // rules only this component uses, split out of globals.css
 
 const support = [
   ["Identify what an MBA needs to deliver", "We review your career progression, the decisions you’ve owned and the roles you’re aiming for. Together we identify which gaps an MBA could help you close and which schools offer the learning or recruiting access you need."],

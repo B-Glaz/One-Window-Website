@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { withReferrer, zohoHeight } from "@/app/lib/zoho-form";
 import styles from "./zoho-contact-form.module.css";
 
 const formUrl =
@@ -25,35 +26,18 @@ export function ZohoContactForm({ country = "", loading = "lazy", formUrl: src =
   const title = label ?? (country ? `One Window ${country} counselling form` : "One Window Contact form");
 
   useEffect(() => {
-    let referrer = window.location.href;
-
-    if (referrer.length > 1800) {
-      const queryIndex = referrer.indexOf("?");
-      if (queryIndex > -1) referrer = referrer.slice(0, queryIndex);
-      referrer = referrer.slice(0, 1800);
-    }
-
-    const iframeUrl = new URL(src);
-    iframeUrl.searchParams.set("referrername", referrer);
-    // Ask Zoho to report the form's height (its official embed does this), so the frame can fit it.
-    iframeUrl.searchParams.set("zf_rszfm", "1");
-
-    if (iframeRef.current && iframeRef.current.src !== iframeUrl.toString()) {
-      iframeRef.current.src = iframeUrl.toString();
+    const address = withReferrer(src);
+    if (iframeRef.current && iframeRef.current.src !== address) {
+      iframeRef.current.src = address;
     }
   }, [src]);
 
   // Grow the frame to the form's real height, so the page scrolls instead of a small box inside it.
-  // Zoho's own embed code does the same: the form posts "<formperma>|<height>" to the page.
+  // Zoho's own embed code does the same.
   useEffect(() => {
-    const perma = src.split("/formperma/")[1]?.split(/[/?#]/)[0];
-    if (!perma) return;
     const onMessage = (event: MessageEvent) => {
-      if (!/^https:\/\/forms\.zohopublic\.[a-z.]+$/.test(event.origin) || typeof event.data !== "string") return;
-      const [from, value] = event.data.split("|");
-      const next = Number.parseInt(value, 10);
-      if (from !== perma || !Number.isFinite(next) || next < 200 || next > 4000) return;
-      setFitHeight(next + 15);
+      const next = zohoHeight(event, src);
+      if (next) setFitHeight(next);
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);

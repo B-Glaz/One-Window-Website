@@ -539,3 +539,21 @@
 - Test fixtures updated for image paths only. Lint: no-img-element and location-assign rules off (architecture). `docs/OPERATIONS.md`: deploy check, uptime monitor setup, dated blog titles for content review.
 - Final pass (same day, uncommitted): fixed country-page consultation band (ambient.css stripped its navy → white text on white; pre-existing); `images.unoptimized` (no /_next/image on Cloudflare, /premium photos were 404); prerender fetches as a bot UA so title/description/share tags are in `<head>` (vinext streamed them into body for blog posts); 14 small-text contrast fixes (finish.css §8); section-jump trigger aria-label; reference-page card headings h3→h2. `npm run check`: all pass (lead API NOT RUN, no D1). Full Lighthouse a11y/SEO audit of 109 pages: only remaining flags are the intentionally noindex pages.
 - Follow-up round (2026-12-10, uncommitted): homepage side orbit cards fetchPriority low (slow-phone LCP 6.8→5.4 s, score 69→72); remaining speed limit is the 244 KB sitewide stylesheet (~85% unused per page) — splitting it by route is the next perf job. Dark-mode axe audit of all 109 pages (desktop + phone): fixed brand-blue text on navy, button blue, invisible stats on /about/oursuccess and blog TOC heading (finish.css §9, premium.module.css dark vars); re-audit clean. Added `.github/workflows/site-check.yml` (npm run check, CI=true disables Chrome sandbox). `lead-form.tsx` and ntu `registration-form.tsx` (the only /api/v1/leads callers) are imported nowhere — all live forms are Zoho.
+
+## 2026-12-10 — Student 360 document libraries
+
+- Replaced the `/your-path` Study Abroad and Profile Building pathway content panels with document libraries sourced from `docs/your-path/Study Abroad` and `docs/your-path/Profile building`.
+- Added public PDF copies under `App/Frontend/public/your-path/study-abroad` and `App/Frontend/public/your-path/profile-building`. Each card opens the PDF in a new tab and includes a one-click download link.
+- Finishing pass (2026-12-19): guide cards show the whole cover with title, the cover's own line, page count and size; the card opens the PDF, Download really saves it under a readable name. Public files renamed `bachelors-degree-handbook`, `masters-degree-handbook`, `overseas-education-handbook` (PDF titles corrected, pages unchanged); covers are WebP. Orange is `#c2530f` so white text passes contrast. Header logo link now has a name in dark mode. The old route and ring layouts were removed (last in commit 44e3a48).
+- Scholarships remains an intentionally empty state until approved content is supplied. Typecheck passes; focused ESLint reports only unused legacy pathway helpers that are no longer rendered.
+
+## 2026-12-19: Form pop-up (Expert Appointment and Resources)
+
+- `components/lead-gate.tsx` (in the root layout) opens the Zoho form when someone clicks any internal PDF or `download` link; it can be closed. A 30-second timed version was tried and removed at the user's request.
+- "Sent" is known from Zoho moving its frame to the thank-you page (second frame load). In Zoho, keep the form's thank-you page opening in the SAME window. Remembered in this browser as `ow-lead-done` (localStorage).
+- If the form cannot load within 15 seconds the guide is offered anyway. PDFs are still public files: the pop-up is a prompt, not protection.
+- `styles/header-actions.css` tightens the desktop menu between 1101 and 1279 px, where it used to slide under the search button.
+
+## 2026-12-10 — Active workspace path
+
+- The active website workspace is now `C:\Digital Manager\CODE\OW web OG\site`. Future implementation and verification work should use this repository rather than the previous `OW Website\Main site\site` checkout.

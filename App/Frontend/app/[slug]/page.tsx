@@ -4,6 +4,7 @@ import { destinationPages, getDestination } from "../countries-content/destinati
 import { Footer } from "../components/footer";
 import { ZohoContactForm } from "../components/zoho-contact-form";
 import { Navigation } from "../components/navigation";
+import "./landing.css"; // rules only this component uses, split out of globals.css
 export function generateStaticParams() {
   return destinationPages.map(({ slug }) => ({
     slug,

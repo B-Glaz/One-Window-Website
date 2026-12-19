@@ -1,0 +1,126 @@
+/* lead-form: rules moved out of globals.css so only pages that render this component load them.
+   Imported by components/lead-form.tsx. Keep these in their original order. */
+.lead-form {
+  display: grid;
+  gap: 15px;
+  padding: clamp(24px, 4vw, 38px);
+  border: 1px solid rgba(20, 51, 105, .09);
+  border-radius: var(--radius-frame);
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+.lead-form h3 {
+  margin: 0;
+  font-size: 27px;
+}
+
+.lead-form p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.lead-form label {
+  display: grid;
+  gap: 7px;
+  color: #26354d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lead-form input,
+.lead-form textarea {
+  width: 100%;
+  border: 1px solid #d8e2ef;
+  border-radius: var(--radius-control);
+  outline: 0;
+  background: #f8fafc;
+  color: var(--ink);
+  padding: 12px 14px;
+  font-weight: 500;
+  resize: vertical;
+}
+
+.lead-form input:focus,
+.lead-form textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(12, 113, 195, .1);
+}
+
+.lead-form [aria-invalid="true"] {
+  border-color: #b42318;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-submit {
+  width: 100%;
+}
+
+.form-note {
+  text-align: center;
+  font-size: 12px;
+}
+
+@media (max-width:620px) {
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lead-form label.form-check {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.form-check input {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: var(--blue);
+}
+
+.form-check span {
+  display: inline;
+}
+
+html[data-theme="dark"] .lead-form {
+  border-color: rgba(133, 204, 255, .2);
+  background: rgba(21, 76, 132, .38);
+  box-shadow: 0 20px 60px -30px rgba(0, 0, 0, .7), inset 0 1px rgba(255, 255, 255, .08);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+html[data-theme="dark"] .lead-form input,
+html[data-theme="dark"] .lead-form textarea {
+  border-color: rgba(133, 204, 255, .25);
+  background: rgba(5, 31, 68, .52);
+  color: var(--dark-bright);
+}
+
+html[data-theme="dark"] .lead-form {
+  border-color: rgba(133, 204, 255, .2);
+  background: rgba(21, 76, 132, .38);
+  color: #edf6ff;
+  box-shadow: 0 24px 60px -34px rgba(0, 0, 0, .75), inset 0 1px rgba(255, 255, 255, .08);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+html[data-theme="dark"] .lead-form input,
+html[data-theme="dark"] .lead-form textarea {
+  border-color: rgba(133, 204, 255, .25);
+  background: rgba(5, 31, 68, .52);
+  color: #f4fbff;
+}

@@ -1,0 +1,173 @@
+/* development-page: rules moved out of globals.css so only pages that render this component load them.
+   Imported by components/development-page.tsx. Keep these in their original order. */
+.development-hero {
+  position: relative;
+  min-height: 72vh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 9rem 1.25rem 7rem;
+  isolation: isolate;
+}
+
+/* Utility-page visual system: keep this block explicit for production CSS extraction. */
+.development-hero:before {
+  content: "";
+  position: absolute;
+  inset: 10% 18%;
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 50%; corner-shape: round;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+.development-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+}
+
+.development-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 1.5rem;
+  border: 1px solid rgba(20, 51, 105, .15);
+  border-radius: var(--radius-panel);
+  color: #0c71c3;
+  background: rgba(255, 255, 255, .62);
+  box-shadow: var(--shadow-lg);
+}
+
+.development-hero .eyebrow {
+  margin-bottom: 1rem;
+  color: #0c71c3;
+}
+
+.development-hero h1 {
+  margin: 0 auto;
+  max-width: 720px;
+  color: #143369;
+  font-size: clamp(3rem, 7vw, 6.6rem);
+  line-height: .94;
+  letter-spacing: -.065em;
+}
+
+.development-description {
+  max-width: 590px;
+  margin: 1.8rem auto 0;
+  color: #526684;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.development-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+  margin-top: 2.4rem;
+}
+
+.development-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: #143369;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine){
+  .development-text-link:hover {
+  color: #0c71c3;
+}
+}
+
+.development-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  margin-top: 4rem;
+  padding: .75rem 1rem;
+  border: 1px solid rgba(20, 51, 105, .1);
+  border-radius: 999px; corner-shape: round;
+  color: #6d7f99;
+  background: rgba(255, 255, 255, .52);
+  font-size: .82rem;
+}
+
+.development-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%; corner-shape: round;
+  background: #6bd4f2;
+  box-shadow: 0 0 0 5px rgba(107, 212, 242, .17);
+}
+
+.development-orb {
+  position: absolute;
+  z-index: -1;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 50%; corner-shape: round;
+  filter: blur(8px);
+  opacity: .5;
+  animation: development-float 9s ease-in-out infinite;
+}
+
+.development-orb-one {
+  top: -10rem;
+  right: -8rem;
+  background: #cfe1ff;
+}
+
+.development-orb-two {
+  bottom: -14rem;
+  left: -10rem;
+  background: #ffdcd4;
+  animation-delay: -3s;
+}
+
+@media (max-width: 640px) {
+  .development-hero {
+    min-height: 78vh;
+    padding-top: 8rem;
+  }
+
+  .development-status {
+    margin-top: 3rem;
+    font-size: .74rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .development-orb {
+    animation: none;
+  }
+}
+
+html[data-theme="dark"] .development-icon,
+html[data-theme="dark"] .development-status {
+  border-color: rgba(133, 204, 255, .2);
+  background: rgba(21, 76, 132, .38);
+  color: #edf6ff;
+  box-shadow: 0 24px 60px -34px rgba(0, 0, 0, .75), inset 0 1px rgba(255, 255, 255, .08);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+@media (max-width: 620px) {
+  .development-text-link { display: inline-flex; min-height: 44px; align-items: center; }
+}
+
+/* Shared interaction polish for links, controls, and keyboard navigation. */
+html[data-theme="dark"] .development-hero {
+  background: radial-gradient(circle at 75% 20%, rgba(92, 153, 227, .22), transparent 34%), linear-gradient(145deg, #081d3d, #0b315f 78%, #0b3b5a);
+}
+
+html[data-theme="dark"] .development-description { color: #c8d9f3; }
+html[data-theme="dark"] .development-text-link { color: #a9dcff; }

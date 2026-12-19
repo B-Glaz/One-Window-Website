@@ -1,0 +1,120 @@
+/* country-counselling: rules moved out of globals.css so only pages that render this component load them.
+   Imported by countries/country-counselling.tsx. Keep these in their original order. */
+.country-counselling-copy {
+  align-self: center;
+}
+
+.country-counselling-copy h2 {
+  margin-bottom: 13px;
+  font-size: clamp(28px, 3.5vw, 45px);
+}
+
+.country-counselling-copy>p:not(.eyebrow) {
+  max-width: 360px;
+  color: var(--muted);
+}
+
+.country-counselling-form {
+  min-height: 510px;
+  overflow: hidden;
+  border: 1px solid rgba(20, 51, 105, .1);
+  border-radius: var(--radius-panel);
+  background: #fff;
+}
+
+.country-counselling-form .lead-form {
+  min-height: 100%;
+  padding: clamp(20px, 3vw, 30px);
+  border: 0;
+  border-radius: var(--radius-panel);
+  box-shadow: none;
+}
+
+.country-counselling-modal-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.country-form-modal {
+  position: fixed;
+  z-index: 70;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.country-form-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(4, 19, 45, .72);
+  backdrop-filter: blur(8px);
+}
+
+.country-form-modal-card {
+  position: relative;
+  z-index: 1;
+  width: min(720px, 100%);
+  max-height: min(780px, calc(100svh - 40px));
+  overflow: hidden;
+  border: 1px solid rgba(133, 204, 255, .3);
+  border-radius: var(--radius-frame);
+  background: #fff;
+  box-shadow: var(--shadow-lg);
+}
+
+.country-form-modal-close {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(20, 51, 105, .1);
+  border-radius: 50%; corner-shape: round;
+  background: rgba(255, 255, 255, .82);
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.country-form-modal-card .lead-form {
+  max-height: min(780px, calc(100svh - 40px));
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--radius-frame);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .country-counselling-copy h2,
+html[data-theme="dark"] .country-counselling-copy .eyebrow {
+  color: #f0f8ff;
+}
+
+html[data-theme="dark"] .country-counselling-copy>p:not(.eyebrow) {
+  color: #b9d0e7;
+}
+
+html[data-theme="dark"] .country-counselling-form {
+  border-color: rgba(133, 204, 255, .24);
+}
+
+@media (max-width: 800px) {
+  .country-counselling-copy>p:not(.eyebrow) {
+    max-width: none;
+  }
+
+  .country-counselling-form {
+    min-height: 500px;
+  }
+}

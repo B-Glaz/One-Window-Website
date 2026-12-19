@@ -1,0 +1,15 @@
+/* reference-pages: rules moved out of globals.css so only pages that render this component load them.
+   Imported by reference-pages.tsx. Keep these in their original order. */
+.final-cta-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 22px;
+  align-items: center;
+  padding: 30px 0;
+}
+
+@media (max-width:620px) {
+  .final-cta-inner {
+    grid-template-columns: 1fr;
+  }
+}

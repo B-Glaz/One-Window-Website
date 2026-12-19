@@ -17,6 +17,7 @@ import { getAllArticles, getArticle, type BlogArticle } from "../../lib/content/
 import { RichTextView } from "../../components/rich-text";
 import { RelatedArticles, relatedTo } from "./related-articles";
 import { siteUrl } from "../../lib/site";
+import "./blog-article.css"; // rules only this component uses, split out of globals.css
 
 const sopGuideSlug =
   "how-to-write-an-sop-in-2026-why-generic-and-ai-written-statements-fail-2";

@@ -1,0 +1,49 @@
+/* mba: rules moved out of globals.css so only pages that render this component load them.
+   Imported by services/mba/mba-view.tsx. Keep these in their original order. */
+/* MBA service page: shared system, more decisive executive rhythm. */
+.mba-service-page .hero { background:#f5f7fb; }
+.mba-service-page .heroMedia { inset:clamp(1rem,3vw,3rem) clamp(1rem,4vw,5rem) auto auto; width:min(48%,680px); height:clamp(430px,58vw,680px); border-radius:var(--radius-frame) var(--radius-frame) 120px var(--radius-frame); overflow:hidden; box-shadow:var(--shadow-lg); }
+.mba-service-page .heroInner { position:relative; z-index:1; min-height:clamp(520px,68vw,760px); display:flex; flex-direction:column; justify-content:center; max-width:1240px; padding-right:44%; }
+.mba-service-page .heroInner h1 { max-width:650px; font-size:clamp(2.5rem,5.2vw,4.2rem); line-height:1.02; letter-spacing:-.035em; }
+.mba-service-page .heroInner .lede { max-width:600px; font-size:17px; line-height:1.65; }
+.mba-eyebrow { margin:0 0 1rem; color:#c5dcff; font-size:13px; font-weight:700; letter-spacing:.08em; }
+.mba-service-page .signals { background:#12366e; color:#fff; }
+.mba-service-page .signalGrid article { border-color:rgba(255,255,255,.2); }
+.mba-service-page .signalGrid strong { color:#ffb37d; }
+.mba-service-page .signalGrid h2 { color:#fff; }
+.mba-service-page .signalGrid p { color:#d5e3f7; }
+.mba-process { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; margin:0; padding:0; list-style:none; overflow:hidden; border-radius:var(--radius-panel); background:#d7e2ef; }
+.mba-process li { min-height:220px; padding:2rem; background:#fff; }
+.mba-process strong { color:#0d73c7; font-size:18px; }
+.mba-process h3 { margin:2rem 0 .7rem; color:#12366e; font-size:21px; }
+.mba-process p { margin:0; color:#60718a; line-height:1.6; }
+.mba-format-table { border-top:1px solid #d7e2ef; }
+.mba-format-table article { display:grid; grid-template-columns:1fr 1fr 1fr; gap:2rem; align-items:start; padding:2rem 0; border-bottom:1px solid #d7e2ef; }
+.mba-format-table h3 { margin:0; color:#12366e; font-size:24px; }
+.mba-format-table strong { color:#0d73c7; font-size:13px; }
+.mba-format-table p { margin:.55rem 0 0; color:#60718a; line-height:1.6; }
+.mba-alumni-note { max-width:760px; padding:2rem; border-left:3px solid #ff8a4d; background:#fff; box-shadow:var(--shadow-md); }
+.mba-alumni-note strong { color:#12366e; font-size:21px; }
+.mba-alumni-note p { margin:.8rem 0 0; color:#60718a; line-height:1.65; }
+html[data-theme="dark"] .mba-service-page .hero { background:#071d3f; }
+html[data-theme="dark"] .mba-process li,html[data-theme="dark"] .mba-alumni-note { background:#103b70; }
+html[data-theme="dark"] .mba-process,html[data-theme="dark"] .mba-format-table,html[data-theme="dark"] .mba-format-table article { border-color:rgba(157,211,255,.2); }
+html[data-theme="dark"] .mba-process h3,html[data-theme="dark"] .mba-format-table h3,html[data-theme="dark"] .mba-alumni-note strong { color:#fff; }
+html[data-theme="dark"] .mba-process p,html[data-theme="dark"] .mba-format-table p,html[data-theme="dark"] .mba-alumni-note p { color:#bed0e9; }
+
+@media (max-width:900px) {
+  .mba-service-page .heroMedia { position:relative; inset:auto; width:calc(100% - 2rem); height:380px; margin:1rem; border-radius:var(--radius-panel) var(--radius-panel) 80px var(--radius-panel); } .mba-service-page .heroInner { min-height:0; padding:3rem 1.25rem 4rem; } .mba-process { grid-template-columns:1fr; } .mba-format-table article { grid-template-columns:1fr; gap:1rem; } }
+.mba-service-page .heroMedia { inset:0; width:auto; height:auto; margin:0; border-radius:0; box-shadow:none; }
+.mba-service-page .heroInner { min-height:min(88vh,780px); padding:140px 0 72px; max-width:860px; margin-right:auto; }
+.mba-service-page .heroInner h1 { max-width:16ch; color:#fff; font-size:clamp(44px,7vw,82px); line-height:.96; letter-spacing:-.04em; }
+.mba-service-page .heroInner .lede { max-width:52ch; color:#dce9ff; font-size:clamp(17px,1.6vw,20px); line-height:1.55; }
+.mba-service-page .signals { background:transparent; color:inherit; }
+.mba-service-page .signalGrid article { border-color:#dce5f3; background:#fff; color:#143369; }
+.mba-service-page .signalGrid h2 { color:#143369; }
+.mba-service-page .signalGrid p { color:#60718a; }
+.mba-service-page .signalGrid strong { color:#f48438; }
+.mba-service-page .hero::after { background:linear-gradient(180deg,rgba(8,28,64,.18),rgba(38,37,88,.55) 48%,rgba(8,28,64,.92)); }
+.mba-service-page .journey li strong { color:#f48438; }
+
+@media (max-width:900px) {
+  .mba-service-page .heroMedia { position:absolute; inset:0; width:auto; height:auto; margin:0; border-radius:0; } .mba-service-page .heroInner { min-height:0; padding:140px 1.25rem 72px; } }

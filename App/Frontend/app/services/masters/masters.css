@@ -1,0 +1,43 @@
+/* masters: rules moved out of globals.css so only pages that render this component load them.
+   Imported by services/masters/masters-view.tsx. Keep these in their original order. */
+/* Master's service page: career-led visual variant of the Bachelor's system. */
+.masters-service-page .hero { background:#f4f7fb; padding-bottom:clamp(4rem,8vw,7rem); }
+.masters-service-page .heroMedia { inset:clamp(1rem,3vw,3rem) clamp(1rem,4vw,5rem) auto auto; width:min(48%,680px); height:clamp(430px,58vw,680px); border-radius:var(--radius-frame) var(--radius-frame) 120px var(--radius-frame); overflow:hidden; box-shadow:var(--shadow-lg); }
+.masters-service-page .heroInner { position:relative; z-index:1; min-height:clamp(520px,68vw,760px); display:flex; flex-direction:column; justify-content:center; max-width:1240px; padding-right:44%; }
+.masters-service-page .heroInner h1 { max-width:650px; font-size:clamp(2.5rem,5.2vw,4.2rem); line-height:1.02; letter-spacing:-.035em; }
+.masters-service-page .heroInner .lede { max-width:600px; font-size:17px; line-height:1.65; }
+.masters-service-page .signals { background:#12366e; color:#fff; }
+.masters-service-page .signalGrid { gap:0; }
+.masters-service-page .signalGrid article { border-color:rgba(255,255,255,.2); }
+.masters-service-page .signalGrid strong { color:#ffb37d; }
+.masters-service-page .signalGrid h2 { color:#fff; }
+.masters-service-page .signalGrid p { color:#d5e3f7; }
+.masters-service-page .section:nth-of-type(odd) { background:#f7f9fc; }
+.masters-service-page .offerCard,.masters-service-page .programmeCard,.masters-service-page .storyCard { border-radius:var(--radius-panel); box-shadow:var(--shadow-md); }
+.masters-service-page .offerCard h3,.masters-service-page .programmeCard h3 { letter-spacing:-.025em; }
+.masters-service-page .journeySection { background:#fff; }
+.masters-service-page .journey li { border-color:#d9e4f1; }
+.masters-service-page .journey li strong { color:#147ac4; }
+.masters-service-page .ctaBand { background:linear-gradient(120deg,#12366e,#1b5792); }
+html[data-theme="dark"] .masters-service-page .hero { background:#071d3f; }
+html[data-theme="dark"] .masters-service-page .heroMedia { box-shadow:var(--shadow-lg); }
+html[data-theme="dark"] .masters-service-page .section:nth-of-type(odd),html[data-theme="dark"] .masters-service-page .journeySection { background:#0b2348; }
+.masters-service-page .heroMedia { inset:0; width:auto; height:auto; margin:0; border-radius:0; box-shadow:none; }
+.masters-service-page .heroInner { min-height:min(88vh,780px); padding:140px 0 72px; max-width:860px; margin-right:auto; }
+.masters-service-page .heroInner h1 { max-width:16ch; color:#fff; font-size:clamp(44px,7vw,82px); line-height:.96; letter-spacing:-.04em; }
+.masters-service-page .heroInner .lede { max-width:52ch; color:#dce9ff; font-size:clamp(17px,1.6vw,20px); line-height:1.55; }
+.masters-service-page .signals { background:transparent; color:inherit; }
+.masters-service-page .signalGrid article { border-color:#dce5f3; background:#fff; color:#143369; }
+.masters-service-page .signalGrid h2 { color:#143369; }
+.masters-service-page .signalGrid p { color:#60718a; }
+.masters-service-page .signalGrid strong { color:#147ac4; }
+.masters-service-page .hero::after { background:linear-gradient(180deg,rgba(8,28,64,.14),rgba(11,55,102,.58) 48%,rgba(8,28,64,.92)); }
+.masters-service-page .journey li strong { color:#147ac4; }
+
+@media (max-width:900px) {
+  .masters-service-page .heroMedia { position:absolute; inset:0; width:auto; height:auto; margin:0; border-radius:0; } .masters-service-page .heroInner { min-height:0; padding:140px 1.25rem 72px; } }
+
+@media (max-width:900px) {
+  .masters-service-page .heroMedia { position:relative; inset:auto; width:calc(100% - 2rem); height:380px; margin:1rem; border-radius:var(--radius-panel) var(--radius-panel) 80px var(--radius-panel); }
+  .masters-service-page .heroInner { min-height:0; padding:3rem 1.25rem 4rem; }
+}

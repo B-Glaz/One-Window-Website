@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Navigation } from "../components/navigation";
 import { popStateEvent } from "../lib/use-url-state";
+import "./student-stories.css"; // rules only this component uses, split out of globals.css
 
 // ─── Types and Configuration ───
 

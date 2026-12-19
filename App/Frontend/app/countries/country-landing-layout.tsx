@@ -6,6 +6,7 @@ import { Navigation } from "../components/navigation";
 import { Footer } from "../components/footer";
 import { SectionJumpNav } from "../components/section-jump-nav";
 import { CountryCounselling } from "./country-counselling";
+import "./country-landing-layout.css"; // rules only this component uses, split out of globals.css
 
 // Source copy was imported without spaces after some punctuation ("culture:Diverse", "life.This").
 function tidyCopy(text: string) {

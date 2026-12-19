@@ -147,3 +147,12 @@
   html body .nav-mobile-menu .nav-mobile-theme .theme-toggle:not(#_)::before,
   html body .nav-mobile-menu .nav-mobile-theme .theme-toggle:not(#_)::after { display: none !important; }
 }
+
+/* Small laptops: the full menu only just fits, so it tightens up instead of sliding under
+   the search button. Below 1101px the menu button takes over. */
+@media (min-width: 1101px) and (max-width: 1279px) {
+  .site-header .nav-links { gap: clamp(7px, calc(7px + (100vw - 1101px) * .084), 22px) !important; padding-right: 22px; }
+  .site-header .nav-links :is(a, button) { font-size: 14px; }
+  .site-header .nav-actions { gap: 8px; }
+  .site-header .nav-actions .nav-cta { padding: 0 15px !important; }
+}

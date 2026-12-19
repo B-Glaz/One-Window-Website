@@ -13,6 +13,7 @@ import { getAllArticles } from "./lib/content/blog";
 import { getHomeContent } from "./lib/content/home";
 import { UniversityScroller } from "./components/universities/university-scroller";
 import { UniversityMap } from "./components/universities/university-map";
+import "./home.css"; // rules only this component uses, split out of globals.css
 export default async function Home() {
   const articles = (await getAllArticles()).slice(0, 3);
   const { proof, team, steps } = getHomeContent();

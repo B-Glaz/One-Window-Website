@@ -1,0 +1,310 @@
+/* landing: rules moved out of globals.css so only pages that render this component load them.
+   Imported by [slug]/page.tsx. Keep these in their original order. */
+.landing-hero {
+  overflow: hidden;
+  padding-top: clamp(150px, 16vw, 200px);
+  background: linear-gradient(160deg, #fff 8%, #f1f7ff 72%, #edf9fb);
+}
+
+.landing-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.03fr) minmax(360px, .82fr);
+  align-items: center;
+  gap: clamp(52px, 8vw, 108px);
+}
+
+.orb {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%; corner-shape: round;
+  filter: blur(90px);
+  opacity: .42;
+  pointer-events: none;
+}
+
+.orb-one {
+  top: 45px;
+  right: -160px;
+  background: #6bd4f2;
+}
+
+.three-up article,
+.strategy-offer {
+  position: relative;
+  overflow: hidden;
+}
+
+.three-up article:before,
+.strategy-offer:before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -45%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(46, 163, 242, .2), transparent 58%);
+  filter: blur(30px);
+  transform: scale(.72);
+  transition: opacity 1.2s cubic-bezier(.25, .1, .25, 1) .08s, transform 240ms cubic-bezier(.25, .1, .25, 1) .08s;
+}
+
+@media (hover: hover) and (pointer: fine){
+  .three-up article:hover:before,
+.strategy-offer:hover:before {
+  opacity: .28;
+  transform: scale(1);
+}
+}
+
+.three-up article>*,
+.strategy-offer>* {
+  position: relative;
+  z-index: 1;
+}
+
+.benefit-list {
+  padding: 0;
+  list-style: none;
+}
+
+.landing-hero {
+  min-height: 780px;
+}
+
+.landing-grid {
+  grid-template-columns: 1fr minmax(390px, .78fr);
+}
+
+.landing-copy h1 {
+  font-size: clamp(50px, 7vw, 88px);
+}
+
+.benefit-list {
+  display: grid;
+  gap: 14px;
+  margin: 28px 0;
+}
+
+.benefit-list li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #33435b;
+}
+
+.benefit-list svg {
+  flex: none;
+  color: var(--blue);
+}
+
+.form-wrap {
+  border-radius: var(--radius-frame);
+  padding: 14px;
+}
+
+.three-up {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.three-up article {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+}
+
+.three-up svg {
+  color: var(--blue);
+  margin-bottom: 30px;
+}
+
+.three-up p {
+  color: var(--muted);
+}
+
+.content-status {
+  margin-top: 28px;
+  padding: 18px 22px;
+  border-left: 4px solid var(--orange);
+  border-radius: var(--radius-control);
+  background: #fff8f2;
+  font-size: 14px !important;
+}
+
+.final-form-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+@media (max-width:1100px) {
+  .landing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width:1100px) {
+  .landing-hero {
+    min-height: 0;
+  }
+
+  .form-wrap {
+    padding: 8px;
+  }
+}
+
+@media (max-width:620px) {
+  .landing-hero {
+    padding-top: 125px;
+  }
+}
+
+@media (max-width:620px) {
+  .three-up {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width:620px) {
+  .final-form-grid {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.strategy-offer {
+  background: #f7fbff;
+}
+
+.strategy-offer-grid {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.strategy-offer-grid>div:first-child h2 {
+  max-width: 420px;
+  margin: 8px 0 12px;
+}
+
+.strategy-offer-grid>div:first-child>p:last-child {
+  max-width: 420px;
+  color: var(--muted);
+}
+
+.strategy-deliverables {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.strategy-deliverables article {
+  padding: 20px;
+  border: 1px solid #e0ebf8;
+  border-radius: var(--radius-panel);
+  background: rgba(255, 255, 255, .8);
+}
+
+.strategy-deliverables strong {
+  color: var(--blue);
+  font-size: 12px;
+}
+
+.strategy-deliverables h3 {
+  margin: 10px 0 6px;
+  color: var(--navy);
+  font-size: 18px;
+}
+
+.strategy-deliverables p {
+  margin: 0;
+  color: #607795;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.strategy-offer-grid>.button {
+  grid-column: 2;
+  justify-self: start;
+  margin-top: 4px;
+}
+
+@media (max-width:620px) {
+  .strategy-offer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .strategy-deliverables {
+    grid-template-columns: 1fr;
+  }
+
+  .strategy-offer-grid>.button {
+    grid-column: auto;
+  }
+}
+
+html[data-theme="dark"] .landing-hero {
+  background: radial-gradient(circle at 78% 22%, rgba(46, 163, 242, .2), transparent 30%), linear-gradient(145deg, #081d3d, #0b315f 78%, #0b3b5a);
+}
+
+html[data-theme="dark"] .strategy-offer {
+  background: #09254b;
+}
+
+html[data-theme="dark"] .three-up article {
+  border-color: rgba(133, 204, 255, .2);
+  background: rgba(21, 76, 132, .38);
+  box-shadow: 0 20px 60px -30px rgba(0, 0, 0, .7), inset 0 1px rgba(255, 255, 255, .08);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+html[data-theme="dark"] .strategy-offer {
+  background: linear-gradient(180deg, #09234a, var(--dark-canvas));
+}
+
+html[data-theme="dark"] .three-up article {
+  border-color: var(--dark-border);
+  background: linear-gradient(145deg, rgba(16, 51, 97, .78), rgba(8, 34, 70, .84));
+  box-shadow: 0 22px 55px -32px rgba(0, 0, 0, .85), inset 0 1px rgba(255, 255, 255, .07);
+}
+
+html[data-theme="dark"] .landing-hero {
+  background: radial-gradient(circle at 78% 18%, rgba(46, 163, 242, .22), transparent 30%), linear-gradient(145deg, #081d3d, #0b315f 78%, #0b3b5a);
+}
+
+html[data-theme="dark"] .strategy-offer {
+  background: #09254b;
+}
+
+html[data-theme="dark"] .three-up article {
+  border-color: rgba(133, 204, 255, .2);
+  background: rgba(21, 76, 132, .38);
+  color: #edf6ff;
+  box-shadow: 0 24px 60px -34px rgba(0, 0, 0, .75), inset 0 1px rgba(255, 255, 255, .08);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+html[data-theme="dark"] .strategy-offer {
+  background: linear-gradient(145deg, #0b2a54, #102f5b);
+}
+
+html[data-theme="dark"] .strategy-deliverables article,
+html[data-theme="dark"] .form-wrap {
+  border-color: rgba(133, 204, 255, .22);
+  background: rgba(19, 70, 124, .42);
+  color: #edf6ff;
+  box-shadow: 0 18px 50px -30px rgba(0, 0, 0, .72), inset 0 1px rgba(255, 255, 255, .08);
+}
+
+html[data-theme="dark"] .strategy-deliverables h3,
+html[data-theme="dark"] .strategy-deliverables p,
+html[data-theme="dark"] .strategy-offer-grid>div:first-child>p:last-child {
+  color: #bfd5eb;
+}

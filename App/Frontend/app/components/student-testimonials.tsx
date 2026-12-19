@@ -9,6 +9,7 @@ import { getTestimonials } from "../lib/content/testimonials";
 const testimonials = getTestimonials();
 import { MediaImage } from "./media-image";
 import { PullToLoad } from "./pull-to-load";
+import "./student-testimonials.css"; // rules only this component uses, split out of globals.css
 
 const PAGE_SIZE = 3;
 const storyCodes = testimonials.map((item) => getYoutubeVideoId(item.video)).filter(Boolean);

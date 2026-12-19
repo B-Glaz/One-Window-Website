@@ -3,6 +3,7 @@
 import { useOverlayState } from "../lib/use-url-state";
 import { ArrowRight, X } from "lucide-react";
 import { ZohoContactForm } from "../components/zoho-contact-form";
+import "./country-counselling.css"; // rules only this component uses, split out of globals.css
 
 type CounsellingProps = {
   country: string;

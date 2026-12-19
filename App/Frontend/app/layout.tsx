@@ -11,6 +11,7 @@ import { siteUrl } from "./lib/site";
 import { SiteDetails } from "./components/site-details";
 import { EasterEggs } from "./components/easter-eggs";
 import { SiteSearch } from "./components/site-search";
+import { LeadGate } from "./components/lead-gate";
 import { MobileCallBar } from "./components/mobile-call-bar";
 import { OrganizationJsonLd } from "./components/organization-json-ld";
 import { LinkBehaviorPolicy } from "./components/link-behavior-policy";
@@ -75,6 +76,7 @@ export default function RootLayout({
         <EasterEggs />
         <SiteSearch />
         <MobileCallBar />
+        <LeadGate />
         <ZohoPageSense />
         <AnimationBudget />
         <OfflineSupport />

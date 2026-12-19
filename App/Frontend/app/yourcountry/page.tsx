@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Footer } from "../components/footer";
 import { Navigation } from "../components/navigation";
 import { Selcon } from "./selcon";
+import "./yourcountry.css"; // rules only this component uses, split out of globals.css
 
 export const metadata: Metadata = {
   title: "Choose Your Study Destination | One Window",

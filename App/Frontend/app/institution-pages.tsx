@@ -3,6 +3,7 @@ import Link from "@/app/lib/page-link";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 import { Navigation } from "./components/navigation";
 import { Footer } from "./components/footer";
+import "./institution-pages.css"; // rules only this component uses, split out of globals.css
 
 // ─── Page Model ───
 

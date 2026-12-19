@@ -4,6 +4,7 @@ import { Footer } from "../components/footer";
 import { MediaImage } from "../components/media-image";
 import { Navigation } from "../components/navigation";
 import { getAllArticles } from "../lib/content/blog";
+import "./blog-list.css"; // rules only this component uses, split out of globals.css
 export default async function BlogPage() {
   const posts = await getAllArticles();
   return (

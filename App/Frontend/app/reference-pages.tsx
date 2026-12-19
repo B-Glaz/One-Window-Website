@@ -2,6 +2,7 @@ import Link from "@/app/lib/page-link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Navigation } from "./components/navigation";
 import { Footer } from "./components/footer";
+import "./reference-pages.css"; // rules only this component uses, split out of globals.css
 export function ReferencePage({
   eyebrow,
   title,

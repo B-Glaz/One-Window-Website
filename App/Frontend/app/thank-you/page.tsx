@@ -2,6 +2,7 @@ import Link from "@/app/lib/page-link";
 import { CheckCircle2 } from "lucide-react";
 import { Footer } from "../components/footer";
 import { Navigation } from "../components/navigation";
+import "./thank-you.css"; // rules only this component uses, split out of globals.css
 export default function ThankYou() {
   return (
     <main>

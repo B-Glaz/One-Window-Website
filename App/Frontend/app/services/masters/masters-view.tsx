@@ -5,6 +5,7 @@ import { MediaImage } from "../../components/media-image";
 import { Navigation } from "../../components/navigation";
 import { CountryCounselling } from "../../countries/country-counselling";
 import styles from "../bachelors/bachelors.module.css";
+import "./masters.css"; // rules only this component uses, split out of globals.css
 
 const pathways = [
   ["Deepen your expertise", "If you already work in finance, engineering or technology, look for a course that takes you further into the work you want to do. An investment operations professional targeting portfolio analysis, for example, could compare finance degrees by their coverage of valuation, portfolio construction and applied investment projects."],

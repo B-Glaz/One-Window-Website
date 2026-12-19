@@ -2,6 +2,7 @@ import { Sparkles } from "lucide-react";
 import { Footer } from "../components/footer";
 import { Navigation } from "../components/navigation";
 import { CareerForm } from "./career-form";
+import "./careers.css"; // rules only this component uses, split out of globals.css
 
 export default function CareersPage() {
   return (

@@ -2,6 +2,7 @@
 
 import { FormEvent, useRef, useState } from "react";
 import { ArrowRight, LoaderCircle } from "lucide-react";
+import "./lead-form.css"; // rules only this component uses, split out of globals.css
 
 // ─── Types ───
 

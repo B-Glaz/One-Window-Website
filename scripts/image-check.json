@@ -1,0 +1,23 @@
+{
+  "settings": "{\"OPTIMIZE_OVER\":153600,\"LIMIT\":409600,\"STEPS\":[[1600,58],[1600,50],[1280,50]],\"EFFORT\":6}",
+  "checked": {
+    "/countries/hero/australia.avif": "4d206e96afbc769a22b1616f7a79c5f9399d3c3f",
+    "/countries/hero/canada.avif": "b203684c52586d128d69948909aac8961c6e979a",
+    "/countries/hero/denmark.avif": "5b13236aa300dcd018a49057822a5ec7fcd97f6b",
+    "/countries/hero/europe.avif": "356666299d7ba7096b1854aeb92e59c083d8cc5b",
+    "/countries/hero/hong-kong.avif": "cb140374d84feb680106a44efc0ca6a9f084b2ca",
+    "/countries/hero/ireland.avif": "03f15c20e10a6d2eb01b12d5aa4d14fbdfa84196",
+    "/countries/hero/netherlands.avif": "3927e98ae7f007c70602ecfb4e87c47a0d63d5f7",
+    "/countries/hero/new-zealand.avif": "eadc8647779b38d28f1c82734009b37832ea017d",
+    "/countries/hero/singapore.avif": "269aa2dcc1a1cf2995a3e758032639f400b52a85",
+    "/countries/hero/spain.avif": "ce67dfe0f425816f20ea50d9b89c13303444e871",
+    "/countries/hero/switzerland.avif": "1034cf8d900846fb7fdfa2c76f3f2490a41678f5",
+    "/countries/hero/uk.avif": "d4b2b824206a611b746769a7cae4a197f07548d1",
+    "/editorial/supplied/campus-students.avif": "f9e2d844eebb31cbda9974cfc8e8eddc0ee7cc8f",
+    "/images/universities/arizona-state-university.avif": "0854902f52cebf936f2af2e9d29d30501ab06b21",
+    "/images/universities/boston-university.avif": "dafd5582a3c5595712624a807f13b5ab60da002e",
+    "/images/universities/columbia-university.avif": "ea79092595386b5fd59a86902b344de1d3728632",
+    "/images/universities/new-york-university.avif": "3a7f1f671aa386f925635a71976165b51b5b56bd",
+    "/images/universities/northeastern-university.avif": "d6f9f31443aa1b1fe92037d15c84404b8c44cad7"
+  }
+}

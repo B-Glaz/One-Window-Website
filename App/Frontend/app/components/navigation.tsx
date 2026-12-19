@@ -279,7 +279,7 @@ export function Navigation({ disableThemeToggle = false, counsellingHref = "/#co
   return (
     <header className="site-header">
       <nav className="shell nav-pill" aria-label="Primary navigation" ref={navigation}>
-        <Link className="brand" href="/">
+        <Link className="brand" href="/" aria-label="One Window home">
           {/* Four variants (light/dark x desktop/phone); CSS shows one. loading="lazy" means the
               hidden ones are never downloaded. */}
           <img

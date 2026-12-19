@@ -1,0 +1,75 @@
+/* The form pop-up (lead-gate.tsx): a centred card, words beside the form on desktop; a sheet from
+   the bottom on phones. Always light, because the Zoho form inside is. */
+.dialog {
+  --r: var(--radius-frame);
+  --pad: clamp(20px, 3vw, 32px);
+  --navy: #143369;
+  --pale: #eef5ff;
+  width: min(560px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(860px, calc(100dvh - 32px));
+  margin: auto;
+  padding: var(--pad);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: #fff;
+  color: var(--navy);
+  box-shadow: var(--shadow-lg);
+}
+.dialog::backdrop { background: rgba(6, 21, 45, .6); backdrop-filter: blur(8px); }
+:global(html):has(.dialog[open]) { overflow: hidden; }
+
+.head { position: relative; padding-right: 44px; }
+.dialog .head h2 { margin: 0; color: var(--navy); font-size: clamp(23px, 2.6vw, 28px); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
+.head h2:focus { outline: none !important; box-shadow: none !important; } /* focused for screen readers, not a control */
+.dialog .head p { margin: 8px 0 0; color: #4a5876; font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+.check { display: block; margin-bottom: 12px; color: #17805a; }
+.close { position: absolute; top: -8px; right: -8px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; corner-shape: round; background: var(--pale); color: var(--navy); cursor: pointer; transition: background-color 200ms, scale 160ms var(--ease-out-soft); }
+.close:active { scale: .95; }
+
+/* Zoho draws a grey margin around its form: the frame is a little larger and cuts it off. */
+.frame { --side: 18px; --top: 18px; --bottom: 33px; position: relative; height: calc(var(--form-h, 560px) - var(--top) - var(--bottom)); margin-top: 14px; overflow: hidden; border-radius: var(--radius-control); }
+.frame iframe { position: relative; display: block; width: calc(100% + 2 * var(--side)); height: var(--form-h, 560px); margin: calc(-1 * var(--top)) calc(-1 * var(--side)) 0; border: 0; opacity: 0; transition: opacity 240ms; }
+.frame[data-ready] iframe { opacity: 1; }
+.skeleton { position: absolute; inset: 12px 0 0; display: grid; align-content: start; gap: 22px; transition: opacity 240ms; }
+.skeleton span { height: 48px; border-radius: var(--radius-control); background: linear-gradient(90deg, var(--pale) 0%, #e4eefb 50%, var(--pale) 100%) 0 0 / 200% 100%; animation: shimmer 1.6s linear infinite; }
+.skeleton span:last-child { width: 40%; border-radius: var(--radius-chip); corner-shape: round; }
+.frame[data-ready] .skeleton { opacity: 0; }
+.frame[data-ready] .skeleton span { animation: none; }
+.dialog .note { margin: 14px 0 0; color: #4a5876; font-size: 14px; line-height: 1.5; }
+.note a { color: var(--navy); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+/* Desktop: heading and note on the left, the form on the right, so Submit is in view. */
+@media (min-width: 900px) {
+  .split { display: grid; grid-template-columns: 270px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 32px; width: min(900px, calc(100vw - 32px)); padding-block: 22px; }
+  .split .head { grid-area: 1 / 1; padding: 60px 0 0; }
+  .split .note { grid-area: 2 / 1; align-self: start; }
+  .split .frame { --side: 21px; --top: 30px; --bottom: 46px; grid-area: 1 / 2 / span 2; margin-top: 0; }
+  .split .close { top: 2px; right: auto; left: -8px; }
+}
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@media (hover: hover) and (pointer: fine) {
+  .close:hover { background: #dfeafa; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] { animation: rise 320ms var(--ease-out-soft); }
+  .dialog[open]::backdrop { animation: fade 240ms ease; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+@keyframes fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .skeleton span { animation: none; }
+}
+
+@media (max-width: 560px) {
+  .dialog { width: 100%; max-height: calc(100dvh - 24px); margin: auto 0 0; padding-bottom: max(var(--pad), env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: var(--r) var(--r) 0 0; }
+  .actions :global(.button) { width: 100%; justify-content: center; }
+}
+@media (max-width: 560px) and (prefers-reduced-motion: no-preference) {
+  .dialog[open] { animation: sheet 380ms var(--ease-out-soft); }
+}
+@keyframes sheet { from { transform: translateY(100%); } }
