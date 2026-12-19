@@ -7,23 +7,23 @@ import { MediaImage } from "../components/media-image";
 import { Navigation } from "../components/navigation";
 import { JsonLd, breadcrumbs } from "../lib/structured-data";
 import { PathwayTabs } from "./pathway-tabs";
-import styles from "./owxs360.module.css";
+import styles from "./your-path.module.css";
 
 export const metadata: Metadata = {
   title: "One Window x Student 360 | Study Abroad and Profile Building",
   description:
     "Meet Anurag Jain, Founder & Director of One Window, and explore two ways forward: study abroad guidance and profile building for Classes 8 to 12 with Student 360.",
-  alternates: { canonical: "/OWxS360" },
+  alternates: { canonical: "/your-path" },
 };
 
 // The name, role, photo and bio come from the Our Consultants page, so there is one copy to edit.
 const speaker = teamMembers.find((member) => member.name === "Anurag Jain")!;
 
-export default function OneWindowStudent360Page() {
+export default function YourPathPage() {
   return (
     <main className={`has-ambient ${styles.page}`}>
       <AmbientBackdrop />
-      <JsonLd data={breadcrumbs(["One Window x Student 360", "/OWxS360"])} />
+      <JsonLd data={breadcrumbs(["One Window x Student 360", "/your-path"])} />
       <Navigation />
 
       <section className={styles.hero}>

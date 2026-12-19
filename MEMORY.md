@@ -1,10 +1,10 @@
 # Project Memory
 
-## 2026-12-19: One Window x Student 360 page (/OWxS360)
+## 2026-12-19: One Window x Student 360 page (/your-path)
 
 - New page: speaker introduction (Anurag Jain; text and photo come from `about/consultants/team.ts`), then two side-by-side tabs, Study Abroad and Profile Building. `?start=profile-building` opens the second tab, so each can be shared.
 - Profile Building uses Student 360's own eight dimensions, wording and no-guarantee line, and links to www.student360.in. No statistics or event details are published on the page.
-- Addresses are case-sensitive, so `scripts/prerender-pages.mjs` writes a redirect from `/owxs360`.
+- First published at `/OWxS360`; `scripts/prerender-pages.mjs` writes redirects from `/OWxS360` and `/owxs360`.
 - The page is in the sitemap but not in the navigation menu.
 
 ## 2026-11-16 — Premium career counselling landing page

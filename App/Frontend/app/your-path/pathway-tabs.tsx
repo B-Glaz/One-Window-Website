@@ -4,7 +4,7 @@ import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react"
 import { ArrowRight, ArrowUpRight, Compass, Flag, FolderOpen, GraduationCap, Lightbulb, Map, Plane, Sprout, Trophy, UsersRound } from "lucide-react";
 import Link from "@/app/lib/page-link";
 import { useQueryState } from "@/app/lib/use-url-state";
-import styles from "./owxs360.module.css";
+import styles from "./your-path.module.css";
 
 const tabIds = ["study-abroad", "profile-building"] as const;
 type TabId = (typeof tabIds)[number];
