@@ -6,6 +6,7 @@ import { Footer } from "../components/footer";
 import { MediaImage } from "../components/media-image";
 import { Navigation } from "../components/navigation";
 import { JsonLd, breadcrumbs } from "../lib/structured-data";
+import { FreeResourcesButton } from "./free-resources-button";
 import { PathwayTabs } from "./pathway-tabs";
 import styles from "./your-path.module.css";
 
@@ -38,6 +39,7 @@ export default function YourPathPage() {
               <span aria-hidden="true">×</span>
               <img src="/Logos/student360-logo.webp" alt="Student360" width={154} height={24} />
             </div>
+            <p className={styles.invite}>Talk to an expert today</p>
             <h1>{speaker.name}</h1>
             <p className={styles.role}>{speaker.role}, One Window</p>
           </div>
@@ -58,12 +60,13 @@ export default function YourPathPage() {
         </div>
       </section>
 
-      <section className={styles.pathways} aria-labelledby="pathways-title">
+      <section id="free-resources" className={styles.pathways} aria-labelledby="pathways-title">
         <div className="shell">
           <h2 id="pathways-title">Where would you like to start?</h2>
           <PathwayTabs />
         </div>
       </section>
+      <FreeResourcesButton />
       <Footer />
     </main>
   );
