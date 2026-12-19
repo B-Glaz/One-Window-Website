@@ -73,7 +73,8 @@ try {
 
   let saved = 0;
   const skipped = [];
-  const redirects = [];
+  // Printed and spoken links lose their capitals; page addresses are case-sensitive.
+  const redirects = ["/owxs360 /OWxS360 301"];
   for (const route of queue) {
     // Ask the way search bots do: vinext then puts <title>, description and share tags in <head>
     // instead of streaming them into the body. One file serves everyone, so all get the better copy.
